@@ -1,0 +1,72 @@
+% ============================
+% FORMATAÇÃO ABNT
+% ============================
+
+\onehalfspacing
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5cm}
+\raggedbottom
+
+% Citação direta longa (3 linhas ou mais)
+\newenvironment{citacaolonga}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{4cm}%
+    \setlength{\rightmargin}{0cm}%
+  }%
+  \item\relax\footnotesize\singlespacing
+}{%
+  \end{list}
+}
+
+% Níveis 4 e 5
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\titleclass{\subsubsubsubsection}{straight}[\subsubsubsection]
+
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+
+\newcounter{subsubsubsubsection}[subsubsubsection]
+\renewcommand{\thesubsubsubsubsection}{\thesubsubsubsection.\arabic{subsubsubsubsection}}
+
+% Formatação dos títulos por nível
+% Nível 1: negrito e caixa alta
+\titleformat{\section}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont\MakeUppercase}
+  {\thesection}{1em}{}
+
+% Nível 2: negrito
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsection}{1em}{}
+
+% Nível 3: normal
+\titleformat{\subsubsection}[hang]
+  {\normalfont\fontsize{12}{14}\selectfont}
+  {\thesubsubsection}{1em}{}
+
+% Nível 4: negrito e itálico
+\titleformat{\subsubsubsection}[hang]
+  {\normalfont\bfseries\itshape\fontsize{12}{14}\selectfont}
+  {\thesubsubsubsection}{1em}{}
+
+% Nível 5: itálico
+\titleformat{\subsubsubsubsection}[hang]
+  {\normalfont\itshape\fontsize{12}{14}\selectfont}
+  {\thesubsubsubsubsection}{1em}{}
+
+% Espaçamento vertical entre títulos
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsubsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsubsubsection}{0pt}{\baselineskip}{\baselineskip}
+
+% Profundidade de numeração e sumário (controladas por \subnivel)
+\setcounter{secnumdepth}{\numexpr\subnivel-1\relax}
+\setcounter{tocdepth}{\numexpr\subnivel-1\relax}
+
+% Mapeamento de níveis de bookmark para títulos customizados
+\makeatletter
+\providecommand*{\toclevel@subsubsubsection}{4}
+\providecommand*{\toclevel@subsubsubsubsection}{5}
+\makeatother

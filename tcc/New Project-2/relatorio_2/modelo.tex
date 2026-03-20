@@ -1,0 +1,50 @@
+% ============================
+% Modelo
+% ============================
+\pagenumbering{arabic}
+\pagestyle{empty}
+\hypersetup{pageanchor=false}
+
+\edef\caminhopretex{./relatorio_2/pretextuais}
+\edef\caminhotex{./relatorio_2/textuais}
+\edef\caminhopostex{./relatorio_2/postextuais}
+
+\incluircapa{\capa}
+
+\setcounter{page}{1}
+
+\incluirfolhaderosto{\folhaderosto}
+\incluirfichacatalografica{\fichacatalografica}
+\incluirerrata{\errata}
+\incluirfolhaaprovacao{\folhaaprovacao}
+\includedicatoria{\dedicatoria}
+\incluiragradecimentos{\agradecimentos}
+\incluirepigrafe{\epigrafe}
+\incluirresumo{\resumo}
+\incluirabstract{\abstract}
+\incluirlistailustracoes{\figuras}
+\incluirlistatabelas{\tabelas}
+\incluirlistasiglas{\listasiglas}
+\incluirlistasimbolos{\listasimbolos}
+\incluirsumario{\sumario}
+
+\clearpage
+\hypersetup{pageanchor=true}
+\pagestyle{textualbar}
+\IfStrEq{\introducao}{sim}{\IfFileExists{\caminhotex/01-introducao.tex}{\input{\caminhotex/01-introducao}}{\textbf{Erro: Arquivo de introducao.tex não encontrado.}}}{}
+\IfStrEq{\metodologia}{sim}{\IfFileExists{\caminhotex/02-metodologia.tex}{\input{\caminhotex/02-metodologia}}{\textbf{Erro: Arquivo de metodologia.tex não encontrado.}}}{}
+\IfStrEq{\resultados}{sim}{\IfFileExists{\caminhotex/03-resultados.tex}{\input{\caminhotex/03-resultados}}{\textbf{Erro: Arquivo de resultados.tex não encontrado.}}}{}
+\IfStrEq{\conclusao}{sim}{\IfFileExists{\caminhotex/04-conclusoes.tex}{\input{\caminhotex/04-conclusoes}}{\textbf{Erro: Arquivo de conclusoes.tex não encontrado.}}}{}
+\clearpage
+
+\pagestyle{posttextual}
+\makeatletter
+\let\ps@plain\ps@posttextual
+\makeatother
+\newpage
+
+\incluirreferencias{\referencias}
+\incluirglossario{\glossariosec}
+\incluirapendices{\apendices}
+\incluiranexos{\anexos}
+\incluirindice{\indice}

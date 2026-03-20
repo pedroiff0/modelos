@@ -1,0 +1,63 @@
+% PREÂMBULO - CONFIGURAÇÕES ABNT (CLASSE ARTICLE)
+% ====================================================
+% \usepackage{abntex2}
+% \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lipsum}
+% \usepackage{times}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{etoolbox}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{changepage}
+\usepackage{ragged2e}
+\usepackage{siunitx}
+% \usepackage{luacode} % Comando para usar o LuaLaTeX
+\usepackage{xstring} % Manipulação de strings
+\usepackage{pgffor} % Laços de repetição em LaTeX
+\usepackage{textcase} % Comando para letras maiúsculas
+\usepackage{environ}
+\usepackage{enumitem}
+\usepackage[titles]{tocloft}
+\usepackage{graphicx} % Figuras básicas
+\usepackage{float}    % Posicionamento preciso
+\usepackage{booktabs} % Tabelas profissionais
+\usepackage{subcaption} % Subfiguras
+\usepackage{tikz}      % Diagramas vetoriais
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{indentfirst} % Garante recuo mesmo no primeiro parágrafo
+% \usepackage{fontspec}
+\usepackage{lmodern}
+\usepackage[scaled=1]{helvet}
+\usepackage[none]{hyphenat}
+\usepackage[hidelinks,colorlinks=false,linkcolor=false,citecolor=black,urlcolor=blue]{hyperref}
+% \usepackage[citecolor=black, urlcolor=blue]{hyperref}
+\usepackage[alf, abnt-emphasize=bf, abnt-etal-list=1, abnt-etal-cite=1]{abntex2cite}
+\usepackage{caption}
+\usepackage{hypcap}
+\usepackage{bookmark}
+\usepackage{url}
+
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+
+\sisetup{
+  output-decimal-marker = {,},  % Define a vírgula como separador decimal.
+  range-phrase          = { a }   % Define ' a ' como o texto para faixas (ranges).
+}
+
+\renewcommand{\sin}{\,\text{sen} }
+
+\newcommand{\phra}[1]{{\textcolor{teal}{[PHRA: #1]}}}
+\hfuzz=1000pt
+\vfuzz=1000pt
+
+% Fonte global sem serifa (estilo Arial/Helvetica)
+\renewcommand{\familydefault}{\sfdefault}

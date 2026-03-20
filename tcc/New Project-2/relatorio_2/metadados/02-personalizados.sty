@@ -1,0 +1,34 @@
+\makeatletter
+\renewcommand{\tableofcontents}{%
+  \capitulo{Sumário}
+  \@starttoc{toc}%
+}
+\makeatother
+
+% --- FORMATAÇÃO DA BIBLIOGRAFIA ABNT COM TÍTULO CENTRALIZADO E NO SUMÁRIO ---
+\makeatletter
+\renewenvironment{thebibliography}[1]
+     {
+      \singlespacing
+      \capitulosumario{Referências}
+      \list{\@biblabel{\@arabic\c@enumiv}}%
+           {\leftmargin=0cm
+            \labelwidth=0cm
+            \labelsep=0cm
+            \itemindent=0pt
+            \parsep=0pt
+            \itemsep=\baselineskip
+            \raggedright
+            \usecounter{enumiv}}%
+      \singlespacing
+      \sloppy
+      \clubpenalty4000
+      \@clubpenalty \clubpenalty
+      \widowpenalty4000%
+      \sfcode`\.\@m
+     }
+     {\def\@noitemerr
+       {\@latex@warning{Empty `thebibliography' environment}}%
+      \endlist}
+\makeatother
+

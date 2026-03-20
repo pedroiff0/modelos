@@ -1,0 +1,13 @@
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.main.run.xml
+*.lot
+*.lof
+*.loq
+*.idx
+*.equ

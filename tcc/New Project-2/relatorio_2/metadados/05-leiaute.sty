@@ -1,0 +1,82 @@
+% ============================
+% LEIAUTE DE EXIBIÇÃO
+% ============================
+
+\newcommand{\capitulo}[1]{
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{#1}}
+    \vspace{\baselineskip}
+  \end{center}
+}
+
+\newcommand{\capitulosumario}[1]{
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{#1}}
+    \vspace{\baselineskip}
+  \end{center}
+  \addcontentsline{toc}{section}{\protect\numberline{}\textbf{\MakeUppercase{#1}}}
+}
+
+\newcommand{\incluirarquivo}[3]{%
+  \IfStrEq{#1}{sim}{%
+    \IfFileExists{#2}{\include{#2}}{\textbf{Erro: #3 não encontrado.}}%
+  }{}%
+}
+
+\newcommand{\incluircapa}[1]{\incluirarquivo{#1}{\caminhopretex/01-capa}{Arquivo de capa.tex}}
+\newcommand{\incluirfolhaderosto}[1]{\incluirarquivo{#1}{\caminhopretex/02-folharosto}{Arquivo de folharosto.tex}}
+\newcommand{\incluirfichacatalografica}[1]{\incluirarquivo{#1}{\caminhopretex/06-ficha-catalografica}{Arquivo de ficha-catalografica.tex}}
+\newcommand{\incluirerrata}[1]{\incluirarquivo{#1}{\caminhopretex/07-errata}{Arquivo de errata.tex}}
+\newcommand{\incluirfolhaaprovacao}[1]{\incluirarquivo{#1}{\caminhopretex/08-folha-aprovacao}{Arquivo de folha-aprovacao.tex}}
+\newcommand{\includedicatoria}[1]{\incluirarquivo{#1}{\caminhopretex/09-dedicatoria}{Arquivo de dedicatoria.tex}}
+\newcommand{\incluiragradecimentos}[1]{\incluirarquivo{#1}{\caminhopretex/10-agradecimentos}{Arquivo de agradecimentos.tex}}
+\newcommand{\incluirepigrafe}[1]{\incluirarquivo{#1}{\caminhopretex/11-epigrafe}{Arquivo de epigrafe.tex}}
+\newcommand{\incluirresumo}[1]{\incluirarquivo{#1}{\caminhopretex/12-resumo}{Arquivo de resumo.tex}}
+\newcommand{\incluirabstract}[1]{\incluirarquivo{#1}{\caminhopretex/13-abstract}{Arquivo de abstract.tex}}
+\newcommand{\incluirlistailustracoes}[1]{\incluirarquivo{#1}{\caminhopretex/03-ilustracoes}{Arquivo de ilustracoes.tex}}
+\newcommand{\incluirlistatabelas}[1]{\incluirarquivo{#1}{\caminhopretex/04-tabelas}{Arquivo de tabelas.tex}}
+\newcommand{\incluirlistasiglas}[1]{\incluirarquivo{#1}{\caminhopretex/14-lista-siglas}{Arquivo de lista-siglas.tex}}
+\newcommand{\incluirlistasimbolos}[1]{\incluirarquivo{#1}{\caminhopretex/15-lista-simbolos}{Arquivo de lista-simbolos.tex}}
+\newcommand{\incluirsumario}[1]{\incluirarquivo{#1}{\caminhopretex/05-sumario}{Arquivo de 05-sumario.tex}}
+\newcommand{\incluirreferencias}[1]{\incluirarquivo{#1}{\caminhopostex/01-referencias}{Arquivo de referencias.tex}}
+\newcommand{\incluirglossario}[1]{\incluirarquivo{#1}{\caminhopostex/02-glossario}{Arquivo de glossario.tex}}
+\newcommand{\incluirapendices}[1]{\incluirarquivo{#1}{\caminhopostex/03-apendice}{Arquivo de apendices.tex}}
+\newcommand{\incluiranexos}[1]{\incluirarquivo{#1}{\caminhopostex/04-anexos}{Arquivo de anexos.tex}}
+\newcommand{\incluirindice}[1]{\incluirarquivo{#1}{\caminhopostex/05-indices}{Arquivo de indice.tex}}
+
+\addto\captionsbrazilian{%
+  \renewcommand{\listfigurename}{\bfseries\MakeUppercase{Lista de Figuras}}%
+  \renewcommand{\listtablename}{\bfseries\MakeUppercase{Lista de Tabelas}}%
+}
+
+\geometry{a4paper,left=3cm,right=2cm,top=3cm,bottom=2cm}
+
+\setlength{\headheight}{15pt}
+\fancypagestyle{textualbar}{%
+  \fancyhf{}
+  \fancyhead[L]{\shortinstituicao}
+  \fancyhead[R]{\thepage}
+  \fancyfoot[L]{\curso}
+  \fancyfoot[R]{\ano}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.5pt}
+}
+
+\fancypagestyle{posttextual}{%
+  \fancyhf{}
+  \fancyhead[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[R]{\thepage}
+  \fancyfoot[L]{\local}
+  \fancyfoot[C]{\ano}
+  \fancyfoot[R]{\estado}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.5pt}
+}
