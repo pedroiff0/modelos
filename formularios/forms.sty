@@ -1,0 +1,227 @@
+% Tratamento para underfull hbox/badness
+\tolerance=2000
+\hbadness=2000
+\emergencystretch=1em
+
+\ProvidesPackage{forms}
+
+% Pacotes essenciais
+% \usepackage[T1]{fontenc}
+% \usepackage[utf8]{inputenc}
+\usepackage{multicol}
+\usepackage{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{siunitx}
+\ifdefined\FASTBUILD
+  % Fast build: compile graphics in draft mode (skips including external images)
+  \PassOptionsToPackage{draft}{graphicx}
+\fi
+\usepackage{tikz} % desenho: circulo trigonometrico
+\usepackage{pdflscape} % rotate pages in PDF viewer when needed
+\usepackage{afterpage}  % helper for page breaks
+\usepackage{ifthen}     % simple conditionals for orientation handling
+\usepackage{amsmath,amssymb} % matemáticas: operadores, símbolos, ambientes de ecuções
+\usepackage{xparse}
+\setcounter{secnumdepth}{3} % permitir numeração até subsubsection
+\numberwithin{equation}{subsection} % numerar equações por subsection
+% Force equation numbers to be section.subsection.equation (hide chapter)
+\renewcommand{\theequation}{\arabic{section}.\arabic{subsection}.\arabic{equation}} % exemplo: 3.5.1
+
+% Redefinir os comandos de seção para não imprimir títulos, apenas atualizar numeração
+% Mantém comportamento de seções "starred" (não numeradas) também
+\RenewDocumentCommand{\section}{s o m}{%
+  \IfBooleanTF{#1}{% starred - não numerada
+    % nada
+  }{%
+    \refstepcounter{section}%
+  }%
+}
+\RenewDocumentCommand{\subsection}{s o m}{%
+  \IfBooleanTF{#1}{% starred
+    % nada
+  }{%
+    \refstepcounter{subsection}%
+  }%
+}
+\RenewDocumentCommand{\subsubsection}{s o m}{%
+  \IfBooleanTF{#1}{% starred
+    % nada
+  }{%
+    \refstepcounter{subsubsection}%
+  }%
+}
+\geometry{margin=0.5cm}
+\setlength{\columnsep}{0.5cm}
+\pagestyle{empty}
+
+% Configuração global do siunitx para melhor visualização
+\sisetup{
+  detect-all,
+  output-decimal-marker = {,},
+  group-separator = {},
+  group-minimum-digits = 4,
+  exponent-product = \cdot,
+  scientific-notation = true,
+  output-exponent-marker = \times\,10\mathrm{e},
+  per-mode = symbol,
+  inter-unit-product = ~,
+  separate-uncertainty = true,
+  tight-spacing = true,
+  mode = text,
+  detect-weight = true,
+  detect-family = true,
+  detect-shape = true,
+  detect-mode = true,
+}
+
+% Definição de cores RGB
+\definecolor{vermelhoRGB}{RGB}{200,30,30}
+\definecolor{verdeRGB}{RGB}{30,160,60}
+\definecolor{khaki}{RGB}{240,230,140}
+
+% Comando para inserir fórmulas com explicações
+% Uso: \formulabox[cor]{fórmula}{explicações}
+% Requer: tcolorbox
+\usepackage[most]{tcolorbox}
+
+% Box customizada para fórmulas
+\newtcolorbox{FormulaBox}[2][]{
+  enhanced,
+  colback=#1!5!white,
+  colframe=#1,
+  boxrule=0.5pt,
+  arc=3pt,
+  left=3pt,
+  right=3pt,
+  top=3pt,
+  bottom=3pt,
+  sharp corners=south,
+  fontupper=\large\bfseries\color{#1}, % cor
+  breakable,
+  before skip=3pt, after skip=3pt,
+  width=\columnwidth,
+  halign=center,
+  #2 % equacao
+}
+
+% Comando para inserir fórmulas com explicações
+% Uso: \formulabox[cor][titulo]{fórmula}{explicações}
+\NewDocumentCommand{\formulabox}{O{blue} o m m}{%
+  \vspace{0.5em}%
+  \IfNoValueF{#2}{\small\noindent\textbf{#2}\par}%
+  \begin{FormulaBox}[#1]{} % cor
+    #3 % formula
+  \end{FormulaBox}%
+  \begin{flushleft}#4\end{flushleft}% descrição forms
+}
+
+% Comando para subfórmulas pequenas, com título opcional
+% Uso: \subformulabox[cor][titulo]{fórmula}
+\NewDocumentCommand{\subformulabox}{O{purple} o m}{%
+  \IfNoValueF{#2}{\noindent\small{#2}\par}%
+  \begin{FormulaBox}[#1]{width=\columnwidth, fontupper=\small\color{#1}}%
+    #3
+  \end{FormulaBox}%
+}
+
+% Comando para inserir constantes
+% Uso: \constbox[cor]{constante}{valor e unidade}
+\newcommand{\constbox}[3][black]{%
+  {\noindent\footnotesize\color{#1}\textbf{#2}} = {#3} \\
+}
+
+% Macros úteis para análise complexa e transformadas
+% \Res: operador Res (resíduos)
+% \pv: valor principal (principal value)
+% \Laplace{f}: transformada de Laplace
+% \InvLaplace{F}: transformada inversa de Laplace
+% \Fourier{f}: transformada de Fourier
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\pv}{\operatorname{p.v.}}
+\newcommand{\Laplace}[1]{\mathcal{L}\{#1\}}
+\newcommand{\InvLaplace}[1]{\mathcal{L}^{-1}\{#1\}}
+\newcommand{\Fourier}[1]{\mathcal{F}\{#1\}}
+
+% Caixa específica para folhas de cálculo básico (visual compacto)
+\newtcolorbox{CalcBox}[2][]{
+  enhanced,
+  colback=#1!4!white,
+  colframe=#1,
+  boxrule=0.5pt,
+  arc=3pt,
+  left=6pt,
+  right=6pt,
+  top=4pt,
+  bottom=4pt,
+  sharp corners=south,
+  fontupper=\normalsize\normalfont\color{#1},
+  breakable,
+  before skip=4pt, after skip=4pt,
+  width=\columnwidth,
+  halign=center,
+  nobeforeafter,
+  #2
+}
+
+% Macro de uso similar a \formulabox mas usando CalcBox
+\newcommand{\calcbox}[4][blue]{%
+  \vspace{0.2em}%
+  \ifx&#2&\else{\small\noindent\textbf{#2}\par}\fi %titulo (se fornecido)
+    \begin{CalcBox}[#1]{} % cor
+    \centering
+    #3 % formula(s)
+  \end{CalcBox}%
+    \begin{flushleft}\small #4\end{flushleft}% descricao
+}
+
+% Macro para prefixar linhas com travessão
+\newcommand{\li}{\textemdash\ }
+
+% O ambiente 'deducao' agora incrementa o contador de deduções ao iniciar
+\newenvironment{deducao}[1][]{%
+  % incrementa dedução e começa centralizado
+  \begin{center}
+  % se um título for fornecido, permite mostrá-lo (opcional)
+  \ifx\relax#1\relax\else\textbf{#1}\par\fi
+}{\end{center}}
+
+% Macro para etapas de dedução em tcolorbox
+\newcommand{\deducaostep}[3][BrickRed]{
+\begin{tcolorbox}[
+  title=\textbf{#2}, 
+  colback=#1!5, 
+  colframe=#1, 
+  coltitle=white, 
+  fonttitle=\normalsize\bfseries,   halign title=center,  sharp corners=south,
+  arc=3pt, 
+  boxrule=0.5pt, 
+  left=3pt, 
+  right=3pt, 
+  top=3pt, 
+  bottom=3pt] 
+  #3 
+\end{tcolorbox}
+}
+
+% Counter for chapters (minimal, to support \chapter redefinition)
+\newcounter{chapternum}
+
+% Define page-centered Chapter macro
+\newcommand{\Chapter}[1]{%
+  \refstepcounter{chapternum}% increment chapter counter
+  \clearpage
+  \thispagestyle{empty}
+  \vspace*{\fill}
+  \begin{center}
+    {\Huge\bfseries Capítulo \arabic{chapternum}\\[1.5ex] #1}
+  \end{center}
+  \vspace*{\fill}
+  \clearpage
+}
+
+% Apply renewcommand to \chapter if possible; fallback to newcommand if not defined
+\ifcsname chapter\endcsname
+  \renewcommand{\chapter}[1]{\Chapter{#1}}
+\else
+  \newcommand{\chapter}[1]{\Chapter{#1}}
+\fi
