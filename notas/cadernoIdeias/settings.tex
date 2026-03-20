@@ -1,0 +1,59 @@
+\usepackage[
+  left=3cm,
+  right=2cm,
+  top=3cm,
+  bottom=2cm,
+]{geometry}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{titling}
+\usepackage{csquotes}
+\usepackage[
+  backend=biber,
+  natbib=true,
+  sortcites,
+  sorting=nyt,
+  doi=false,
+  url=false,
+  eprint=false,
+  style=apa
+]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% Estilo títulos - centralizado e limpo
+\pretitle{\vspace*{2cm}\centering\LARGE\bfseries}
+\posttitle{\par\vspace{1cm}}
+\preauthor{\centering\large}
+\postauthor{\par\vspace{0.5cm}}
+\predate{\centering\normalsize}
+\postdate{\par\vspace{2cm}}
+
+% Comando ideatitle CORRIGIDO
+\newcommand{\ideatitle}[3]{%
+  \clearpage
+  \phantomsection  % Cria âncora para hyperlink
+  \thispagestyle{plain}
+  \addcontentsline{toc}{section}{#2}
+  \hypertarget{idea:#1}{}
+  \vspace{0.5cm}
+  \begin{center}
+    {\LARGE\bfseries #2\par}
+    \vspace{0.3cm}
+    {\large #3\par}
+  \end{center}
+  \vspace{1cm}
+}
+
+
+% Comandos para seções estruturadas
+\newcommand{\resumo}[2]{\subsection*{Resumo}\par #1 \\ \noindent\textbf{Palavras-chave:} #2\par\vspace{0.5cm}}
+\newcommand{\introducao}[1]{\subsection*{Introdução}\par #1}
+\newcommand{\objetivos}[1]{\subsection*{Objetivos}\par #1}
+\newcommand{\metodologia}[1]{\subsection*{Metodologia}\par #1}
+\newcommand{\justificativa}[1]{\subsection*{Justificativa}\par #1}
+\newcommand{\resultados}[1]{\subsection*{Resultados Esperados}\par #1}
