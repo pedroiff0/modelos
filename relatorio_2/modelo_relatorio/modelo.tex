@@ -1,0 +1,110 @@
+% ============================
+% Modelo
+% ============================
+    \pagenumbering{arabic}
+    \pagestyle{empty}
+    \hypersetup{pageanchor=false}
+    % =======================
+    % Diretórios principais
+    % =======================
+    \edef\caminhopretex{./pretextuais}
+    \edef\caminhotex{./textuais}
+    \edef\caminhopostex{./postextuais}
+
+    % =======================
+    % Pré-textuais
+    % =======================
+    \IfStrEq{\capa}{sim}{%
+    \IfFileExists{\caminhopretex/01-capa.tex}{\include{\caminhopretex/01-capa}}{%
+        \textbf{Erro: Arquivo de capa.tex não encontrado.}
+    }
+    }{}
+
+    \setcounter{page}{1}
+
+    \IfStrEq{\folhaderosto}{sim}{%
+    \IfFileExists{\caminhopretex/02-folharosto.tex}{\include{\caminhopretex/02-folharosto}}{%
+        \textbf{Erro: Arquivo de folharosto.tex não encontrado.}
+    }
+    }{}
+
+    \IfStrEq{\figuras}{sim}{%
+    \IfFileExists{\caminhopretex/03-ilustracoes.tex}{\include{\caminhopretex/03-ilustracoes}}{%
+        \textbf{Erro: Arquivo de ilustracoes.tex não encontrado.}
+    }
+    }{}
+
+    \IfStrEq{\tabelas}{sim}{%
+    \IfFileExists{\caminhopretex/04-tabelas.tex}{\include{\caminhopretex/04-tabelas}}{%
+        \textbf{Erro: Arquivo de tabelas.tex não encontrado.}
+    }
+    }{}
+
+    \IfStrEq{\sumario}{sim}{%
+    \IfFileExists{\caminhopretex/05-sumario.tex}{\include{\caminhopretex/05-sumario}}{%
+        \textbf{Erro: Arquivo 05-sumario.tex não encontrado.}
+    }
+    }{}
+
+    % =======================
+    % Textuais
+    % =======================
+    \clearpage
+    \hypersetup{pageanchor=true}
+    \pagestyle{textualbar}
+    \IfStrEq{\introducao}{sim}{%
+    \IfFileExists{\caminhotex/01-introducao.tex}{\input{\caminhotex/01-introducao}}{%
+        \textbf{Erro: Arquivo de introducao.tex não encontrado.}
+    }
+    }{}
+
+    \IfStrEq{\metodologia}{sim}{%
+    \IfFileExists{\caminhotex/02-metodologia.tex}{\input{\caminhotex/02-metodologia}}{%
+        \textbf{Erro: Arquivo de metodologia.tex não encontrado.}
+    }
+    }{}
+
+    \IfStrEq{\resultados}{sim}{%
+    \IfFileExists{\caminhotex/03-resultados.tex}{\input{\caminhotex/03-resultados}}{%
+        \textbf{Erro: Arquivo de resultados.tex não encontrado.}
+    }
+    }{}
+
+    \IfStrEq{\conclusao}{sim}{%
+    \IfFileExists{\caminhotex/04-conclusoes.tex}{\input{\caminhotex/04-conclusoes}}{%
+        \textbf{Erro: Arquivo de conclusoes.tex não encontrado.}
+    }
+    }{}
+
+    % =======================
+    % Pós-textuais
+    % =======================
+    \clearpage
+    \pagestyle{posttextual}
+    \makeatletter
+    \let\ps@plain\ps@posttextual
+    \makeatother
+    \newpage
+    \IfStrEq{\referencias}{sim}{%
+    \IfFileExists{\caminhopostex/01-referencias.tex}{\include{\caminhopostex/01-referencias}}{%
+        \textbf{Erro: Arquivo de referencias.tex não encontrado.}
+    }
+    }{}
+
+    % \IfStrEq{\glossarioo}{sim}{%
+    % \IfFileExists{\caminhopostex/02-glossario.tex}{\include{\caminhopostex/02-glossario}}{%
+    %     \textbf{Erro: Arquivo de glossario.tex não encontrado.}
+    % }
+    % }{}
+
+    \IfStrEq{\apendices}{sim}{%
+    \IfFileExists{\caminhopostex/03-apendice.tex}{\include{\caminhopostex/03-apendice}}{%
+        \textbf{Erro: Arquivo de apendices.tex não encontrado.}
+    }
+    }{}
+
+    \IfStrEq{\anexos}{sim}{%
+    \IfFileExists{\caminhopostex/04-anexos.tex}{\include{\caminhopostex/04-anexos}}{%
+        \textbf{Erro: Arquivo de anexos.tex não encontrado.}
+    }
+    }{}
