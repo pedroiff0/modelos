@@ -1,0 +1,267 @@
+% --------------------------------------------------- %
+%                    Title                            %
+% --------------------------------------------------- %
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+% --------------------------------------------------- %
+%                      Sumário                        %
+% --------------------------------------------------- %
+\begin{frame}{Sumário}
+  \tableofcontents
+\end{frame}
+
+% --------------------------------------------------- %
+%                      Conceitos                   %
+% --------------------------------------------------- %
+\section{Conceitos}
+\begin{frame}{Definição}
+
+\begin{exampleblock}{}
+\lipsum[1]
+\end{exampleblock}
+
+% Normal text 
+\alert{Alert Text}  
+\exemple{Example Text} 
+\emph{Emphasis Text}
+
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\begin{block}{Simple block}
+  \begin{itemize}
+  	\item ...
+  \end{itemize}
+\end{block}
+
+\begin{exampleblock}{Example block}
+  \begin{itemize}
+  	\item ...
+  \end{itemize}
+\end{exampleblock}
+
+\begin{alertblock}{Alert block}
+  \begin{itemize}
+  	\item ...
+  \end{itemize}
+\end{alertblock}
+
+\end{column}
+
+\begin{column}{0.5\textwidth}
+
+\boxpurple{
+\centering
+A purple box}
+
+\boxorange{
+\centering
+An orange box}
+
+\boxgrey{
+\centering
+A gray box}
+
+\begin{tcolorbox}[tablegreen,tabularx={X||Y|Y|Y|Y||Y}, boxrule=0.5pt, title=My price table]
+Color & Price 1  & Price 2  & Price 3 \\\hline\hline
+Red   & 10.00   & 20.00   &  30.00 \\\hline
+Green    & 20.00   & 30.00   &  40.00  \\\hline
+Blue    & 30.00   & 40.00   &  50.00 \\\hline\hline
+Orange  & 60.00   & 90.00   & 120.00 
+\end{tcolorbox}
+
+\end{column}
+
+\end{columns}
+
+\begin{block}{Características Principais}
+\begin{itemize}
+    \item Sequência de instruções executadas de cima para baixo
+    \item Organização em procedimentos/funções
+    \item Divisão de tarefas complexas em subtarefas menores
+    \item Controle de fluxo através de estruturas sequenciais
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Grandes Nomes}
+\begin{alertblock}{Outputs:}
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.3\linewidth]{john.jpeg}
+    \includegraphics[width=0.3\linewidth]{dennis.jpeg}
+    \includegraphics[width=0.3\linewidth]{niklaus.jpeg}
+    \caption{Esquerda: John Backus \cite{ibm_backus}; Meio: Dennis Ritchie \cite{wired_ritchie}; Direita: Niklaus Wirth \cite{cacm_wirth}}
+\end{figure}
+\end{alertblock}
+\end{frame}
+
+% \section{Para quê serve?}
+\begin{frame}{Contexto Histórico}
+
+\begin{exampleblock}{Examples block}
+\begin{itemize}
+    \ite*m Sequência de instruções executadas de cima para baixo
+    \item Organização em procedimentos/funções
+    \item Divisão de tarefas complexas em subtarefas menores
+    \item Controle de fluxo através de estruturas sequenciais
+\end{itemize}
+\end{exampleblock}
+
+\begin{alertblock}{Origens:}
+\begin{itemize}
+    \item \emph{FORTRAN} (1957): Primeira linguagem procedural de alto nível, desenvolvida por John Backus na IBM para computação científica e matemática
+    \item COBOL (1959): Desenvolvida pelo CODASYL para processamento de dados empresariais
+    \item ALGOL (1958-1960): Influenciou o design de muitas linguagens modernas
+    \item BASIC (1964): Criada para fins educacionais, tornando a programação mais acessível
+\end{itemize}
+\end{alertblock}
+
+\begin{block}{Evolução:}
+\begin{itemize}
+    \item Pascal (1970): Criada por Niklaus Wirth para incentivar boas práticas de programação estruturada
+    \item C (1972): Desenvolvida por Dennis Ritchie, tornou-se fundamental para programação de sistemas
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Motivação}
+\begin{block}{Objetivos principais:}
+    \begin{itemize}
+    \item Decomposição de problemas: \emph{Dividir problemas complexos em partes menores e gerenciáveis (procedimentos)}
+    \item Reutilização de código: Através de funções e procedimentos bem definidos
+    \item Manutenção: Código organizado em módulos facilita manutenção
+    \item Eficiência: Controle direto sobre recursos do sistema
+    \item Execução: Fluxo de execução claro e sequencial
+\end{itemize}
+\end{block}
+
+\begin{block}{Filosofia: }
+\begin{enumerate}
+    \item Foco em \emph{como fazer} as coisas (procedimentos)
+    \item Dados e funções são tratados separadamente
+    \item Sequência de passos bem definida
+\end{enumerate}
+\end{block}
+\end{frame}
+
+\end{frame}
+
+
+\section{Exemplos de Uso}
+
+\begin{frame}{Aplicações Práticas}
+
+\boxyellow{
+\centering
+...}
+
+\boxorange{
+\centering
+...}
+
+\boxbrown{
+\centering
+...}
+
+\boxpurple{
+\centering
+...
+}
+
+\boxblue{
+\centering
+...
+}
+
+\boxgrey{
+\centering
+...}
+
+\boxgreen{
+\centering
+...
+}
+
+\boxblack{
+\centering
+...}
+
+\end{frame}
+
+\section{Códigos}
+
+\begin{frame}[fragile]
+\frametitle{Exemplo 1: Cotação Dólar}
+
+\begin{lstlisting}[language=Python]
+import requests
+
+def buscar_cotacoes(base="USD"):
+    """Busca as cotações a partir de uma moeda base"""
+    url = f"https://api.exchangerate-api.com/v4/latest/{base}"
+    response = requests.get(url)
+    if response.status_code == 200:
+        return response.json()
+    else:
+        return None
+
+def pegar_cotacao(data, moeda="BRL"):
+    """Extrai a cotação de uma moeda específica"""
+    if data and "rates" in data:
+        return data["rates"].get(moeda, None)
+    return None
+
+def exibir_cotacao(valor, moeda="BRL"):
+    """Mostra a cotação formatada"""
+    if valor:
+        print(f"Cotação do dólar em {moeda}: {valor}")
+    else:
+        print("Não foi possível obter a cotação.")
+
+# Programa principal (procedural)
+dados = buscar_cotacoes("USD")
+cotacao_brl = pegar_cotacao(dados, "BRL")
+exibir_cotacao(cotacao_brl, "BRL") 
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Exemplo 2: Verificação de Divisibilidade}
+\begin{lstlisting}[language=C]
+#include <stdio.h>
+
+// Funcao para obter entrada do usuario
+int obterNumero() {
+    int num;
+    printf("Digite um numero inteiro: ");
+    scanf("%d", &num);
+    return num;
+}
+
+// Funcao para verificar divisibilidade por 3
+int isDivisivelPor3(int n) {
+    return (n % 3 == 0);
+}
+
+int main() {
+    int numero = obterNumero();
+    
+    if (isDivisivelPor3(numero)) {
+        printf("%d e divisivel por 3\n", numero);
+    } else {
+        printf("%d nao e divisivel por 3\n", numero);
+    }
+    
+    return 0;
+}
+\end{lstlisting}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks]{Referências}
+\printbibliography
+\end{frame}

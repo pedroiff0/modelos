@@ -1,0 +1,220 @@
+\documentclass{if-beamer}
+
+% Garantir suporte a caracteres acentuados (UTF-8)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Listings: ensure UTF-8 source code is handled correctly
+\lstset{inputencoding=utf8}
+
+% Improve line-breaking and reduce overfull boxes
+% \usepackage{microtype}
+
+\newcommand{\PHRA}{Pedro Henrique Rocha de Andrade}
+\newcommand{\phra}{P. H. R. Andrade}
+\newcommand{\ifflu}{Instituto Federal Fluminense}
+\newcommand{\iffsigla}{IFF}
+\newcommand{\cbji}{\textit{Campus} Bom Jesus do Itabapoana}
+\newcommand{\csecbji}{CSECBJI}
+\newcommand{\engcomp}{Bacharelado em Engenharia de Computação}
+\newcommand{\titulo}{Titulo bem legal}
+\newcommand{\disciplina}{Disciplina}
+
+
+% --------------------------------------------------- %
+%                  Presentation info	              %
+% --------------------------------------------------- %
+\title{\titulo}
+\subtitle{\disciplina}
+\author[\phra]{
+    \PHRA
+}
+\institute[\iffsigla]{
+    \ifflu\\
+    \cbji\\
+    \engcomp
+}
+\edef\tmp{\today}
+\date{\tmp}
+% \logo{
+% \includegraphics[scale=0.03, trim=5cm 9cm 5cm 9cm, clip]{figuras/ifflogo.pdf}
+% }
+
+\subject{Tópico} % metadata
+
+% \graphicspath{{figuras/}}
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+\hfuzz=1000pt
+\vfuzz=1000pt
+
+\begin{document}
+
+% Remove continuation labels (I, II, ...) on multi-page frames
+\setbeamertemplate{frametitle continuation}{}
+
+% --------------------------------------------------- %
+%                    Title                            %
+% --------------------------------------------------- %
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% --------------------------------------------------- %
+%                      Sumário                        %
+% --------------------------------------------------- %
+\begin{frame}{Sumário}
+  \tableofcontents
+\end{frame}
+
+% --------------------------------------------------- %
+%                      Conceitos                   %
+% --------------------------------------------------- %
+\section{Conceitos}
+
+\begin{frame}[allowframebreaks,fragile]{Definição}
+
+% Ensure columns fit in the fra\tme width
+\begin{exampleblock}{Simple block}
+  \begin{itemize}
+    \item Use blocos para agrupar informações relacionadas.
+    \item Excelente para destacar definições ou conceitos importantes.
+  \end{itemize}
+\end{exampleblock}
+
+\begin{exampleblock}{Example block}
+  \begin{itemize}
+    \item Mostre um cenário real ou um pedaço de código relevante.
+    \item Facilita a compreensão com um exemplo concreto.
+  \end{itemize}
+\end{exampleblock}
+
+\begin{alertblock}{Alert block}
+  \begin{itemize}
+    \item Destaque avisos, cuidados ou erros comuns.
+    \item Ajuda o público a evitar armadilhas comuns.
+  \end{itemize}
+\end{alertblock}
+
+\boxpurple{
+\centering
+A purple box
+}
+
+\boxorange{
+\centering
+An orange box
+}
+
+\boxgrey{
+\centering
+A gray box
+}
+
+\begin{block}{Exemplo de tabela}
+\begin{tcolorbox}[tablegreen,tabularx={X||Y|Y|Y|Y||Y}, boxrule=0.5pt, title=My price table]
+Color & Price 1  & Price 2  & Price 3 \\\hline\hline
+Red   & 10.00   & 20.00   &  30.00 \\\hline
+Green    & 20.00   & 30.00   &  40.00  \\\hline
+Blue    & 30.00   & 40.00   &  50.00 \\\hline\hline
+Orange  & 60.00   & 90.00   & 120.00 
+\end{tcolorbox}
+\end{block}
+
+\begin{block}{Características Principais}
+\begin{itemize}
+    \item Sequência de instruções
+    \item Procedimentos e funções
+    \item Subtarefas
+    \item Fluxo sequencial
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Contexto Histórico}
+
+\begin{exampleblock}{Por que este tema importa?}
+Blocos e itens ajudam a organizar ideias de forma clara e didática.
+\end{exampleblock}
+
+\begin{alertblock}{Origens:}
+Muitos templates de apresentação usam blocos para segmentar informações e facilitar a leitura.
+\end{alertblock}
+
+\begin{block}{Evolução:}
+Com o tempo, surgiram macros e estilos que permitem aplicar cores e layouts rapidamente.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Motivação}
+Organizar o conteúdo em blocos torna a apresentação mais acessível para o público.
+
+\begin{block}{Filosofia: }
+A ideia é separar conceitos, exemplos e avisos para que cada parte seja clara e fácil de seguir.
+\end{block}
+
+\end{frame}
+
+\section{Exemplos de Uso}
+
+\begin{frame}{Aplicações Práticas}
+
+\boxyellow{
+\centering
+Use para destacar dicas rápidas ou orientações importantes.}
+
+\boxorange{
+\centering
+Mostre um exemplo de uso ou um fluxo de trabalho passo a passo.}
+
+\boxbrown{
+\centering
+Apresente resultados ou conclusões de um experimento.}
+
+\boxpurple{
+\centering
+Liste recursos recomendados ou referências úteis.}
+
+\boxblue{
+\centering
+Apresente vantagens e desvantagens de uma abordagem.}
+
+\boxgrey{
+\centering
+Inclua observações ou notas de rodapé relevantes.}
+
+\boxgreen{
+\centering
+Destaque boas práticas e padrões a seguir.}
+
+\boxblack{
+\centering
+Alerta sobre erros comuns.}
+
+\end{frame}
+
+\section{Códigos}
+
+% \begin{frame}[allowframebreaks]{Exemplo 1}
+% \begin{lstlisting}[language=Python]
+% import requests
+% \end{lstlisting}
+% \end{frame}
+
+% \begin{frame}[allowframebreaks]{Exemplo 2}
+% \begin{lstlisting}[language=C]
+% #include <stdio.h>
+% \end{lstlisting}
+% \end{frame}
+
+\section*{Referências}
+
+\begin{frame}[allowframebreaks]{Referências}
+\bibliography{referencias}
+\end{frame}
+
+\end{document}
