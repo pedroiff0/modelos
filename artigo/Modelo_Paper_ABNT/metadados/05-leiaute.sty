@@ -1,0 +1,73 @@
+% ============================
+% LEIAUTE DE EXIBIÇÃO (ABNT NBR 6022:2018)
+% ============================
+
+% Capa / sumário / referências: título centralizado em caixa alta (ABNT)
+\newcommand{\capitulo}[1]{%
+  \begin{center}
+    {\bfseries\MakeUppercase{#1}}\par
+    \vspace{1.5\baselineskip}
+  \end{center}
+}
+
+\newcommand{\capitulosumario}[1]{%
+  \phantomsection
+  \begin{center}
+    {\bfseries\MakeUppercase{#1}}\par
+    \vspace{1.5\baselineskip}
+  \end{center}
+  \addcontentsline{toc}{section}{\protect\numberline{}\textbf{\MakeUppercase{#1}}}
+}
+
+% Nomes exibidos nas listas (ABNT exige caixa alta)
+\addto\captionsbrazilian{%
+  \renewcommand{\listfigurename}{\bfseries\MakeUppercase{Lista de Figuras}}%
+  \renewcommand{\listtablename}{\bfseries\MakeUppercase{Lista de Tabelas}}%
+}
+
+% Margens do documento (ajustadas para layout mais compacto)
+\geometry{a4paper,left=2cm,right=2cm,top=2cm,bottom=2cm}
+
+% Seções (ABNT): seções em caixa alta e negrito, alinha à esquerda
+\titleformat{\section}[hang]
+  {\normalfont\bfseries\small\MakeUppercase}{\thesection}{1em}{}
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries\small}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[hang]
+  {\normalfont\bfseries\small}{\thesubsubsection}{1em}{}
+
+% Espaçamento antes e depois dos títulos
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{\baselineskip}{\baselineskip}
+
+% Cabeçalho/rodapé padrão (a partir da 2ª página)
+\setlength{\headheight}{15pt}
+\fancypagestyle{textualbar}{%
+  \fancyhf{}
+  % Cabeçalho: shorttitle à esquerda, shortauthors à direita
+  \fancyhead[L]{\small\textbf{\shorttitle}}
+  \fancyhead[R]{\small\textbf{\shortauthors}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  % Rodapé: número de página centralizado
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\footrulewidth}{0pt}
+}
+% Define estilo padrão a partir da 2ª página
+\pagestyle{textualbar}
+% Pós-textual mantém numeração no rodapé sem cabeçalho
+\fancypagestyle{posttextual}{%
+  \fancyhf{}
+  % \fancyhead[L]{\curso}
+  \fancyhead[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+% Páginas que usam plain seguem o mesmo padrão
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}

@@ -1,0 +1,136 @@
+% ============================
+% FORMATAÇÃO ABNT (NBR 6022:2018)
+% ============================
+
+% Fonte e espaçamento
+\singlespacing
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.25cm}
+\raggedbottom
+
+% Ambiente simplificado para Resumo / Abstract (controle via variáveis em modelo.tex)
+\newcommand{\imprimirResumo}{%
+  \begin{resumoformatado}{RESUMO}
+  \resumoTexto\par
+  \vspace{0.2\baselineskip}
+  \noindent\textbf{Palavras-chave:} \resumoPalavrasChave
+  \end{resumoformatado}
+}
+
+\newcommand{\imprimirAbstract}{%
+  \begin{resumoformatado}{ABSTRACT}
+  \abstractTexto\par
+  \vspace{0.2\baselineskip}
+  \noindent\textbf{Keywords:} \abstractKeywords
+  \end{resumoformatado}
+}
+
+% Colunas (artigo): espaçamento entre colunas (reduzido)
+\setlength{\columnsep}{0.7cm}
+
+% Justifica o texto (ABNT exige texto justificado)
+\justifying
+
+% Remove hifenização excessiva
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% Citação direta longa (3 linhas ou mais)
+\newenvironment{citacaolonga}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{4cm}%
+    \setlength{\rightmargin}{0cm}%
+  }%
+  \item\relax\footnotesize\singlespacing
+}{%
+  \end{list}
+}
+
+% Níveis 4 e 5
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\titleclass{\subsubsubsubsection}{straight}[\subsubsubsection]
+
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+
+\newcounter{subsubsubsubsection}[subsubsubsection]
+\renewcommand{\thesubsubsubsubsection}{\thesubsubsubsection.\arabic{subsubsubsubsection}}
+
+% Formatação dos títulos por nível
+% Nível 1: negrito e caixa alta
+\titleformat{\section}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont\MakeUppercase}
+  {\thesection}{1em}{}
+
+% Nível 2: negrito
+\titleformat{\subsection}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsection}{1em}{}
+
+% Nível 3: normal
+\titleformat{\subsubsection}[hang]
+  {\normalfont\fontsize{12}{14}\selectfont}
+  {\thesubsubsection}{1em}{}
+
+% Nível 4: negrito e itálico
+\titleformat{\subsubsubsection}[hang]
+  {\normalfont\bfseries\itshape\fontsize{12}{14}\selectfont}
+  {\thesubsubsubsection}{1em}{}
+
+% Nível 5: itálico
+\titleformat{\subsubsubsubsection}[hang]
+  {\normalfont\itshape\fontsize{12}{14}\selectfont}
+  {\thesubsubsubsubsection}{1em}{}
+
+% Espaçamento vertical entre títulos
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsubsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsubsubsection}{0pt}{\baselineskip}{\baselineskip}
+
+% Profundidade de numeração e sumário (controladas por \subnivel)
+\setcounter{secnumdepth}{\numexpr\subnivel-1\relax}
+\setcounter{tocdepth}{\numexpr\subnivel-1\relax}
+
+% Mapeamento de níveis de bookmark para títulos customizados
+\makeatletter
+\providecommand*{\toclevel@subsubsubsection}{4}
+\providecommand*{\toclevel@subsubsubsubsection}{5}
+\makeatother
+
+% Notas de rodapé (ABNT)
+\setlength{\footnotesep}{8pt}
+\setlength{\skip\footins}{12pt}
+\renewcommand{\footnoterule}{%
+  \kern-3pt\hrule width 0.4\columnwidth\kern 2.6pt
+}
+
+% Apêndices com letra (A, B, ..., Z, AA, AB, ...)
+\usepackage{alphalph}
+\newcommand{\appendixLettering}{%
+  \appendix
+  \setcounter{section}{0}%
+  \renewcommand{\thesection}{\AlphAlph{\value{section}}}%
+  % Redefine seção para incluir "Apêndice" no título
+  \titleformat{\section}[hang]
+    {\normalfont\bfseries\fontsize{12}{14}\selectfont}{\thesection}{1em}{}
+}
+
+% Comando simples para criar apêndices no formato "Apêndice A - Título"
+\newcommand{\apendice}[1]{%
+  \refstepcounter{section}%
+  \section*{Apêndice \thesection{} -- #1}%
+  \addcontentsline{toc}{section}{Apêndice \thesection{} -- #1}%
+}
+
+% Contador separado para anexos (A, B, ..., Z, AA, AB, ...)
+\newcounter{anexo}
+\renewcommand{\theanexo}{\AlphAlph{\value{anexo}}}
+
+% Comando para anexos no mesmo estilo de apêndices (Anexo A - Título)
+\newcommand{\anexo}[1]{%
+  \refstepcounter{anexo}%
+  \section*{Anexo \theanexo{} -- #1}%
+  \addcontentsline{toc}{section}{Anexo \theanexo{} -- #1}%
+}

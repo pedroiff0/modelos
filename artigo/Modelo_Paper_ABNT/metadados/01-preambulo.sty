@@ -1,0 +1,124 @@
+% PREÂMBULO - CONFIGURAÇÕES ABNT (CLASSE ARTICLE)
+% ====================================================
+% \usepackage{abntex2}
+% \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{lipsum}
+% \usepackage{times}
+\usepackage{geometry}
+\geometry{margin=2cm}
+\usepackage{setspace}
+\singlespacing
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{etoolbox}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{changepage}
+\usepackage{ragged2e}
+\usepackage{siunitx}
+% \usepackage{luacode} % Comando para usar o LuaLaTeX
+\usepackage{xstring} % Manipulação de strings
+\usepackage{pgffor} % Laços de repetição em LaTeX
+\usepackage{textcase} % Comando para letras maiúsculas
+\usepackage{environ}
+\usepackage{enumitem}
+\usepackage[titles]{tocloft}
+\usepackage{graphicx} % Figuras básicas
+\usepackage{float}    % Posicionamento preciso
+\usepackage{booktabs} % Tabelas profissionais
+\usepackage{subcaption} % Subfiguras
+\usepackage{tikz}      % Diagramas vetoriais
+\usepackage{pgfplots}  % Gráficos vetoriais
+\pgfplotsset{compat=1.18}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{listings} % Códigos em LaTeX (listings)
+\usepackage{xcolor}
+\usepackage{indentfirst} % Garante recuo mesmo no primeiro parágrafo
+% \usepackage{fontspec}
+\usepackage{lmodern}
+\usepackage[scaled=1]{helvet}
+\usepackage[none]{hyphenat}
+\usepackage[hidelinks,colorlinks=false,linkcolor=false,citecolor=black,urlcolor=blue]{hyperref}
+% \usepackage[citecolor=black, urlcolor=blue]{hyperref}
+\usepackage[alf, abnt-emphasize=bf, abnt-etal-list=1, abnt-etal-cite=1, url=false, doi=false]{abntex2cite}
+\usepackage{caption}
+\usepackage{hypcap}
+\usepackage{bookmark}
+\usepackage{url}
+
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+
+\sisetup{
+  output-decimal-marker = {,},  % Define a vírgula como separador decimal.
+  range-phrase          = { a }   % Define ' a ' como o texto para faixas (ranges).
+}
+
+\renewcommand{\sin}{\,\text{sen} }
+
+\newcommand{\phra}[1]{{\textcolor{teal}{[PHRA: #1]}}}
+\hfuzz=1000pt
+\vfuzz=1000pt
+
+% Fonte global sem serifa (estilo Arial/Helvetica)
+\renewcommand{\familydefault}{\sfdefault}
+
+% Configuração básica para listagens de código
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codegreen}{rgb}{0.0,0.5,0.0}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{abntcode}{%
+  backgroundcolor=\color{backcolour},
+  basicstyle=\ttfamily\small,
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{codepurple},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{red},
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!30},
+  numbers=left,
+  numbersep=5pt,
+  xleftmargin=10pt,
+  xrightmargin=10pt,
+  captionpos=t,
+  aboveskip=1em,
+  belowskip=1em,
+  showstringspaces=false,
+}
+
+% Ambiente de listagens (códigos) em estilo ABNT
+% - Use \begin{lstlisting}[style=abntcode,caption={...}] ... \end{lstlisting}
+% - Se quiser legendar como "Algoritmo 1 -- ...", coloque o texto do título
+%   apenas em caption.
+% - Para inserir fonte centrada, use \fonte{...} após o bloco.
+
+\renewcommand{\lstlistingname}{Algoritmo}
+\lstset{captionpos=t}
+
+\DeclareCaptionLabelFormat{abntformat}{\textbf{#1~#2}}
+
+
+%-------------------------------------------------------------------
+% 4. BLOCO DE TÍTULO, AUTORES E RESUMO
+%-------------------------------------------------------------------
+% O título e autores são formatados manualmente em pretex/00-cabecalho.tex.
+% (ABNT exige controle específico sobre caixa alta e alinhamento.)
+
+% \renewcommand{\abstractname}{\bfseries{ABSTRACT}}
+
+\NewEnviron{resumoformatado}[1]{%
+  \begin{center}
+    \textbf{\MakeUppercase{#1}}
+  \end{center}
+  \small
+  \BODY
+  \par\vspace{1.2\baselineskip} % Espaço após a última linha
+}

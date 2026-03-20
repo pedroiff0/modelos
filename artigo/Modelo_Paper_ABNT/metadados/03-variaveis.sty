@@ -1,0 +1,102 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                  VARIÁVEIS (DADOS ESPECÍFICOS DO DOCUMENTO)      %
+%       Essas variáveis devem ser ajustadas para cada novo documento.        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% n + 1 
+\def\subnivel{6}
+
+\def\caminhofig{./img/}
+% --- Controle de exibição (use true/false)
+\newif\ifshowtitle
+\newif\ifshowabstract
+\newif\ifshowidentificacao
+\newif\ifshowdisponibilidade
+
+% Valores padrão
+\showtitletrue
+\showabstracttrue
+\showidentificacaotrue
+\showdisponibilidadetrue
+% Título específico
+\def\titulo{Um Titulo}
+\def\tituloen{A Title}
+\def\subtitulo{Um subtitulo}
+
+% Título curto (para cabeçalho)
+\def\shorttitle{Titulo Curto}
+% Autores curtos (para cabeçalho, separados por vírgula)
+\def\shortauthors{de Andrade, P. H. R.}
+
+% Datas importantes
+\def\datasubmissao{00 de mês de 2026}
+\def\dataaprovacao{00 de mês de 2026}
+
+% Identificação e disponibilidade (opcional - em uma linha)
+\def\identificacaoDisponibilidade{\textbf{Identificação e disponibilidade:} 12345/2026; disponível em https://example.com}
+
+% Resumo / Abstract (controle via arquivo "modelo.tex")
+\def\resumoTexto{Este trabalho apresenta um resumo técnico do conteúdo.}
+\def\resumoPalavrasChave{Cachorro; Gato; Xuxu}
+
+\def\abstractTexto{This work presents a technical summary of the content.}
+\def\abstractKeywords{Dog; Cat; Xuxu}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                  VARIÁVEIS INTERNAS (NÃO MEXER!)                            %
+%         Usadas pela lógica do documento, não devem ser alteradas.          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\capa{sim} % "não conta"
+\def\folhaderosto{sim} % 2 | 1
+\def\figuras{sim} % 11 | 4 | 2
+\def\tabelas{} % 
+\def\sumario{sim} % 15 |8 | 6
+
+\def\introducao{sim}
+\def\metodologia{sim}
+\def\resultados{sim}
+\def\conclusao{sim}
+
+\def\referencias{sim}
+\def\apendices{sim}
+\def\anexos{sim}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%           VARIÁVEIS FIXAS (DADOS DO CABEÇALHO E INFORMAÇÕES GERAIS)        %
+%   Essas variáveis geralmente não mudam entre diferentes documentos.        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --- Seus Dados Pessoais ---
+\def\instituicao{Instituto Federal de Educação, Ciência e Tecnologia Fluminense}
+\def\shortinstituicao{Instituto Federal Fluminense}
+\def\siglainstituicao{IFF}
+\def\campus{\textit{Campus} Bom Jesus do Itabapoana} 
+\def\curso{Bacharelado em Engenharia de Computação}
+\def\csecbji{CSECBJI}
+
+\def\disciplinaFormatada{Disciplina}
+
+% Autores (formato ABNT: nomes completos em caixa alta, com notas de rodapé)
+\def\autorUm{Pedro Henrique Rocha de Andrade}
+\def\autorDois{Maria Luiza Linhares Dantas}
+\def\autorTres{Ana Cecília Soja}
+\def\autoresAbnt{\MakeUppercase{\autorUm}$^{1}$, \MakeUppercase{\autorDois}$^{2}$, \MakeUppercase{\autorTres}$^{1}$}
+
+% Afiliações para notas de rodapé
+\def\afilUm{Instituto Federal Fluminense, Campus Bom Jesus do Itabapoana, RJ, Brasil}
+\def\afilDois{Instituto de Astrofísica, Pontificia Universidad Católica de Chile, Santiago, Chile}
+
+% usado apenas para citações no texto
+\def\abrev{de Andrade, P. H. R.}
+
+\def\professor{Professor}
+% \def\orientador{Dra. Ana Cecília Soja}
+% \def\coorientador{Dr. Fabrício Barros Gonçalves}
+% \def\coorientadora{Dra. Maria Luiza Linhares Dantas}
+
+% --- Dados da Instituição/Curso ---
+\def\local{Bom Jesus do Itabapoana}
+\def\estado{RJ}
+\def\ano{2026}
