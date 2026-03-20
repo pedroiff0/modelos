@@ -1,0 +1,18 @@
+% ================================================
+% CONTADORES E COMANDOS PARA EXEMPLOS
+% ================================================
+
+% -------------------------------------------------
+% 1. Contador para exemplos padrão
+% -------------------------------------------------
+% Define um contador chamado "exemplos" para numerar exemplos
+\newcounter{exemplos}
+
+% -------------------------------------------------
+% 2. Comando para criar um exemplo padrão
+% -------------------------------------------------
+% Incrementa o contador e exibe o número do exemplo
+\newcommand{\exemplo}{
+    \stepcounter{exemplos}%         % Incrementa o contador
+    \arabic{exemplos}%              % Exibe o número do contador em algarismos arábicos
+}

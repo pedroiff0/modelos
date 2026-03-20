@@ -1,0 +1,350 @@
+% ============================
+% Lista de Exercícios
+% ============================
+\IfStrEq{\tipo}{Lista de Exercícios}{%
+    % ============================
+    % Header
+    % ============================
+    \IfStrEq{\cabecalho}{sim}{\input{elementos/header}}{\input{elementos/header}}
+
+    % ============================
+    % Caixa Instruções
+    % ============================
+    \IfStrEq{\caixa}{sim}{\caixaInfoLista}{}
+    \def\arquivoUsado{lista}
+    \def\arquivoUsadoS{listas}
+    
+    % ============================
+    % Caminhos 
+    % ============================
+    \edef\caminhoLista{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoS/\arquivoUsado\numero/\arquivoUsado\numero.tex}
+    \edef\caminhoSolucao{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoS/\arquivoUsado\numero/\solucao\arquivoUsado\numero.tex}
+    \edef\caminhofigura{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoS/\arquivoUsado\numero/}
+    
+    % ============================
+    % Revisão
+    % ============================
+    \IfStrEq{\escolharev}{sim}{%
+        \IfFileExists{\caminhoRevisao}{\input{\caminhoRevisao}}{%
+            \textbf{Erro: Arquivo de revisão da lista não encontrado.}
+        }
+    }{}
+
+    % ============================
+    % Lista
+    % ============================
+    \IfFileExists{\caminhoLista}{\input{\caminhoLista}}{%
+        \textbf{Erro: Arquivo da lista não encontrado.}
+    }
+
+    % ============================
+    % Solução
+    % ============================
+    \newpage
+    \IfStrEq{\escolha}{sim}{%
+        \IfFileExists{\caminhoSolucao}{\input{\caminhoSolucao}}{%
+            \textbf{Erro: Arquivo de solução da lista não encontrado.}
+        }
+    }{}
+
+    % ============================
+    % Referências
+    % ============================
+    \IfStrEq{\referencias}{sim}{\include{\ano\semestre/referencias}}{}
+}{%
+% ============================
+% Prova
+% ============================
+\IfStrEq{\tipo}{Prova}{%
+    % ============================
+    % Header
+    % ============================
+    \IfStrEq{\cabecalho}{sim}{\input{elementos/header}}{\input{elementos/header}}
+
+    % ============================
+    % Caixa Instruções
+    % ============================
+    \IfStrEq{\caixa}{sim}{\caixaInfoProva}{}
+    \def\arquivoUsado{prova}
+    \def\arquivoUsadoS{provas}
+    
+    % ============================
+    % Caminhos 
+    % ============================
+    \edef\caminhoProva{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoS/\arquivoUsado\numero/\arquivoUsado\numero.tex}
+    \edef\caminhoSolucao{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoS/\arquivoUsado\numero/\solucao\arquivoUsado\numero.tex}
+    \edef\caminhoRevisao{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoS/\arquivoUsado\numero/\revisao\arquivoUsado\numero.tex}
+    
+    % ============================
+    % Revisão
+    % ============================
+    \IfStrEq{\escolharev}{sim}{%
+        \IfFileExists{\caminhoRevisao}{\input{\caminhoRevisao}}{%
+            \textbf{Erro: Arquivo de revisão da prova não encontrado.}
+        }
+    }{}
+
+    % ============================
+    % Prova
+    % ============================
+    \IfFileExists{\caminhoProva}{\input{\caminhoProva}}{%
+        \textbf{Erro: Arquivo da prova não encontrado.}
+    }
+
+    % ============================
+    % Solução
+    % ============================
+    \newpage
+    \IfStrEq{\escolha}{sim}{%
+        \IfFileExists{\caminhoSolucao}{\input{\caminhoSolucao}}{%
+            \textbf{Erro: Arquivo de solução da prova não encontrado.}
+        }
+    }{}
+
+    % ============================
+    % Referências
+    % ============================
+    \IfStrEq{\referencias}{sim}{\include{\ano\semestre/referencias}}{}
+}{%
+% ============================
+% Trabalho
+% ============================
+\IfStrEq{\tipo}{Trabalho}{%
+    % ============================
+    % Header
+    % ============================
+    \IfStrEq{\cabecalho}{sim}{\input{elementos/header}}{\input{elementos/header}}
+
+    % ============================
+    % Caixa Instruções
+    % ============================
+    \IfStrEq{\caixa}{sim}{\caixaInfoTrabalho}{}
+    \def\arquivoUsado{trabalho}
+    \def\arquivoUsadoS{trabalhos}
+    
+    % ============================
+    % Caminhos 
+    % ============================
+    \edef\caminhoTrabalho{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoS/\arquivoUsado\numero/\arquivoUsado\numero.tex}
+    \edef\caminhoSolucao{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoS/\arquivoUsado\numero/\solucao\arquivoUsado\numero.tex}
+    \edef\caminhoRevisao{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoS/\arquivoUsado\numero/\revisao\arquivoUsado\numero.tex}
+    
+    % ============================
+    % Revisão
+    % ============================
+    \IfStrEq{\escolharev}{sim}{%
+        \IfFileExists{\caminhoRevisao}{\input{\caminhoRevisao}}{%
+            \textbf{Erro: Arquivo de revisão do trabalho não encontrado.}
+        }
+    }{}
+
+    % ============================
+    % Trabalho
+    % ============================
+    \IfFileExists{\caminhoTrabalho}{\input{\caminhoTrabalho}}{%
+        \textbf{Erro: Arquivo do trabalho não encontrado.}
+    }
+
+    % ============================
+    % Solução
+    % ============================
+    \newpage
+    \IfStrEq{\escolha}{sim}{%
+        \IfFileExists{\caminhoSolucao}{\input{\caminhoSolucao}}{%
+            \textbf{Erro: Arquivo de solução do trabalho não encontrado.}
+        }
+    }{}
+
+    % ============================
+    % Referências
+    % ============================
+    \IfStrEq{\referencias}{sim}{\include{\ano\semestre/referencias}}{}
+}{%
+% ============================
+% Simulado
+% ============================
+\IfStrEq{\tipo}{Simulado}{%
+    % ============================
+    % Header
+    % ============================
+    \IfStrEq{\cabecalho}{sim}{  
+        \input{elementos/header}
+    }{
+        \input{elementos/header}
+    }
+
+    % ============================
+    % Caixa Instruções
+    % ============================
+    \IfStrEq{\caixa}{sim}{
+        \caixaInfoProva
+    }{}
+    
+    % ============================
+    % Definição de Variáveis
+    % ============================
+    \def\arquivoUsadoSimS{\arquivoUsadoSim s}
+    \def\simulados{simulados}
+    \def\arquivoUsado{\arquivoUsadoSim}  
+    \def\arquivoUsadoS{\arquivoUsadoSimS}  
+    
+    % ============================
+    % Carrega o arquivo do simulado
+    % ============================
+    \IfFileExists{\ano\semestre/\disciplinaEscolhida/\simulados/\simulado.tex}{%
+        \input{\ano\semestre/\disciplinaEscolhida/\simulados/\simulado.tex}
+    }{%
+        \textbf{Erro: Arquivo do simulado não encontrado.}
+    }
+
+    % ============================
+    % Revisão (define questões e soluções)
+    % ============================
+    \IfStrEq{\escolharev}{sim}{%
+        \IfFileExists{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoSimS/\arquivoUsadoSim\numero/\revisao\arquivoUsadoSim\numero.tex}{%
+            \input{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoSimS/\arquivoUsadoSim\numero/\revisao\arquivoUsadoSim\numero.tex}
+        }{%
+            \textbf{Erro: Arquivo de revisão não encontrado.}
+        }
+    }{}
+
+    % ============================
+    % Geração da Lista Aleatória de Questões
+    % ============================
+    \let\oldquestaolistaComAlternativas\questaolistaComAlternativas
+    \let\oldquestaolista\questaolista
+        
+    \renewcommand{\questaolistaComAlternativas}[5]{%
+        \questaoprovaComAlternativas{\resultado}{#1}{#2}{#3}{#4}{#5}%
+    }
+    \renewcommand{\questaolista}[4]{%
+        \questaoprova{\resultado}{#1}{#2}{#3}{#4}%
+    }
+    
+    \edef\listaquestoes{\sortearquestoes{\totalquestoes}{\qntdquestao}}
+    
+    % ============================
+    % Numeração Sequencial das Questões
+    % ============================
+    \newcounter{questaoSequencial}
+    \setcounter{questaoSequencial}{0}
+    
+    \let\oldquestaolistaComAlternativas\questaolistaComAlternativas
+    \let\oldquestaolista\questaolista
+
+    \renewcommand{\questaolistaComAlternativas}[5]{%
+        \stepcounter{questaoSequencial}%
+        \oldquestaolistaComAlternativas{ \thequestaoSequencial}{#2}{#3}{#4}{#5}%
+    }
+    \renewcommand{\questaolista}[4]{%
+        \stepcounter{questaoSequencial}%
+        \oldquestaolista{ \thequestaoSequencial}{#2}{#3}{#4}%
+    }
+    
+    % ============================
+    % Numeração Sequencial das Soluções
+    % ============================
+    \let\oldquestaosolucaoComAlternativas\questaosolucaoComAlternativas
+    \let\oldquestaosolucao\questaosolucao
+    
+    \newcounter{questaoSequencialS}
+    \setcounter{questaoSequencialS}{0}
+    
+    \renewcommand{\questaosolucaoComAlternativas}[7]{%
+        \stepcounter{questaoSequencialS}%
+        \oldquestaosolucaoComAlternativas{ \thequestaoSequencialS}{#2}{#3}{#4}{#5}{#6}{#7}%
+    }
+    \renewcommand{\questaosolucao}[6]{%
+        \stepcounter{questaoSequencialS}%
+        \oldquestaosolucao{ \thequestaoSequencialS}{#2}{#3}{#4}{#5}{#6}%
+    }
+
+    \vspace{1em}
+    % ============================
+    % Impressão das Questões
+    % ============================
+    \foreach \i in \listaquestoes {%
+        \edef\arquivoCompleto{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoSimS/\arquivoUsadoSim\numero/\arquivoUsadoSim\numero.tex}%
+        \ExecuteMetaData[\arquivoCompleto]{questao\i}
+    }
+
+    % ============================
+    % Solução do Simulado
+    % ============================
+    \IfStrEq{\escolha}{sim}{%
+        \newpage
+        \foreach \i in \listaquestoes {%
+            \edef\arquivoCompleto{\ano\semestre/\disciplinaEscolhida/\arquivoUsadoSimS/\arquivoUsadoSim\numero/\solucao\arquivoUsadoSim\numero.tex}%
+            \ExecuteMetaData[\arquivoCompleto]{questaoS\i}
+            \vspace{1em}
+        }
+    }{}% <-- FECHAMENTO DO BLOCO DO SIMULADO
+
+    % ============================
+    % Referências
+    % ============================
+    \IfStrEq{\referencias}{sim}{\include{\ano\semestre/referencias}}{}
+}{%
+% ============================
+% Aulas (todas)
+% ============================
+\IfStrEq{\tipo}{Aulas}{%
+    % ============================
+    % Header
+    % ============================
+    \IfStrEq{\cabecalho}{sim}{\input{elementos/header}}{\input{elementos/header}}
+
+    % ============================
+    % Caixa Instruções
+    % ============================
+    % \IfStrEq{\caixa}{sim}{\caixaInfoAulas}{}
+    \def\arquivoUsadoS{aulas}
+
+    % ============================
+    % Aulas
+    % ============================
+    \edef\caminhoAula{\ano\semestre/\arquivoUsadoS/\arquivoUsadoS.tex}
+        
+    \IfFileExists{\caminhoAula}{\input{\caminhoAula}}{
+        \textbf{Erro: Arquivo de Aulas não encontrado.}
+    }
+
+    % ============================
+    % Referências
+    % ============================
+    \IfStrEq{\referencias}{sim}{\include{\ano\semestre/referencias}}{}
+}{%
+% ============================
+% Ementa
+% ============================
+\IfStrEq{\tipo}{Ementa}{%
+    % ============================
+    % Header
+    % ============================
+    \IfStrEq{\cabecalho}{sim}{\input{elementos/header}}{\input{elementos/header}}
+
+    \def\planejamento{planejamentos}
+    \def\arquivoUsado{ementa}
+    
+    % ============================
+    % Caminhos 
+    % ============================
+    \edef\caminhoEmenta{\ano\semestre/\disciplinaEscolhida/\planejamento/\arquivoUsado.tex}
+    
+    % ============================
+    % Apostila
+    % ============================
+    \IfFileExists{\caminhoEmenta}{\input{\caminhoEmenta}}{%
+        \textbf{Erro: Arquivo da Ementa não encontrado.}
+    }{}
+
+    % ============================
+    % Referências
+    % ============================
+    \IfStrEq{\referencias}{sim}{\input{\ano\semestre/referencias}}{}
+}{
+% ============================
+% Tipo não reconhecido
+% ============================
+\textbf{Erro: Tipo de documento não reconhecido.}
+}}}}}}

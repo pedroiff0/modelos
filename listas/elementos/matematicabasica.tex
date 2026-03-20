@@ -1,0 +1,190 @@
+\% chktex-file 44
+\begin{tcolorbox}[
+    breakable,
+    title=\textbf{Fórmulas, Expansões e Conceitos Essenciais},
+    fonttitle=\bfseries\large,
+    arc=3mm,
+    boxrule=1pt
+]
+    \begin{itemize}[itemsep=1em] % Nível principal: padrão (•) ou traço curto se aninhado em outro itemize (não é o caso aqui)
+
+        \item \textbf{Produtos Notáveis e Fatoração:} \vspace{0.5em}
+            \begin{itemize}[itemsep=0.7em] % Nível secundário: padrão (– ou *)
+                \item $(a \pm b)^2 = a^2 \pm 2ab + b^2$
+                \item $a^2 - b^2 = (a+b)(a-b)$
+                \item $(a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3$
+                \item $a^3 + b^3 = (a+b)(a^2 - ab + b^2)$
+                \item $a^3 - b^3 = (a-b)(a^2 + ab + b^2)$
+                \item $(a+b+c)^2 = a^2+b^2+c^2+2ab+2ac+2bc$
+            \end{itemize}
+        \vspace{0.5em}
+        \item \textbf{Operações com Frações:} ($b, d \neq 0$) \vspace{0.5em}
+            \begin{itemize}[itemsep=0.7em]
+                \item Adição/Subtração: $\frac{a}{b} \pm \frac{c}{d} = \frac{ad \pm bc}{bd}$
+                \item Multiplicação: $\frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd}$
+                \item Divisão: $\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c} = \frac{ad}{bc}$ \quad ($c \neq 0$)
+            \end{itemize}
+        \vspace{0.5em}
+        \item \textbf{Equação do 2º Grau ($ax^2+bx+c=0, a \neq 0$):} \vspace{0.5em}
+            Fórmula de Bhaskara: $x = \frac{-b \pm \sqrt{\Delta}}{2a}$, onde $\Delta = b^2 - 4ac$. \\
+            Soma das raízes ($S$): $x_1+x_2 = -b/a$. Produto das raízes ($P$): $x_1x_2 = c/a$.
+        \vspace{0.5em}
+        \item \textbf{Logaritmos:} (Base $b>0, b\neq1$; Argumentos $M>0, N>0$) \vspace{0.5em}
+            \begin{itemize}[itemsep=0.7em]
+                \item Definição: $\log_b M = x \iff b^x = M$
+                \item Consequências da definição: $\log_b 1 = 0$; $\log_b b = 1$; $\log_b b^k = k$; $b^{\log_b M} = M$.
+                \item Produto: $\log_b (MN) = \log_b M + \log_b N$
+                \item Quociente: $\log_b (M/N) = \log_b M - \log_b N$
+                \item Potência: $\log_b (M^k) = k \cdot \log_b M$
+                \item Mudança de Base: $\log_b M = \frac{\log_c M}{\log_c b}$ (Base $c>0, c\neq1$)
+            \end{itemize}
+        \vspace{0.5em}
+        \item \textbf{Trigonometria Detalhada:} \vspace{0.5em}
+            \begin{itemize}[itemsep=1em] 
+                \item \textbf{Relações Trigonométricas Principais} \vspace{0.5em} % Aumentando espaço antes da lista interna
+                    \begin{itemize} 
+                      \setlength\itemsep{1.2em} 
+                      \setlength\parskip{0pt}
+                      \setlength\parsep{0pt}
+                
+                      \item \textbf{Identidade Fundamental:} 
+                      \[ \sin^2 \theta + \cos^2 \theta = 1 \]
+                      Outras Relações Fundamentais: \vspace{0.3em}
+                      \[ \tan \theta = \frac{\sin \theta}{\cos \theta}; \quad \cot \theta = \frac{\cos \theta}{\sin \theta}; \quad \sec \theta = \frac{1}{\cos \theta}; \quad \csc \theta = \frac{1}{\sin \theta} \]
+                      \[ 1 + \tan^2 \theta = \sec^2 \theta; \quad 1 + \cot^2 \theta = \csc^2 \theta \]
+                
+                      \item \textbf{Adição e Subtração de Ângulos:} 
+                      \[
+                        \begin{cases}
+                          \sin(\alpha \pm \beta) = \sin \alpha \cos \beta \pm \cos \alpha \sin \beta, \\[0.7em]
+                          \cos(\alpha \pm \beta) = \cos \alpha \cos \beta \mp \sin \alpha \sin \beta, \\[0.7em]
+                          \tan(\alpha \pm \beta) = \dfrac{\tan \alpha \pm \tan \beta}{1 \mp \tan \alpha \tan \beta}
+                        \end{cases}
+                      \]
+                
+                      \item \textbf{Ângulo Duplo:} 
+                      \[
+                        \begin{cases}
+                          \sin 2\theta = 2 \sin \theta \cos \theta, \\[0.7em]
+                          \cos 2\theta = \cos^2 \theta - \sin^2 \theta = 2 \cos^2 \theta - 1 = 1 - 2 \sin^2 \theta, \\[0.7em]
+                          \tan 2\theta = \dfrac{2 \tan \theta}{1 - \tan^2 \theta}
+                        \end{cases}
+                      \]
+
+                      \item \textbf{Ângulo Metade (ou Fórmulas de Potência Reduzida):} 
+                      \[
+                        \begin{cases}
+                          \sin^2 \left(\frac{\theta}{2}\right) = \dfrac{1 - \cos \theta}{2} \implies \sin \left(\frac{\theta}{2}\right) = \pm \sqrt{\dfrac{1 - \cos \theta}{2}}, \\[1em]
+                          \cos^2 \left(\frac{\theta}{2}\right) = \dfrac{1 + \cos \theta}{2} \implies \cos \left(\frac{\theta}{2}\right) = \pm \sqrt{\dfrac{1 + \cos \theta}{2}}, \\[1em]
+                          \tan \left(\frac{\theta}{2}\right) = \dfrac{\sin \theta}{1 + \cos \theta} = \dfrac{1 - \cos \theta}{\sin \theta}
+                        \end{cases}
+                      \]
+                    \end{itemize}
+                
+                % \item \textbf{Ciclo Trigonométrico (Representação Visual):} \vspace{0.5em}
+                    \begin{center} 
+                    \includegraphics[width=0.9\linewidth]{elementos/circulotrig.png} \\      
+                    \end{center}
+                    \vspace{0.5em}
+
+                % \item \textbf{Tabela de Valores Trigonométricos Expandida:} \vspace{0.5em}
+                    \begin{center} 
+                    \renewcommand{\arraystretch}{1.8} 
+                    \setlength{\tabcolsep}{2pt} 
+                    % \footnotesize % Removido
+                    \begin{tabular}{|c|c|c|c|c|c|c|c|} 
+                      \hline
+                      \textbf{$\theta$ (gr)} & \textbf{$\theta$ (rd)} & \textbf{$\sin \theta$} & \textbf{$\cos \theta$} & \textbf{$\tan \theta$} & \textbf{$\cot \theta$} & \textbf{$\sec \theta$} & \textbf{$\csc \theta$} \\
+                      \hline
+                      $0^\circ$   & $0$ & $0$ & $1$ & $0$ & indef. & $1$ & indef. \\ \hline
+                      $15^\circ$  & $\frac{\pi}{12}$ & $\frac{\sqrt{6}-\sqrt{2}}{4}$ & $\frac{\sqrt{6}+\sqrt{2}}{4}$ & $2-\sqrt{3}$ & $2+\sqrt{3}$ & $\sqrt{6}-\sqrt{2}$ & $\sqrt{6}+\sqrt{2}$ \\ \hline
+                      $30^\circ$  & $\frac{\pi}{6}$ & $\frac{1}{2}$ & $\frac{\sqrt{3}}{2}$ & $\frac{\sqrt{3}}{3}$ & $\sqrt{3}$ & $\frac{2\sqrt{3}}{3}$ & $2$ \\ \hline
+                      $45^\circ$  & $\frac{\pi}{4}$ & $\frac{\sqrt{2}}{2}$ & $\frac{\sqrt{2}}{2}$ & $1$ & $1$ & $\sqrt{2}$ & $\sqrt{2}$ \\ \hline
+                      $60^\circ$  & $\frac{\pi}{3}$ & $\frac{\sqrt{3}}{2}$ & $\frac{1}{2}$ & $\sqrt{3}$ & $\frac{\sqrt{3}}{3}$ & $2$ & $\frac{2\sqrt{3}}{3}$ \\ \hline
+                      $75^\circ$  & $\frac{5\pi}{12}$ & $\frac{\sqrt{6}+\sqrt{2}}{4}$ & $\frac{\sqrt{6}-\sqrt{2}}{4}$ & $2+\sqrt{3}$ & $2-\sqrt{3}$ & $\sqrt{6}+\sqrt{2}$ & $\sqrt{6}-\sqrt{2}$ \\ \hline
+                      $90^\circ$  & $\frac{\pi}{2}$ & $1$ & $0$ & indef. & $0$ & indef. & $1$ \\ \hline
+                      $105^\circ$ & $\frac{7\pi}{12}$ & $\frac{\sqrt{6}+\sqrt{2}}{4}$ & $-\frac{\sqrt{6}-\sqrt{2}}{4}$ & $-(2+\sqrt{3})$ & $-(2-\sqrt{3})$ & $-(\sqrt{6}+\sqrt{2})$ & $\sqrt{6}-\sqrt{2}$ \\ \hline
+                      $120^\circ$ & $\frac{2\pi}{3}$ & $\frac{\sqrt{3}}{2}$ & $-\frac{1}{2}$ & $-\sqrt{3}$ & $-\frac{\sqrt{3}}{3}$ & $-2$ & $\frac{2\sqrt{3}}{3}$ \\ \hline
+                      $135^\circ$ & $\frac{3\pi}{4}$ & $\frac{\sqrt{2}}{2}$ & $-\frac{\sqrt{2}}{2}$ & $-1$ & $-1$ & $-\sqrt{2}$ & $\sqrt{2}$ \\ \hline
+                      $150^\circ$ & $\frac{5\pi}{6}$ & $\frac{1}{2}$ & $-\frac{\sqrt{3}}{2}$ & $-\frac{\sqrt{3}}{3}$ & $-\sqrt{3}$ & $-\frac{2\sqrt{3}}{3}$ & $2$ \\ \hline
+                      $165^\circ$ & $\frac{11\pi}{12}$ & $\frac{\sqrt{6}-\sqrt{2}}{4}$ & $-\frac{\sqrt{6}+\sqrt{2}}{4}$ & $-(2-\sqrt{3})$ & $-(2+\sqrt{3})$ & $-(\sqrt{6}-\sqrt{2})$ & $\sqrt{6}+\sqrt{2}$ \\ \hline
+                      $180^\circ$ & $\pi$ & $0$ & $-1$ & $0$ & indef. & $-1$ & indef. \\ \hline
+                      $195^\circ$ & $\frac{13\pi}{12}$ & $-\frac{\sqrt{6}-\sqrt{2}}{4}$ & $-\frac{\sqrt{6}+\sqrt{2}}{4}$ & $2-\sqrt{3}$ & $2+\sqrt{3}$ & $-(\sqrt{6}-\sqrt{2})$ & $-(\sqrt{6}+\sqrt{2})$ \\ \hline
+                      $210^\circ$ & $\frac{7\pi}{6}$ & $-\frac{1}{2}$ & $-\frac{\sqrt{3}}{2}$ & $\frac{\sqrt{3}}{3}$ & $\sqrt{3}$ & $-\frac{2\sqrt{3}}{3}$ & $-2$ \\ \hline
+                      $225^\circ$ & $\frac{5\pi}{4}$ & $-\frac{\sqrt{2}}{2}$ & $-\frac{\sqrt{2}}{2}$ & $1$ & $1$ & $-\sqrt{2}$ & $-\sqrt{2}$ \\ \hline
+                      $240^\circ$ & $\frac{4\pi}{3}$ & $-\frac{\sqrt{3}}{2}$ & $-\frac{1}{2}$ & $\sqrt{3}$ & $\frac{\sqrt{3}}{3}$ & $-2$ & $-\frac{2\sqrt{3}}{3}$ \\ \hline
+                      $255^\circ$ & $\frac{17\pi}{12}$ & $-\frac{\sqrt{6}+\sqrt{2}}{4}$ & $-\frac{\sqrt{6}-\sqrt{2}}{4}$ & $2+\sqrt{3}$ & $2-\sqrt{3}$ & $-(\sqrt{6}+\sqrt{2})$ & $-(\sqrt{6}-\sqrt{2})$ \\ \hline
+                      $270^\circ$ & $\frac{3\pi}{2}$ & $-1$ & $0$ & indef. & $0$ & indef. & $-1$ \\ \hline
+                      $285^\circ$ & $\frac{19\pi}{12}$ & $-\frac{\sqrt{6}+\sqrt{2}}{4}$ & $\frac{\sqrt{6}-\sqrt{2}}{4}$ & $-(2+\sqrt{3})$ & $-(2-\sqrt{3})$ & $\sqrt{6}+\sqrt{2}$ & $-(\sqrt{6}-\sqrt{2})$ \\ \hline
+                      $300^\circ$ & $\frac{5\pi}{3}$ & $-\frac{\sqrt{3}}{2}$ & $\frac{1}{2}$ & $-\sqrt{3}$ & $-\frac{\sqrt{3}}{3}$ & $2$ & $-\frac{2\sqrt{3}}{3}$ \\ \hline
+                      $315^\circ$ & $\frac{7\pi}{4}$ & $-\frac{\sqrt{2}}{2}$ & $\frac{\sqrt{2}}{2}$ & $-1$ & $-1$ & $\sqrt{2}$ & $-\sqrt{2}$ \\ \hline
+                      $330^\circ$ & $\frac{11\pi}{6}$ & $-\frac{1}{2}$ & $\frac{\sqrt{3}}{2}$ & $-\frac{\sqrt{3}}{3}$ & $-\sqrt{3}$ & $\frac{2\sqrt{3}}{3}$ & $-2$ \\ \hline
+                      $345^\circ$ & $\frac{23\pi}{12}$ & $-\frac{\sqrt{6}-\sqrt{2}}{4}$ & $\frac{\sqrt{6}+\sqrt{2}}{4}$ & $-(2-\sqrt{3})$ & $-(2+\sqrt{3})$ & $\sqrt{6}-\sqrt{2}$ & $-(\sqrt{6}+\sqrt{2})$ \\ \hline
+                      $360^\circ$ & $2\pi$ & $0$ & $1$ & $0$ & indef. & $1$ & indef. \\
+                      \hline
+                    \end{tabular}
+                    \end{center}
+            \end{itemize}
+        \vspace{0.5em}
+        \item \textbf{Derivadas - Definição e Regras Básicas:} \vspace{0.5em}
+            \begin{itemize}[itemsep=0.7em]
+                \item Definição: $f'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}$ ou $f'(a) = \lim_{x \to a} \frac{f(x)-f(a)}{x-a}$.
+                \item $(c)' = 0$ (c = constante)
+                \item $(x^n)' = nx^{n-1}$
+                \item $(cf(x))' = c f'(x)$
+                \item $(f(x) \pm g(x))' = f'(x) \pm g'(x)$
+                \item Regra do Produto: $(f(x)g(x))' = f'(x)g(x) + f(x)g'(x)$
+                \item Regra do Quociente: $\left(\frac{f(x)}{g(x)}\right)' = \frac{f'(x)g(x) - f(x)g'(x)}{(g(x))^2}$
+                \item Regra da Cadeia: Se $y=f(u)$ e $u=g(x)$, $\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$. Ou $[f(g(x))]' = f'(g(x)) \cdot g'(x)$.
+            \end{itemize}
+        \vspace{0.5em}
+        \item \textbf{Derivadas - Funções Elementares:} \vspace{0.5em}
+            \begin{itemize}[itemsep=0.7em]
+                \item $(e^x)' = e^x$; $(a^x)' = a^x \ln a$
+                \item $(\ln |x|)' = \frac{1}{x}$; $(\log_b |x|)' = \frac{1}{x \ln b}$
+                \item $(\sin x)' = \cos x$; $(\cos x)' = -\sin x$; $(\tan x)' = \sec^2 x$
+                \item $(\cot x)' = -\csc^2 x$; $(\sec x)' = \sec x \tan x$; $(\csc x)' = -\csc x \cot x$
+                \item $(\arcsin x)' = \frac{1}{\sqrt{1-x^2}}$; $(\arccos x)' = -\frac{1}{\sqrt{1-x^2}}$; $(\arctan x)' = \frac{1}{1+x^2}$
+            \end{itemize}
+        \vspace{0.5em}
+        \item \textbf{Integrais - Propriedades e Primitivas Básicas:} \vspace{0.5em}
+            \begin{itemize}[itemsep=0.7em]
+                \item $\int k f(x) dx = k \int f(x) dx$
+                \item $\int (f(x) \pm g(x)) dx = \int f(x) dx \pm \int g(x) dx$
+                \item $\int x^n dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)$
+                \item $\int \frac{1}{x} dx = \ln|x| + C$
+                \item $\int e^x dx = e^x + C$; $\int a^x dx = \frac{a^x}{\ln a} + C$
+                \item $\int \sin x dx = -\cos x + C$; $\int \cos x dx = \sin x + C$
+                \item $\int \sec^2 x dx = \tan x + C$; $\int \csc^2 x dx = -\cot x + C$
+                \item $\int \sec x \tan x dx = \sec x + C$; $\int \csc x \cot x dx = -\csc x + C$
+                \item $\int \tan x dx = \ln|\sec x| + C = -\ln|\cos x| + C$
+                \item $\int \cot x dx = \ln|\sin x| + C$
+                \item $\int \sec x dx = \ln|\sec x + \tan x| + C$
+                \item $\int \csc x dx = \ln|\csc x - \cot x| + C$
+                \item $\int \frac{1}{\sqrt{a^2-x^2}} dx = \arcsin\left(\frac{x}{a}\right) + C$
+                \item $\int \frac{1}{a^2+x^2} dx = \frac{1}{a}\arctan\left(\frac{x}{a}\right) + C$
+                \item $\int \frac{1}{x\sqrt{x^2-a^2}} dx = \frac{1}{a}\text{arcsec}\left|\frac{x}{a}\right| + C$
+            \end{itemize}
+        \vspace{0.5em}
+        \item \textbf{Integrais - Método da Substituição:} Se $u=g(x)$, então $du=g'(x)dx$.\vspace{0.5em}
+             \[ \int f(g(x))g'(x)dx = \int f(u)du \]
+        \vspace{0.5em}
+        \item \textbf{Integrais - Integração por Partes:} \vspace{0.5em}
+             \[ \int u dv = uv - \int v du \]
+             (Escolha de $u$ sugerida: Log.Inv.Alg.Trig.Exp)
+        \vspace{0.5em}
+        \item \textbf{Integrais - Substituições Trigonométricas:} (para $a>0$) \vspace{0.5em}
+            \begin{itemize}[itemsep=0.7em]
+                \item Para $\sqrt{a^2-x^2}$: $x=a\sin\theta, dx=a\cos\theta d\theta \Rightarrow \sqrt{a^2-x^2}=a\cos\theta$ (para $\theta \in [-\pi/2, \pi/2]$).
+                \item Para $\sqrt{a^2+x^2}$: $x=a\tan\theta, dx=a\sec^2\theta d\theta \Rightarrow \sqrt{a^2+x^2}=a\sec\theta$ (para $\theta \in (-\pi/2, \pi/2)$).
+                \item Para $\sqrt{x^2-a^2}$: $x=a\sec\theta, dx=a\sec\theta\tan\theta d\theta \Rightarrow \sqrt{x^2-a^2}=a|\tan\theta|$. (Se $x \ge a$, $\theta \in [0, \pi/2) \Rightarrow a\tan\theta$; se $x \le -a$, $\theta \in (\pi/2, \pi] \Rightarrow -a\tan\theta$).
+            \end{itemize}
+        \vspace{0.5em} 
+        \item \textbf{Teorema Fundamental do Cálculo (TFC):} \vspace{0.5em}
+            \begin{itemize}[itemsep=0.7em]
+                \item Parte I: Se $f$ é contínua em $[a,b]$, $g(x) = \int_a^x f(t)dt \Rightarrow g'(x)=f(x)$.
+                \item Parte II: Se $f$ é contínua em $[a,b]$ e $F'(x)=f(x)$, então:
+                 \[ \int_a^b f(x)dx = F(b) - F(a) = [F(x)]_a^b \]
+            \end{itemize}
+    \end{itemize}
+\end{tcolorbox}

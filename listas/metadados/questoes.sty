@@ -1,0 +1,44 @@
+% ================================================
+% COMANDOS PARA QUESTÕES E EXEMPLOS
+% ================================================
+
+% -------------------------------------------------
+% Questão de lista com alternativas
+% -------------------------------------------------
+% Parâmetros:
+%   #1: Número da questão
+%   #2: Texto do enunciado
+%   #3: Lista de alternativas (em enumerate)
+%   #4: Espaço antes da questão
+%   #5: Espaço depois da questão
+%
+% Descrição: Formata questão para lista de exercícios, com alternativas.
+\newcommand{\questaolistaComAlternativas}[5]{%
+  \vspace{#4} % espaço antes
+  \noindent\textbf{Questão#1:}\ \fontsize{12}{15}\selectfont #2\par
+  {\everymath{\displaystyle}%
+   \everydisplay{\displaystyle}%
+   \begin{enumerate}
+     \renewcommand{\labelenumi}{\textbf{\alph{enumi})}}%
+     \setlength{\itemsep}{0.5em}%
+     \fontsize{12}{15}\selectfont #3\par
+   \end{enumerate}
+  }
+  \vspace{#5} % espaço depois
+}
+
+% -------------------------------------------------
+% Questão de lista sem alternativas
+% -------------------------------------------------
+% Parâmetros:
+%   #1: Número da questão
+%   #2: Texto do enunciado
+%   #3: Espaço antes da questão
+%   #4: Espaço depois da questão
+%
+% Descrição: Formata questão para lista de exercícios, sem alternativas.
+\newcommand{\questaolista}[4]{%
+  \vspace{#3} % espaço antes
+  \noindent\textbf{Questão#1:}\ \fontsize{12}{15}\selectfont #2\par
+  \vspace{#4} % espaço depois
+}
