@@ -1,0 +1,30 @@
+% Exemplo de uso do template MeuAAS701
+\documentclass{myaaastyle}
+\usepackage{metadata}
+
+% Metadados do artigo (usar o pacote metadata.sty)
+\settitle{Título de Exemplo do Artigo}
+\setauthors{João Silva\and Maria Souza}
+\setaffiliations{1 -- Universidade Exemplo; 2 -- Outro Instituto}
+\setshorttitle{Exemplo de Título Curto}
+\setshortauthors{Silva \& Souza}
+\setdate{13 de março de 2026}
+\setkeywords{exemplo, template, AAS}
+
+\begin{document}
+\maketitle
+
+% Pre-textos
+\input{pretex/abstract.tex}
+
+% Corpo principal
+\input{tex/introduction.tex}
+\input{tex/methods.tex}
+\input{tex/results.tex}
+\input{tex/conclusion.tex}
+
+% Pós-textos
+\input{postex/acknowledgements.tex}
+\input{postex/references.tex}
+
+\end{document}
