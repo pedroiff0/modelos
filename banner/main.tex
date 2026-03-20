@@ -1,0 +1,56 @@
+\documentclass[ra0]{sciposter}
+
+\input{config/preambulo}
+\input{config/personalized}
+
+% --- CAMINHO BASE ---
+
+\def\figuracaminho{banner/figs/}
+
+% Título específico
+\def\titulo{Simulando o Impacto de Satélites em Observações Astronômicas}
+
+\def\aluno{P. H. R. de Andrade}
+\def\mjds{M. J. D. Silva}
+\def\emailp{pedroiff0@gmail.com}
+\def\emailm{maycondelaqua46@gmail.com}
+\def\emailana{ac.soja@gmail.com}
+\def\orientador{A. C. Soja}
+
+% --- Dados da Instituição/Curso ---
+\def\instituicao{Instituto Federal de Educação, Ciência e Tecnologia Fluminense}
+\def\campus{\textit{Campus} Bom Jesus do Itabapoana} 
+\def\local{Bom Jesus do Itabapoana}
+\def\estado{RJ}
+\def\pais{Brasil}
+\def\area{Área do Conhecimento: Ciências Exatas}
+
+
+\bibliography{export.bib}
+% \bibliography{references.bib}
+
+\title{\titulo}
+\author{\mjds \textsuperscript{1,2}, \aluno \textsuperscript{1,3},  e \orientador \textsuperscript{1,4}}
+\institute{\textsuperscript{1} \instituicao, \local, \pais \\ \textsuperscript{2} \emailm, \textsuperscript{3} \emailp, \textsuperscript{4} \emailana \\ \area}
+
+\leftlogo[1]{\figuracaminho CNPqLogo.png}
+% \setlength{\leftmargin}{0pt}
+\rightlogo{\figuracaminho IFFLogoV2.pdf}
+
+\begin{document}
+\maketitle  
+\input{banner/pretex/abstract.tex}
+\setlength{\parindent}{1.25cm}
+
+{
+\begin{multicols*}{2}
+    \input{banner/tex/introduction}
+    \input{banner/tex/methods}
+    \input{banner/tex/results}
+    \input{banner/tex/conclusion}
+    \input{banner/postex/references}
+\end{multicols*}
+% \printbibliography[title=REFERENCES]
+}
+
+\end{document}

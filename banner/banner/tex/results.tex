@@ -1,0 +1,62 @@
+\section{RESULTADOS}
+
+As possíveis soluções são apresentadas na Tabela \ref{tab:solutions} e explicadas a seguir. 
+
+\begin{table}[H]
+    \centering
+    \caption{Possíveis soluções}
+    \begin{tabular}{c|c}
+    \hline
+    Soluções & Descrição \\
+    \hline
+        1 & Impedir lançamentos de satélites \\
+        2 & Desviar as lentes dos telescópios \\
+        3 & Software para minimizar danos \\
+        4 & Remoção de rastros por imagens instantâneas \\ \hline
+    \end{tabular} \\ \vspace{0.5em}
+    \fonte{Os Autores (2025).}
+    \label{tab:solutions}
+\end{table}
+
+\textit{Solução 1}: Proibir novos lançamentos ou remover satélites existentes é inviável devido ao impacto nos serviços essenciais e ao alto custo financeiro dessa medida.
+
+\textit{Solução 2}: Mover os telescópios para áreas livres de satélites é financeiramente inviável e extremamente complexo, com a dificuldade aumentando à medida que mais satélites entram em órbita \citep{Vance2013}.
+
+\textit{Solução 3}: (Fig. \ref{fig:brightail}): Uma solução viável, tanto do ponto de vista econômico quanto pela facilidade de aplicação, mas com a limitação de que todas as informações sob o rastro são perdidas \citep{ConstanceWalker2020,Hainaut2020,Tyson2020}.
+
+\textit{Solução 4}: (STAR-Clean): A melhor solução, pois remove quase toda o rastro do satélite e garante integridade dos dados e visibilidade total durante as observações, embora não possa ser aplicada a todos os tipos de telescópios.
+
+O método STAR-Clean é descrito em três etapas:
+
+\begin{enumerate}
+    \item Criação da Imagem Contaminada com rastro de Satélite;
+    \item Identificação e Remoção do Rastro;
+    \item Mesclagem para Recuperação das Estrelas.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \caption{Esquerda: Rastro luminoso deixada pelo satélite. Direita: Produto final, após mascaramento.}
+    \includegraphics[width=0.48\linewidth]{banner/figs/tyson1.png}
+    \includegraphics[width=0.48\linewidth]{banner/figs/tyson2.png} \\
+    \fonte{\citet{Hasan2022}.}
+    \label{fig:brightail}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \caption{Acima: Rastro completo de satélites. Abaixo: Imagem exportada pelo algoritmo STAR-Clean.}
+    \includegraphics[width=0.6\linewidth]{banner/figs/starclean2.png} \\
+    \vspace{0.5em}
+    \includegraphics[width=0.6\linewidth]{banner/figs/starclean1.png} \\
+    \fonte{Acima: Captura de tela do Stellarium \citep{Zotti_Wolf_2022}; Abaixo: \emph{STAR-Clean} (2025).}
+    \label{fig:printstellarium}
+\end{figure}    
+
+\begin{figure}[H]
+    \centering
+    \caption{Gráfico comparativo entre as Soluções 3 e 4.}
+    \includegraphics[width=0.65\linewidth]{banner/figs/grafico1.pdf} \\
+    \fonte{Os Autores (2025).}
+    \label{fig:graphic}
+\end{figure}

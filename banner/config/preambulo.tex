@@ -1,0 +1,48 @@
+% \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% \usepackage{hyperref}
+% \usepackage[brazilian]{babel}
+\usepackage[backend=biber, natbib=true, sortcites, style=apa, sorting=ynt,uniquename=false, maxcitenames=3, abbreviate=true, doi=false,url=false]{biblatex}
+\usepackage{csquotes}
+\usepackage[portuguese]{babel}
+\usepackage{lipsum}
+\usepackage{setspace}
+\usepackage{epsfig}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{graphicx, url} % Figuras básicas
+\usepackage{bm}
+\usepackage{multirow}
+\usepackage{helvet}
+\usepackage{etoolbox}
+\usepackage{longtable, ltcaption}
+\usepackage{siunitx}
+% \usepackage{luacode} % Comando para usar o LuaLaTeX
+% \usepackage{xstring} % Manipulação de strings
+\usepackage{environ}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+
+\usepackage[rgb,table]{xcolor}
+%________________________________________________________________
+%Esquema de cores, para os tópicos.
+% R200 G25 B30 Vermelho
+% R50 G160 B65 Verde
+\definecolor{mainCol}{RGB}{255,255,255}
+\definecolor{BoxCol}{RGB}{50,160,65}
+\definecolor{verdeiff}{RGB}{50,160,65}
+\definecolor{TextCol}{rgb}{0,0,0}
+\definecolor{SectionCol}{rgb}{1.0,1.0,1.0}
+%_________________________________________________________________
+
+\tolerance=1
+% \emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+
+\sisetup{
+  output-decimal-marker = {.},  % Define a vírgula como separador decimal.
+  range-phrase          = { to }   % Define ' a ' como o texto para faixas (ranges).
+}

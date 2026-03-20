@@ -1,0 +1,117 @@
+% Novo ambiente para Resumo (português) - Nenhuma mudança necessária aqui
+\NewEnviron{resumoabnt}{
+  {\section*{RESUMO}}
+  \justifying % justifica o texto dentro do ambiente
+  \setlength{\parindent}{0pt}% remove recuo do primeiro parágrafo
+  \BODY
+  \large
+}
+
+% Comando personalizado para fonte abaixo
+\newcommand{\fonte}[1]{
+  {{Fonte:} #1}
+}
+
+% \newcommand{\fontet}[1]{
+%   % Ajuste de espaçamento
+%   % \begin{center}
+%   % \newline
+%   {\par\vspace{\baselineskip}{Fonte:} #1}
+%   % \end{center}
+% }
+
+
+% \renewcommand\Authfont{\normalfont\normalsize} % Fonte dos nomes dos autores
+% \renewcommand\Affilfont{\itshape\normalsize}   % Fonte das afiliações (italico e menor)
+
+% % --- MUDAR O SEPARADOR DE AUTORES DE "and" PARA "e" ---
+% \renewcommand{\Authsep}{, } % Separador entre autores (ex: Autor1 e Autor2)
+% \renewcommand{\Authand}{ e } % Separador antes do último autor (ex: A, B e C)
+% \renewcommand{\Authands}{ e } % Variação para mais de dois autores (Authands, se usado)
+
+\renewcommand{\titlesize}{\Huge}    % Tamanho do título ajustável
+\renewcommand{\authorsize}{\Large}
+\renewcommand{\instsize}{\large}
+
+\renewcommand{\mastercapstartstyle}[1]{{#1}}
+\renewcommand{\mastercapbodystyle}{\normalsize}
+\setmargins[2cm]
+\setlength{\columnsep}{3cm}
+
+\renewcommand{\sectionsize}{\normalsize}
+% \renewcommand{\subsectionsize}{\large}
+
+% \setlength{\overfullrule}{5pt}
+% \setlength{\emergencystretch}{3em}  % permite LaTeX esticar mais espaço entre palavras para evitar overfull
+
+% --- FORMATAÇÃO DA BIBLIOGRAFIA ABNT COM TÍTULO CENTRALIZADO, NEGRITO E UPPERCASE ---
+% \makeatletter
+% \renewenvironment{thebibliography}[1]
+%      {
+%       \singlespacing
+%       {\section*{\MakeUppercase{REFERENCES}}}
+%       \@mkboth{\MakeUppercase{\refname}}{\MakeUppercase{\refname}}%
+%       \list{\@biblabel{\@arabic\c@enumiv}}%
+%            {\leftmargin=0cm
+%             \labelwidth=0cm
+%             \labelsep=0cm
+%             \itemindent=0pt
+%             \parsep=0pt
+%             \itemsep=0.25\baselineskip
+%             \raggedright
+%             \usecounter{enumiv}}%
+%       \sloppy
+%       \clubpenalty4000
+%       \@clubpenalty \clubpenalty
+%       \widowpenalty4000%
+%       \sfcode`\.\@m
+%      }
+%      {\def\@noitemerr
+%        {\@latex@warning{Empty `thebibliography' environment}}%
+%       \endlist}
+% \makeatother
+
+% \usepackage{tikz}
+% \usepackage{eso-pic} % Permite adicionar comandos fixos em qualquer página
+% \usepackage{booktabs}
+
+% % Define uma faixa preta nas margens superior e inferior
+% \newcommand{\margembarras}{
+%   \AddToShipoutPictureBG*{%
+%     \begin{tikzpicture}[remember picture,overlay]
+%       % Barra superior ocupando toda largura da página, com altura 2cm
+%       \fill[verdeiff] 
+%         (current page.north west) rectangle ++(\paperwidth,-0cm);
+      
+%       % Barra inferior ocupando toda largura da página, com altura 2cm
+%       \fill[verdeiff] 
+%         (current page.south west) rectangle ++(\paperwidth,0cm);
+%     \end{tikzpicture}
+%   }
+% }
+
+% \addto\captionsenglish{
+%   \renewcommand{\tablename}{Quadro}
+% }
+% \renewcommand{\capstart}{%
+%    \tablecapstartstyle{\tablename\nobreakspace\thetable:}%
+% }
+
+% Bibliography and bibfile
+\def\aj{AJ}% Astronomical Journal
+\def\aac{A\&C} % Astronomy and Computing
+\def\apj{ApJ} % Astrophysical Journal
+\def\apjl{ApJ} %  Astrophysical Journal, Letters
+\def\apjs{ApJS} % Astrophysical Journal, Supplement
+\def\apss{Ap\&SS}% Astrophysics and Space Science
+\def\aap{A\&A}% Astronomy and Astrophysics
+\def\aapr{A\&A~Rev.}% Astronomy and Astrophysics Reviews
+\def\aaps{A\&AS}% Astronomy and Astrophysics, Supplement
+\def\baas{BAAS}% Bulletin of the AAS
+\def\bsab{Bol.SAB}% Boletim da SAB
+\def\mnras{MNRAS}% Monthly Notices of the RAS
+\def\memras{MmRAS}% Memoirs of the RAS
+\def\pasa{PASA}% Publications of the Astron. Soc. of Australia
+\def\pasp{PASP}% Publications of the ASP
+\def\pasj{PASJ}% Publications of the ASJ
+\def\nat{Nature}% Nature
