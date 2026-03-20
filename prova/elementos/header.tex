@@ -1,0 +1,79 @@
+\thispagestyle{empty}
+% ================================================
+% LOGOTIPO IFF BOM JESUS GOV
+% ================================================
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{elementos/image.png}
+  \vspace{-1cm}
+\end{figure}
+
+% ================================================
+% Configs gerais
+% ================================================
+
+\arrayrulecolor{black} % Mesma cor da borda da tcolorbox
+\setlength{\arrayrulewidth}{1pt} % ou outro valor, antes da tabela
+
+\IfStrEq{\cabecalhopreencher}{sim}{
+    \begin{tcolorbox}[
+    tabulars={p{2.4cm}|p{2.4cm}|p{2.4cm}|p{2.4cm}|p{2.4cm}|p{2.4cm}},
+    enhanced,
+    boxrule=1pt,
+    colback=white,
+    colframe=black,
+    arc=5pt,
+    boxsep=0pt,
+    width=\linewidth,
+    before skip=0em,
+    after skip=0em,
+    title={\bfseries{Prova \etapa}},
+    fonttitle=\bfseries,
+    coltitle=white,
+    center title,
+  ]
+    \textbf{Disciplina:} & \multicolumn{5}{l}{\disciplinaFormatada} \\\hline
+    \textbf{Curso:}      & \multicolumn{5}{l}{\curso}                \\\hline
+    \textbf{Professor:}  & \multicolumn{5}{l}{\professor}            \\\hline
+    \textbf{Aluno:}      & \multicolumn{5}{l}{}                \\\hline
+    \textbf{Data:}       & \dataLista &
+    \textbf{Semestre:}   & \ano/\semestre  &
+    \textbf{Período:}    & \periodo \\ \hline
+    \textbf{Valor:} & \multicolumn{2}{l|}{\textbf{\valor}}   &
+    \textbf{Nota:} & \multicolumn{2}{l}{\nota}   \\
+  \end{tcolorbox}
+}{}
+
+% ================================================
+% CABEÇALHO PROVAS
+% ================================================
+
+\IfStrEq{\cabecalho}{sim}{
+  \begin{tcolorbox}[
+    tabulars={p{2.4cm}|p{2.4cm}|p{2.4cm}|p{2.4cm}|p{2.4cm}|p{2.4cm}},
+    enhanced,
+    boxrule=1pt,
+    colback=white,
+    colframe=black,
+    arc=5pt,
+    boxsep=0pt,
+    width=\linewidth,
+    before skip=0em,
+    after skip=0em,
+    title={\bfseries{Prova \etapa}},
+    fonttitle=\bfseries,
+    coltitle=white,
+    center title,
+  ]
+    \textbf{Disciplina:} & \multicolumn{5}{l}{\disciplinaFormatada} \\\hline
+    \textbf{Curso:}      & \multicolumn{5}{l}{\curso}                \\\hline
+    \textbf{Professor:}  & \multicolumn{5}{l}{\professor}            \\\hline
+    \textbf{Aluno:}      & \multicolumn{5}{l}{\aluno}                \\\hline
+    \textbf{Data:}       & \dataLista &
+    \textbf{Semestre:}   & \ano/\semestre  &
+    \textbf{Período:}    & \periodo \\ \hline
+    \textbf{Valor:} & \multicolumn{2}{l|}{\textbf{\valor}}   &
+    \textbf{Nota:} & \multicolumn{2}{l}{\nota}   \\
+  \end{tcolorbox}
+}{}

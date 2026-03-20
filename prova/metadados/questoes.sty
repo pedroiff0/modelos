@@ -1,0 +1,46 @@
+% ================================================
+% COMANDOS PARA QUESTÕES E EXEMPLOS
+% ================================================
+
+% -------------------------------------------------
+% Questão de prova (com valor)
+% -------------------------------------------------
+% Parâmetros:
+%   #1: Valor da questão (ex: "2,0")
+%   #2: Número da questão
+%   #3: Texto do enunciado
+%   #4: Espaço antes da questão
+%   #5: Espaço depois da questão
+%
+% Descrição: Formata questão para prova, com campo para nota.
+\newcommand{\questaoprova}[5]{%
+  \vspace{#4} % espaço antes
+  \noindent\textbf{(\rule{0.7cm}{1pt} / #1)}\textbf{ Questão #2:}\ \fontsize{12}{15}\selectfont #3\par
+  \vspace{#5} % espaço depois
+}
+
+% -------------------------------------------------
+% Questão de prova com alternativas (com valor)
+% -------------------------------------------------
+% Parâmetros:
+%   #1: Valor da questão (ex: "2,0")
+%   #2: Número da questão
+%   #3: Texto do enunciado
+%   #4: Lista de alternativas (em enumerate)
+%   #5: Espaço antes da questão
+%   #6: Espaço depois da questão
+%
+% Descrição: Formata questão para prova, com campo para nota e alternativas.
+\newcommand{\questaoprovaComAlternativas}[6]{%
+  \vspace{#5} % espaço antes
+  \noindent\textbf{(\rule{0.7cm}{1pt} / #1)}\textbf{ Questão #2:}\ \fontsize{12}{14}\selectfont #3\par
+  {\everymath{\displaystyle}%
+   \everydisplay{\displaystyle}%
+   \begin{enumerate}
+     \renewcommand{\labelenumi}{\textbf{\alph{enumi})}}%
+     \setlength{\itemsep}{0.5em}%
+     #4
+   \end{enumerate}
+  }
+  \vspace{#6} % espaço depois
+}

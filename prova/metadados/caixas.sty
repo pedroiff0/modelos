@@ -1,0 +1,27 @@
+% -------------------------------------------------
+% 7. Caixa de Prova
+% -------------------------------------------------
+\newcommand{\caixaInfoProva}[1]{%
+    \begin{tcolorbox}[
+        colback=white,
+        colframe=black,
+        boxrule=1pt,
+        arc=3pt,
+        breakable,
+        before skip=0.5em,
+        after skip=0.5em,
+        width=\linewidth,
+        boxsep=5pt,
+        title={\bfseries{Prova}},
+        fonttitle=\bfseries,
+        coltitle=white, 
+        center title,
+    ]
+    \begin{enumerate}
+        \renewcommand{\labelenumi}{\textbf{\arabic{enumi}.}}
+        % \setlength{\itemsep}{0.1em}
+        \everymath{\displaystyle}
+        #1
+    \end{enumerate}
+    \end{tcolorbox}
+}

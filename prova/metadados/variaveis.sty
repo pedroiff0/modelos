@@ -1,0 +1,58 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                  VARIÁVEIS (DADOS ESPECÍFICOS DO DOCUMENTO)      %
+%       Essas variáveis devem ser ajustadas para cada novo documento.        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --- Informações da Disciplina ---
+
+%2026.1
+\def\ano{2026}
+\def\semestre{1}
+
+\def\disciplinaFormatada{Física II}
+\def\professor{Dr. Ana Cecília Soja}
+
+% --- Dados da Instituição/Curso ---
+\def\curso{Engenharia de Computação}
+\def\instituicao{Instituto Federal Fluminense}
+\def\campus{\textit{Campus} Bom Jesus do Itabapoana} 
+\def\local{Bom Jesus do Itabapoana} 
+
+%  Dados do Período
+\def\periodo{3$^\circ $ Período}
+
+
+% --- Configurações de Aparência ---
+\def\caixa{sim}
+\def\cabecalho{nao}
+\def\cabecalhopreencher{sim}
+
+% --- Detalhes Específicos do Documento (dependem do \\tipo) ---
+% Etapa, exemplo: "A1", "A2", "A3" (para Prova/Lista/Trabalho)
+\def\etapa{A1}
+
+% --- Variáveis para Prova / Trabalho (se \\tipo for "Prova" ou "Trabalho") ---
+\def\valor{10.0} % Valor da prova/trabalho
+\def\nota{}      % Para preenchimento manual (deixe vazio) ou preencher nota final
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                  VARIÁVEIS INTERNAS (NÃO MEXER!)                            %
+%         Usadas pela lógica do documento, não devem ser alteradas.          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\revisao{sim} % Nome de arquivo para revisão
+
+\def\solucao{nao}     % Controle interno de escolha (genérico) (Solução)
+
+\def\referencias{nao}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%           VARIÁVEIS FIXAS (DADOS DO CABEÇALHO E INFORMAÇÕES GERAIS)        %
+%   Essas variáveis geralmente não mudam entre diferentes documentos.        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --- Seus Dados Pessoais ---
+\def\aluno{}
+
+% --- Dados de Tempo (padrão) ---
+\def\dataLista{\twodigits{\number\day}/\twodigits{\number\month}/\twodigits{\number\year}} % Data atual no formato DD/MM/AAAA

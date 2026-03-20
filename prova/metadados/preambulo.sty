@@ -1,0 +1,93 @@
+% ================================================
+% PREÂMBULO ESTRUTURADO E COMENTADO
+% ================================================
+
+% ===== 1. CODIFICAÇÃO E IDIOMA =====
+% Configurações básicas de codificação e idioma
+% \usepackage[utf8]{inputenc} % Descomente se usar pdflatex
+\usepackage[T1]{fontenc}      % Melhor suporte a acentos em fontes T1
+\usepackage[portuguese]{babel}% Tradução e formatação em português
+\usepackage{lipsum}
+% \usepackage{indentfirst}
+% \usepackage{url} % opcional, para URLs longas
+\usepackage[hidelinks]{hyperref}
+% \usepackage{microtype} % <-- ADICIONADO: Melhora a justificação e reduz avisos.
+
+% ===== 6. REFERÊNCIAS E CITAÇÕES =====
+\usepackage[alf,abnt-emphasize=bf]{abntex2cite} % Estilo ABNT para referências
+
+% ===== 2. PACOTES DE DADOS E FONTES =====
+% \usepackage{fontspec}
+% \setmainfont{Times New Roman} % ou outra fonte do seu sistema
+\usepackage{times}          % Carrega a fonte Times New Roman (opcional)
+% \usepackage{helvet}           % Carrega a fonte Helvetica (Arial)
+% \renewcommand{\familydefault}{\sfdefault} % Define a fonte sem serifa como padrão
+
+% ===== 3. MATEMÁTICA E LAYOUT =====
+\usepackage{amsmath, amssymb} % Pacotes essenciais para matemática avançada
+
+\usepackage[left=1.5cm, right=1.5cm, top=2cm, bottom=1.5cm, headheight=14pt]{geometry} % Margens personalizadas
+\usepackage{array}            % Melhora o alinhamento em tabelas
+\usepackage{parskip}          % Controla espaçamento entre parágrafos
+\usepackage{setspace}         % Controle de espaçamento entre linhas
+\usepackage{graphicx}         % Inclusão de imagens
+\usepackage{etoolbox}         % Ferramentas para manipulação de comandos LaTeX
+\usepackage{xstring}          % Manipulação de strings
+\usepackage{tabularx}         % Tabelas com largura fixa e texto justificado
+\usepackage{enumitem}         % Personalização de listas
+\usepackage{pgffor}           % Laços de repetição em LaTeX
+\usepackage{catchfilebetweentags} % Extrai conteúdo entre tags em arquivos
+\usepackage{bookmark}
+
+% ===== 4. LUA E CODIFICAÇÃO =====
+%\usepackage{luacode}          % Permite inserir código Lua diretamente
+%\usepackage{underscore}       % Permite uso de underscore em nomes de arquivos
+
+% ===== 5. MATEMÁTICA AVANÇADA E FORMATAÇÃO =====
+% \usepackage{nccmath}          % Extensões matemáticas
+\usepackage{float}            % Controle de posicionamento de figuras e tabelas
+% \setlength{\mathindent}{0pt}  % Remove recuo em equações
+
+% ===== 7. ÍCONES E TABELAS =====
+\usepackage{fontawesome}      % Ícones modernos
+\usepackage{booktabs}         % Melhora a formatação de tabelas
+\usepackage{fp}               % Operações matemáticas em LaTeX
+
+% ===== 8. COLUNAS, CAIXAS E DIAGRAMAS =====
+\usepackage{multicol}         % Texto em múltiplas colunas
+\usepackage[framemethod=tikz]{mdframed} % Caixas com bordas estilizadas
+\usepackage{tcolorbox}        % Caixas coloridas e personalizáveis
+\usepackage{boites}           % Caixas de destaque
+\usepackage{array,tabularx}
+\usepackage{colortbl}
+\usepackage[table]{xcolor}
+\usepackage{hhline}
+\usepackage{longtable}
+\tcbuselibrary{skins} % Extensões do tcolorbox
+\tcbuselibrary{breakable}
+
+
+% ===== 9. UNIDADES E ALGORITMOS =====
+\usepackage{siunitx}          % Formatação de unidades SI
+\usepackage{algorithm}        % Ambiente para pseudocódigo
+\usepackage{physunits}
+
+% ===== 10. GRÁFICOS E PLOTS =====
+\usepackage{pgfplots}         % Criação de gráficos em LaTeX
+\pgfplotsset{compat=1.18}     % Define a versão do pgfplots
+
+% ===== 11. OUTROS COMANDOS E CONFIGURAÇÕES =====
+\newcommand\twodigits[1]{%
+   \ifnum#1<10 0#1\else #1\fi
+}
+
+\renewcommand{\paragraph}{\fontsize{12}{14}\selectfont} % Redefine o estilo do parágrafo
+% \raggedbottom                                           % Evita espaçamento vertical extra
+
+\onehalfspacing
+% Espaçamento entre linhas 1.5
+\pagestyle{empty}                                       % Remove cabeçalho e rodapé
+\setlength{\parindent}{1.25cm}                          % Recuo de parágrafo
+\setlength{\parskip}{0cm}                               % Espaço entre parágrafos
+% \setlength{\mathindent}{0pt}                            % Remove recuo em equações
+\renewcommand{\sin}{\text{sen\,}}                         % Altera "sin" para "sen"

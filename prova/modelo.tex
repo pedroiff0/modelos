@@ -1,0 +1,55 @@
+% Modelo de Prova (simplificado)
+
+% Cabeçalho
+\input{elementos/header}
+
+% Instruções (caixa)
+\IfStrEq{\caixa}{sim}{
+    \caixaInfoProva{
+        \item Responda todas as questões.
+        \item Justifique suas respostas, mostrando os cálculos e raciocínios.
+        \item O uso de calculadora é NÃO permitido.
+        \item $\pi = 3$, $g = 10$ m/s$^2$, $\pi^2 = 10$
+    }
+}{}
+
+% -----------------------------
+% Definições de caminho
+% -----------------------------
+
+\edef\caminhoProva{textuais/prova.tex}
+
+\edef\caminhoSolucao{textuais/solucao.tex}
+
+\edef\caminhoRevisao{textuais/revisao.tex}
+
+% -----------------------------
+% Revisão
+% -----------------------------
+\IfStrEq{\revisao}{sim}{%
+    \IfFileExists{\caminhoRevisao}{\input{\caminhoRevisao}}{%
+        \textbf{Erro: Arquivo de revisão da prova não encontrado.}
+    }
+}{}
+
+% -----------------------------
+% Prova
+% -----------------------------
+\IfFileExists{\caminhoProva}{\input{\caminhoProva}}{%
+    \textbf{Erro: Arquivo da prova não encontrado.}
+}
+
+% -----------------------------
+% Solução
+% -----------------------------
+\newpage
+\IfStrEq{\solucao}{sim}{%
+    \IfFileExists{\caminhoSolucao}{\input{\caminhoSolucao}}{%
+        \textbf{Erro: Arquivo de solução da prova não encontrado.}
+    }
+}{}
+
+% -----------------------------
+% Referências
+% -----------------------------
+\IfStrEq{\referencias}{sim}{\include{\ano\semestre/referencias}}{}
