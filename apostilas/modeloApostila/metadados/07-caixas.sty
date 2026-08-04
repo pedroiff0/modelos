@@ -1,0 +1,632 @@
+\usepackage{amsmath,amsfonts,amssymb,amsthm} 
+
+\newcommand{\intoo}[2]{\mathopen{]}#1\,;#2\mathclose{[}}
+\newcommand{\ud}{\mathop{\mathrm{{}d}}\mathopen{}}
+\newcommand{\intff}[2]{\mathopen{[}#1\,;#2\mathclose{]}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\newtheorem{notation}{Notação}[section]
+
+\makeatletter
+\newtheoremstyle{ocrenumbox}% 
+{0pt}% 
+{0pt}% 
+{\normalfont}% 
+{}% 
+{\small\bf\sffamily\color{ocre}}% 
+{\;}% 
+{0.25em}% 
+{\small\sffamily\color{ocre}\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries\color{black}---\nobreakspace#3.}\par\smallskip} % 
+
+\newtheoremstyle{blacknumex}% 
+{5pt}% 
+{5pt}% 
+{\normalfont}% 
+{} % 
+{\small\bf\sffamily}% 
+{\;}% 
+{0.25em}% 
+{\small\sffamily{\tiny\ensuremath{\blacksquare}}\nobreakspace\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries---\nobreakspace#3.}\par\smallskip}% 
+
+\newtheoremstyle{blacknumbox} % 
+{0pt}% 
+{0pt}% 
+{\normalfont}% 
+{}% 
+{\small\bf\sffamily}% 
+{\;}% 
+{0.25em}% 
+{\small\sffamily\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries---\nobreakspace#3.}\par\smallskip}% 
+
+\newtheoremstyle{ocrenum}% 
+{5pt}% 
+{5pt}% 
+{\normalfont}%
+{}% 
+{\small\bf\sffamily\color{ocre}}% 
+{\;}% 
+{0.25em}%
+{\small\sffamily\color{ocre}\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries\color{black}---\nobreakspace#3.}\par\smallskip} %
+\newtheoremstyle{rednum}% 
+{5pt}% 
+{5pt}% 
+{\normalfont}%
+{}% 
+{\small\bf\sffamily\color{red}}% 
+{\;}% 
+{0.25em}%
+{\small\sffamily\color{red}\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries\color{black}---\nobreakspace#3.}\par\smallskip} %
+\makeatother
+
+% Theorem-like declarations with targeted heading colors
+\theoremstyle{blacknumbox}
+\newtheorem{theoremeT}{Teorema}[subsection]
+\newtheorem{problem}{Problema}[section]
+
+% Exercises keep the 'ocre' (green) heading
+\theoremstyle{ocrenumbox}
+\newtheorem{exerciseT}{Exercício}[section]
+
+% Examples in neutral (black) style
+\theoremstyle{blacknumex}
+\newtheorem{exampleT}{Exemplo}[subsection]
+
+% Respostas use red headings
+\theoremstyle{rednum}
+\newtheorem{respostaT}{Resposta}[subsection]
+
+\theoremstyle{blacknumbox}
+\newtheorem{vocabulary}{Vocabulário}[section]
+\newtheorem{definitionT}{Definição}[subsection]
+\newtheorem{corollaryT}{Corolário}[subsection]
+\newtheorem{observationT}{Observação}[subsection]
+% Ensure these use black headings (not green)
+\theoremstyle{blacknumbox}
+\newtheorem{proposition}{Proposição}[subsection]
+\newtheorem{axiomT}{Axioma}[subsection]
+\newtheorem{lemmaT}{Lema}[subsection]
+\newtheorem{conjectureT}{Conjectura}[subsection]
+
+\makeatletter
+\newcommand{\envprefixFull}{%
+	\ifincapzero
+		\Alph{zerosection}\ifnum\value{capzerosection}>0.\arabic{capzerosection}\fi%
+		\ifnum\value{capzerosubsection}>0.\arabic{capzerosubsection}\fi%
+		\ifnum\value{capzerossubsubsection}>0.\arabic{capzerossubsubsection}\fi%
+		\ifnum\value{capzerossubsubsubsection}>0.\arabic{capzerossubsubsubsection}\fi%
+	\else
+		\thesection\ifnum\value{subsection}>0.\arabic{subsection}\fi%
+		\ifnum\value{subsubsection}>0.\arabic{subsubsection}\fi%
+		\ifnum\value{subsubsubsection}>0.\arabic{subsubsubsection}\fi%
+		\ifnum\value{subsubsubsubsection}>0.\arabic{subsubsubsubsection}\fi%
+	\fi
+}
+\makeatother
+\providecommand{\envprefixSection}{\envprefixFull}
+\providecommand{\envprefixSubsection}{\envprefixFull}
+
+\makeatletter
+\@ifundefined{c@subsubsubsubsection}{%
+	\@ifundefined{c@subsubsubsection}{%
+		\@ifundefined{c@subsubsection}{%
+			\@ifundefined{c@subsection}{\def\deepestsectioncounter{section}}{\def\deepestsectioncounter{subsection}}%
+		}{\def\deepestsectioncounter{subsubsection}}%
+	}{\def\deepestsectioncounter{subsubsubsection}}%
+}{\def\deepestsectioncounter{subsubsubsubsection}}%
+\makeatother
+\makeatletter
+\@ifundefined{c@theoremeT}{}{%
+\@addtoreset{theoremeT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{theoremeT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{theoremeT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{theoremeT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{theoremeT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{theoremeT}{subsubsubsubsection}}%
+\@ifundefined{thetheoremeT}{\providecommand{\thetheoremeT}{\envprefixSubsection.\arabic{theoremeT}}}{\renewcommand{\thetheoremeT}{\envprefixSubsection.\arabic{theoremeT}}}%
+}
+\@ifundefined{c@definitionT}{}{%
+\@addtoreset{definitionT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{definitionT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{definitionT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{definitionT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{definitionT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{definitionT}{subsubsubsubsection}}%
+\@ifundefined{thedefinitionT}{\providecommand{\thedefinitionT}{\envprefixSubsection.\arabic{definitionT}}}{\renewcommand{\thedefinitionT}{\envprefixSubsection.\arabic{definitionT}}}%
+}
+\@ifundefined{c@exampleT}{}{%
+\@addtoreset{exampleT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{exampleT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{exampleT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{exampleT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{exampleT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{exampleT}{subsubsubsubsection}}%
+\@ifundefined{theexampleT}{\providecommand{\theexampleT}{\envprefixSubsection.\arabic{exampleT}}}{\renewcommand{\theexampleT}{\envprefixSubsection.\arabic{exampleT}}}%
+}
+\@ifundefined{c@respostaT}{}{%
+\@ifundefined{c@respsection}{}{\@addtoreset{respostaT}{respsection}}%
+\@addtoreset{respostaT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{respostaT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{respostaT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{respostaT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{respostaT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{respostaT}{subsubsubsubsection}}%
+\@ifundefined{therespostaT}{\providecommand{\therespostaT}{\envprefixSubsection.\arabic{respostaT}}}{\renewcommand{\therespostaT}{\envprefixSubsection.\arabic{respostaT}}}%
+}
+\@ifundefined{c@exerciseT}{}{%
+\@addtoreset{exerciseT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{exerciseT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{exerciseT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{exerciseT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{exerciseT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{exerciseT}{subsubsubsubsection}}%
+\providecommand{\nextexerciselabel}{}% 
+\providecommand{\thisexerciseanchor}{\relax}%
+\providecommand{\theexerciseT}{\envprefixSubsection.\arabic{exerciseT}}
+\renewcommand{\theexerciseT}{\envprefixSubsection.\arabic{exerciseT}}
+}
+
+\@ifundefined{c@corollaryT}{}{%
+\@addtoreset{corollaryT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{corollaryT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{corollaryT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{corollaryT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{corollaryT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{corollaryT}{subsubsubsubsection}}%
+\@ifundefined{thecorollaryT}{\providecommand{\thecorollaryT}{\envprefixSubsection.\arabic{corollaryT}}}{\renewcommand{\thecorollaryT}{\envprefixSubsection.\arabic{corollaryT}}}%
+}
+\@ifundefined{c@proposition}{}{%
+\@addtoreset{proposition}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{proposition}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{proposition}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{proposition}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{proposition}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{proposition}{subsubsubsubsection}}%
+\@ifundefined{theproposition}{\providecommand{\theproposition}{\envprefixSubsection.\arabic{proposition}}}{\renewcommand{\theproposition}{\envprefixSubsection.\arabic{proposition}}}%
+}
+\@ifundefined{c@axiomT}{}{%
+\@addtoreset{axiomT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{axiomT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{axiomT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{axiomT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{axiomT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{axiomT}{subsubsubsubsection}}%
+\@ifundefined{theaxiomT}{\providecommand{\theaxiomT}{\envprefixSubsection.\arabic{axiomT}}}{\renewcommand{\theaxiomT}{\envprefixSubsection.\arabic{axiomT}}}%
+}
+\@ifundefined{c@lemmaT}{}{%
+\@addtoreset{lemmaT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{lemmaT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{lemmaT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{lemmaT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{lemmaT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{lemmaT}{subsubsubsubsection}}%
+\@ifundefined{thelemmaT}{\providecommand{\thelemmaT}{\envprefixSubsection.\arabic{lemmaT}}}{\renewcommand{\thelemmaT}{\envprefixSubsection.\arabic{lemmaT}}}%
+}
+\@ifundefined{c@conjectureT}{}{%
+\@addtoreset{conjectureT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{conjectureT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{conjectureT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{conjectureT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{conjectureT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{conjectureT}{subsubsubsubsection}}%
+\@ifundefined{theconjectureT}{\providecommand{\theconjectureT}{\envprefixSubsection.\arabic{conjectureT}}}{\renewcommand{\theconjectureT}{\envprefixSubsection.\arabic{conjectureT}}}%
+}
+\@ifundefined{c@observationT}{}{%
+\@addtoreset{observationT}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{observationT}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{observationT}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{observationT}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{observationT}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{observationT}{subsubsubsubsection}}%
+\@ifundefined{theobservationT}{\providecommand{\theobservationT}{\envprefixSubsection.\arabic{observationT}}}{\renewcommand{\theobservationT}{\envprefixSubsection.\arabic{observationT}}}%
+}
+\@ifundefined{c@problem}{}{%
+\@addtoreset{problem}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{problem}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{problem}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{problem}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{problem}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{problem}{subsubsubsubsection}}%
+\@ifundefined{theproblem}{\providecommand{\theproblem}{\envprefixSubsection.\arabic{problem}}}{\renewcommand{\theproblem}{\envprefixSubsection.\arabic{problem}}}%
+}
+\makeatother
+\makeatletter
+\@ifundefined{c@equation}{% 
+}{%
+\@addtoreset{equation}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{equation}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{equation}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{equation}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{equation}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{equation}{subsubsubsubsection}}%
+\@ifundefined{theequation}{\providecommand{\theequation}{\envprefixSubsection.\arabic{equation}}}{\renewcommand{\theequation}{\envprefixSubsection.\arabic{equation}}}%
+}
+\@ifundefined{c@figure}{}{
+\@addtoreset{figure}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{figure}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{figure}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{figure}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{figure}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{figure}{subsubsubsubsection}}%
+\@ifundefined{thefigure}{\providecommand{\thefigure}{\envprefixSubsection.\arabic{figure}}}{\renewcommand{\thefigure}{\envprefixSubsection.\arabic{figure}}}
+}
+\@ifundefined{c@table}{}{
+\@addtoreset{table}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{table}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{table}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{table}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{table}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{table}{subsubsubsubsection}}%
+\@ifundefined{thetable}{\providecommand{\thetable}{\envprefixSubsection.\arabic{table}}}{\renewcommand{\thetable}{\envprefixSubsection.\arabic{table}}}
+}
+\@ifundefined{c@lstlisting}{}{
+\@addtoreset{lstlisting}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{lstlisting}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{lstlisting}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{lstlisting}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{lstlisting}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{lstlisting}{subsubsubsubsection}}%
+\@ifundefined{thelstlisting}{\providecommand{\thelstlisting}{\envprefixSubsection.\arabic{lstlisting}}}{\renewcommand{\thelstlisting}{\envprefixSubsection.\arabic{lstlisting}}}
+}
+\@ifundefined{c@algoritmo}{}{
+\@addtoreset{algoritmo}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{algoritmo}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{algoritmo}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{algoritmo}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{algoritmo}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{algoritmo}{subsubsubsubsection}}%
+\@ifundefined{thealgoritmo}{\providecommand{\thealgoritmo}{\envprefixSubsection.\arabic{algoritmo}}}{\renewcommand{\thealgoritmo}{\envprefixSubsection.\arabic{algoritmo}}}
+}
+\@ifundefined{c@quadro}{}{%
+\@addtoreset{quadro}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{quadro}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{quadro}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{quadro}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{quadro}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{quadro}{subsubsubsubsection}}%
+\@ifundefined{thequadro}{\providecommand{\thequadro}{\envprefixSubsection.\arabic{quadro}}}{\renewcommand{\thequadro}{\envprefixSubsection.\arabic{quadro}}}%
+}
+\@ifundefined{c@grafico}{}{%
+\@addtoreset{grafico}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{grafico}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{grafico}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{grafico}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{grafico}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{grafico}{subsubsubsubsection}}%
+\@ifundefined{thegrafico}{\providecommand{\thegrafico}{\envprefixSubsection.\arabic{grafico}}}{\renewcommand{\thegrafico}{\envprefixSubsection.\arabic{grafico}}}%
+}
+\@ifundefined{c@fluxograma}{}{%
+\@addtoreset{fluxograma}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{fluxograma}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{fluxograma}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{fluxograma}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{fluxograma}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{fluxograma}{subsubsubsubsection}}%
+\@ifundefined{thefluxograma}{\providecommand{\thefluxograma}{\envprefixSubsection.\arabic{fluxograma}}}{\renewcommand{\thefluxograma}{\envprefixSubsection.\arabic{fluxograma}}}%
+}
+\@ifundefined{c@pseudocodigo}{}{%
+\@addtoreset{pseudocodigo}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{pseudocodigo}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{pseudocodigo}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{pseudocodigo}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{pseudocodigo}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{pseudocodigo}{subsubsubsubsection}}%
+\@ifundefined{thepseudocodigo}{\providecommand{\thepseudocodigo}{\envprefixSubsection.\arabic{pseudocodigo}}}{\renewcommand{\thepseudocodigo}{\envprefixSubsection.\arabic{pseudocodigo}}}%
+}
+\@ifundefined{c@saida}{}{%
+\@addtoreset{saida}{section}%
+\@ifundefined{c@zerosection}{}{\@addtoreset{saida}{zerosection}}%
+\@ifundefined{c@subsection}{}{\@addtoreset{saida}{subsection}}%
+\@ifundefined{c@subsubsection}{}{\@addtoreset{saida}{subsubsection}}%
+\@ifundefined{c@subsubsubsection}{}{\@addtoreset{saida}{subsubsubsection}}%
+\@ifundefined{c@subsubsubsubsection}{}{\@addtoreset{saida}{subsubsubsubsection}}%
+\@ifundefined{thesaida}{\providecommand{\thesaida}{\envprefixSubsection.\arabic{saida}}}{\renewcommand{\thesaida}{\envprefixSubsection.\arabic{saida}}}%
+}
+\makeatother
+
+
+\RequirePackage[framemethod=default]{mdframed} 
+
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{tBox}
+
+% Problem box: same background but no border (linewidth=0pt)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=gray!6,linewidth=0pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{problemBox}
+
+% Problem box (bordered, white background)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=white,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{problemBoxBorder}
+
+% Exercise boxes: bordered white and borderless gray
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=white,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{exerciseBoxBorder}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=gray!6,linewidth=0pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{exerciseBoxNoBorder}
+
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{eBox}
+
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{dBox} 
+
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{cBox}
+
+% Distinct boxes for theorem-like environments (sober, professional)
+% Unified sober boxes (thin black border, gray background)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{theoBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{lemmaBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{axiomBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=3pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=6pt,innerbottommargin=6pt]{exampleBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{corolBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{propBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{conjBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=green!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{demoBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=3pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=6pt,innerbottommargin=6pt]{defBox}
+% Attention / Important keep distinct backgrounds
+% set 'Atenção' to yellow and 'Importante' to red (sober tones)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=yellow!20,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{atencaoBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=red!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{importanteBox}
+\newenvironment{atencao}{%
+	\begin{atencaoBox}%
+	\noindent\textbf{Atenção}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{atencaoBox}%
+}
+
+\newenvironment{importante}{%
+	\begin{importanteBox}%
+	\noindent\textbf{Importante}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{importanteBox}%
+}
+
+\newenvironment{axioma}[1]{%
+	\begin{axiomBox}%
+	\refstepcounter{axiomT}%
+	\noindent\textbf{Axioma \theaxiomT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{axiomBox}%
+}
+\newenvironment{lema}[1]{%
+	\begin{lemmaBox}%
+	\refstepcounter{lemmaT}%
+	\noindent\textbf{Lema \thelemmaT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{lemmaBox}%
+}
+\newenvironment{proposicao}[1]{%
+	\begin{propBox}%
+	\refstepcounter{proposition}%
+	\noindent\textbf{Proposição \theproposition\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{propBox}%
+}
+\newenvironment{conjectura}[1]{%
+	\begin{tBox}%
+	\refstepcounter{conjectureT}%
+	\noindent\textbf{Conjectura \theconjectureT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{tBox}%
+}
+
+\newenvironment{definicao}[1]{%
+	\begin{defBox}%
+	\refstepcounter{definitionT}%
+	\noindent\textbf{Definição \thedefinitionT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{defBox}%
+}
+
+% --- Activity list box and problem linking helpers ---
+% Box for activity lists (gray background, header only)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{listaAtBox}
+
+% listaatividade (singular) and listatividades (plural alias)
+\newenvironment{listaatividade}[1]{%
+	\begin{listaAtBox}%
+	\noindent\textbf{#1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{listaAtBox}%
+}
+\newenvironment{listatividades}[1]{% alias
+	\begin{listaAtBox}%
+	\noindent\textbf{#1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{listaAtBox}%
+}
+
+% Problema <-> Resposta linking: store a problem label before the environment
+\providecommand{\nexproblemlabel}{}
+\newcommand{\problemlabellink}[1]{%
+	\gdef\nexproblemlabel{#1}%
+	\StrSubstitute{#1}{:}{-}[\@tmpa]%
+	\StrSubstitute{\@tmpa}{.}{-}[\@tmpb]%
+	\gdef\nexproblemsanitized{\@tmpb}%
+}
+
+% Desafio: independent label/counter and linking helpers
+\providecommand{\nexdesafiolabel}{}
+\newcounter{desafio}[section]
+\renewcommand{\thedesafio}{\envprefixSubsection.\arabic{desafio}}
+\newcommand{\desafiolabellink}[1]{%
+	\gdef\nexdesafiolabel{#1}%
+	\StrSubstitute{#1}{:}{-}[\@tmpa]%
+	\StrSubstitute{\@tmpa}{.}{-}[\@tmpb]%
+	\gdef\nexdesafiosanitized{\@tmpb}%
+}
+
+% Redefine problem environment to include label and a link to the corresponding answer (ans:<label>)
+% Accept an optional title argument in square brackets (LaTeX theorem style)
+\renewenvironment{problem}[1][]{% optional argument
+	\begin{problemBox}%
+	\refstepcounter{problem}%
+	\ifx\nexproblemlabel\@empty\else\phantomsection\label{\nexproblemlabel}\fi%
+	\noindent\textbf{Problema \theproblem\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nexproblemlabel\@empty\else\hfill\hyperref[ans:\nexproblemlabel]{\(\square\)}\gdef\nexproblemlabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{problemBox}%
+}
+
+% Bordered problem environment (white background, visible border)
+\newenvironment{problemBorder}[1][]{%
+	\begin{problemBoxBorder}%
+	\refstepcounter{problem}%
+	\ifx\nexproblemlabel\@empty\else\phantomsection\label{\nexproblemlabel}\fi%
+	\noindent\textbf{Problema \theproblem\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nexproblemlabel\@empty\else\hfill\hyperref[ans:\nexproblemlabel]{\(\square\)}\gdef\nexproblemlabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{problemBoxBorder}%
+}
+
+% Desafio (alias to problem) and bordered variant
+\newenvironment{desafio}[1][]{%
+	\begin{problemBox}%
+	\refstepcounter{desafio}%
+	\ifx\nexdesafiolabel\@empty\else\phantomsection\label{\nexdesafiolabel}\fi%
+	\noindent\textbf{Desafio \thedesafio\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nexdesafiolabel\@empty\else\hfill\hyperref[ans:\nexdesafiolabel]{\(\square\)}\gdef\nexdesafiolabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{problemBox}%
+}
+
+\newenvironment{desafioBorder}[1][]{%
+	\begin{problemBoxBorder}%
+	\refstepcounter{desafio}%
+	\ifx\nexdesafiolabel\@empty\else\phantomsection\label{\nexdesafiolabel}\fi%
+	\noindent\textbf{Desafio \thedesafio\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nexdesafiolabel\@empty\else\hfill\hyperref[ans:\nexdesafiolabel]{\(\square\)}\gdef\nexdesafiolabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{problemBoxBorder}%
+}
+
+\newenvironment{example}[1]{%
+	\begin{exampleBox}%
+	\refstepcounter{exampleT}%
+	\noindent\textbf{Exemplo \theexampleT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{exampleBox}%
+}
+\newenvironment{corollary}[1]{%
+	\begin{corolBox}%
+	\refstepcounter{corollaryT}%
+	\noindent\textbf{Corolário \thecorollaryT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{corolBox}%
+}
+\newenvironment{teorema}[1]{%
+    \begin{theoBox}%
+    \refstepcounter{theoremeT}%
+    \noindent\textbf{Teorema \thetheoremeT\ #1}\par\smallskip\ignorespaces
+}{%
+    \par\smallskip\end{theoBox}%
+}
+% Exercise environment: uses the exerciseT counter and allows linking via \exerciselabellink
+% Exercise: default is no-border gray box (matching problem style)
+\newenvironment{exercise}[1][]{%
+	\begin{exerciseBoxNoBorder}%
+	\refstepcounter{exerciseT}%
+	\ifx\nextexerciselabel\@empty\else\phantomsection\label{\nextexerciselabel}\fi%
+	\noindent\textbf{Exercício \theexerciseT\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nextexerciselabel\@empty\else\hfill\hyperref[ans:\nextexerciselabel]{\(\square\)}\gdef\nextexerciselabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{exerciseBoxNoBorder}%
+}
+
+% Bordered exercise (white background with border)
+\newenvironment{exerciseBorder}[1][]{%
+	\begin{exerciseBoxBorder}%
+	\refstepcounter{exerciseT}%
+	\ifx\nextexerciselabel\@empty\else\phantomsection\label{\nextexerciselabel}\fi%
+	\noindent\textbf{Exercício \theexerciseT\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nextexerciselabel\@empty\else\hfill\hyperref[ans:\nextexerciselabel]{\(\square\)}\gdef\nextexerciselabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{exerciseBoxBorder}%
+}
+\newenvironment{corolario}[1]{%
+	\begin{corolBox}%
+	\refstepcounter{corollaryT}%
+	\noindent\textbf{Corolário \thecorollaryT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{corolBox}%
+}
+
+\newenvironment{exemplo}[1]{%
+	\begin{exampleBox}%
+	\refstepcounter{exampleT}%
+	\noindent\textbf{Exemplo \theexampleT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{exampleBox}%
+}
+\newenvironment{observacao}[1]{%
+	\begin{corolBox}%
+	\refstepcounter{observationT}%
+	\noindent\textbf{Observação \theobservationT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{corolBox}%
+}
+% Redefine prova to show a bold title line 'Demonstração' and share demoBox styling
+\newenvironment{prova}{%
+	\begin{demoBox}%
+	\noindent\textbf{Demonstração}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{demoBox}%
+}
+\newenvironment{resposta}[1]{%
+	\begin{theoBox}%
+	\refstepcounter{respostaT}%
+	\noindent\textbf{Resposta {\color{red}\therespostaT}\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{theoBox}%
+}
+
+\newcommand{\exerciselabellink}[1]{% 
+	\gdef\nextexerciselabel{#1}
+	\StrSubstitute{#1}{:}{-}[\@tmpa]
+	\StrSubstitute{\@tmpa}{.}{-}[\@tmpb]%
+	\gdef\nextexercisesanitized{\@tmpb}% 
+}
+
+\newenvironment{respostaTo}[1]{%
+	\begin{tBox}%
+	\phantomsection\label{ans:#1}
+	\noindent\textbf{\color{red}Resposta~{\hyperref[#1]{\ref*{#1}}}}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{tBox}%
+}
+
+% Saiba Mais box (informational)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=blue!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{saibaMaisBox}
+\newenvironment{saibamais}{%
+	\begin{saibaMaisBox}%
+	\noindent\textbf{Saiba mais}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{saibaMaisBox}%
+}
+
+% Generic user-controlled box: \begin{generico}{Prefixo}{Título}
+\newenvironment{generico}[2]{%
+	\begin{tBox}%
+	\noindent\textbf{#1\ #2}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{tBox}%
+}
+
+% Resolução: título centrado, em negrito, linkado ao problema/questao/desafio
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=white,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{resolucaoBox}
+\newenvironment{resolucao}[1]{%
+	\begin{resolucaoBox}%
+	\phantomsection\label{res:#1}% anchor for the resolution
+	% detect label prefix to determine type (Desafio/Problema/Exercício)
+	\def\resotype{}%
+	\IfBeginWith{#1}{des:}{\def\resotype{Desafio}}{%
+		\IfBeginWith{#1}{prob:}{\def\resotype{Problema}}{%
+			\IfBeginWith{#1}{ex:}{\def\resotype{Exercício}}{}%
+		}%
+	}%
+	\noindent\begin{center}\textbf{\hyperref[#1]{Resolução\ifx\resotype\@empty\else\ do~\resotype\fi~\ref*{#1}}}\end{center}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{resolucaoBox}%
+}

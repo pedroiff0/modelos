@@ -1,168 +1,67 @@
-% modelo.tex - Definições de conteúdo do artigo + controle de inclusão
-% Edite apenas este arquivo para ajustar dados do seu artigo e quais seções serão geradas.
-% O restante do layout (margens, fontes, cabeçalhos, etc.) é controlado pelos arquivos em metadados/.
-
-% =======================
-% Configurações gerais
-% =======================
-% Configurações de paginação e estilo (primeira página sem cabeçalho)
+% ============================
+% Modelo
+% ============================
 \pagenumbering{arabic}
 \pagestyle{empty}
 \hypersetup{pageanchor=false}
 
-% =======================
-% Diretórios principais
-% =======================
-\edef\caminhopretex{./pretex}
-\edef\caminhotex{./textuais}
-\edef\caminhopostex{./postex}
+\edef\caminhopretex{pretextuais}
+\edef\caminhotex{textuais}
+\edef\caminhopostex{postextuais}
 
-% =======================
-% Controle de inclusão (sim / nao)
-% =======================
-\def\capa{nao}
-\def\folhaderosto{nao}
-\def\figuras{nao}
-\def\tabelas{nao}
-\def\sumario{nao}
+% Helper: pretextual elements should not force blank pages; always use \clearpage
+% (textual area will later switch to two-sided margins and optionally force
+% start on recto).
+\newcommand{\startpretextual}{\clearpage}
 
-\def\introducao{sim}
-\def\metodologia{sim}
-\def\resultados{sim}
-\def\conclusao{sim}
-
-\def\referencias{sim}
-\def\glossario{sim}
-\def\apendices{sim}
-\def\anexos{sim}
-
-% =======================
-% Informações básicas do documento
-% =======================
-\def\titulo{Modelo de Artigo Científico (ABNT 6022:2018)}
-\def\tituloen{ABNT Article Template (NBR 6022:2018)}
-\def\subtitulo{Exemplo de uso com figuras, tabelas, algoritmos e referências}
-
-\def\shorttitle{Artigo ABNT}
-\def\shortauthors{Andrade, P. H. R.; Dantas, M. L.; Soja, A. C.}
-
-\def\datasubmissao{01 de janeiro de 2026}
-\def\dataaprovacao{01 de fevereiro de 2026}
-
-% =======================
-% Identificação / Disponibilidade
-% =======================
-\def\identificacaoDisponibilidade{12345/2026; disponível em https://example.com}
-
-% =======================
-% Resumo / Abstract
-% =======================
-\def\resumoTexto{Este documento apresenta um modelo completo de artigo científico no padrão ABNT (NBR 6022:2018). Ele demonstra como estruturar o artigo, inserir figuras, tabelas, quadros, algoritmos e referências, além de gerar apêndices e anexos com o formato correto.}
-\def\resumoPalavrasChave{ABNT; LaTeX; artigo científico; template}
-
-\def\abstractTexto{This document provides a complete example of an academic article template following ABNT (NBR 6022:2018). It demonstrates how to structure the text, insert figures, tables, code listings, and references, and how to include appendices and annexes in the correct format.}
-\def\abstractKeywords{ABNT; LaTeX; scientific article; template}
-
-% =======================
-% Inclusão dos conteúdos
-% =======================
 \IfStrEq{\capa}{sim}{%
-  \IfFileExists{\caminhopretex/01-capa.tex}{\input{\caminhopretex/01-capa}}{%
-    \textbf{Erro: Arquivo de capa.tex não encontrado.}
-  }
+	\IfFileExists{\caminhopretex/01-capa}{%
+		\input{\caminhopretex/01-capa}%
+	}{\textbf{Erro: Arquivo de capa.tex não encontrado.}}%
 }{}
 
 \setcounter{page}{1}
 
-\IfStrEq{\folhaderosto}{sim}{%
-  \IfFileExists{\caminhopretex/02-folharosto.tex}{\input{\caminhopretex/02-folharosto}}{%
-    \textbf{Erro: Arquivo de folharosto.tex não encontrado.}
-  }
+\IfStrEq{\resumo}{sim}{%
+	\IfFileExists{\caminhopretex/12-resumo}{%
+		\input{\caminhopretex/12-resumo}%
+	}{\textbf{Erro: Arquivo de resumo.tex não encontrado.}}%
+}{}
+\IfStrEq{\abstract}{sim}{%
+	\IfFileExists{\caminhopretex/13-abstract}{%
+		\input{\caminhopretex/13-abstract}%
+	}{\textbf{Erro: Arquivo de abstract.tex não encontrado.}}%
 }{}
 
-% Título, resumo e abstract (sempre incluídos; exibidos conforme flags em metadados)
-\input{pretex/00-cabecalho}
-\input{pretex/01-resumo}
-\input{pretex/02-abstract}
-
-\IfStrEq{\figuras}{sim}{%
-  \IfFileExists{\caminhopretex/03-ilustracoes.tex}{\input{\caminhopretex/03-ilustracoes}}{%
-    \textbf{Erro: Arquivo de ilustracoes.tex não encontrado.}
-  }
-}{}
-
-\IfStrEq{\tabelas}{sim}{%
-  \IfFileExists{\caminhopretex/04-tabelas.tex}{\input{\caminhopretex/04-tabelas}}{%
-    \textbf{Erro: Arquivo de tabelas.tex não encontrado.}
-  }
-}{}
-
-\IfStrEq{\sumario}{sim}{%
-  \IfFileExists{\caminhopretex/05-sumario.tex}{\input{\caminhopretex/05-sumario}}{%
-    \textbf{Erro: Arquivo 05-sumario.tex não encontrado.}
-  }
-}{}
-
-% =======================
-% Texto em duas colunas (após o abstract)
-% =======================
+% Before starting textual material: if two-sided, start on recto (odd page),
+% then apply textual (mirror) margins and enable recto-only sections.
+\IfStrEq{\frenteVerso}{sim}{\cleardoublepage}{\clearpage}
+\applyTextualMargins
+% enable recto-only sections only when frenteVerso==sim
+\IfStrEq{\frenteVerso}{sim}{\enableRectoSections}{}
 \hypersetup{pageanchor=true}
 \pagestyle{textualbar}
-\twocolumn
+\IfStrEq{\introducao}{sim}{\IfFileExists{\caminhotex/01-introducao.tex}{\input{\caminhotex/01-introducao}}{\textbf{Erro: Arquivo de introducao.tex não encontrado.}}}{}
+\IfStrEq{\metodologia}{sim}{\IfFileExists{\caminhotex/02-metodologia.tex}{\input{\caminhotex/02-metodologia}}{\textbf{Erro: Arquivo de metodologia.tex não encontrado.}}}{}
+\IfStrEq{\resultados}{sim}{\IfFileExists{\caminhotex/03-resultados.tex}{\input{\caminhotex/03-resultados}}{\textbf{Erro: Arquivo de resultados.tex não encontrado.}}}{}
+\IfStrEq{\conclusao}{sim}{\IfFileExists{\caminhotex/04-conclusoes.tex}{\input{\caminhotex/04-conclusoes}}{\textbf{Erro: Arquivo de conclusoes.tex não encontrado.}}}{}
+\resetMargins
+\IfStrEq{\frenteVerso}{sim}{\disableRectoSections}{}
 
-\IfStrEq{\introducao}{sim}{%
-  \IfFileExists{\caminhotex/01-introducao.tex}{\input{\caminhotex/01-introducao}}{%
-    \textbf{Erro: Arquivo de introducao.tex não encontrado.}
-  }
-}{}
-
-\IfStrEq{\metodologia}{sim}{%
-  \IfFileExists{\caminhotex/02-metodologia.tex}{\input{\caminhotex/02-metodologia}}{%
-    \textbf{Erro: Arquivo de metodologia.tex não encontrado.}
-  }
-}{}
-
-\IfStrEq{\resultados}{sim}{%
-  \IfFileExists{\caminhotex/03-resultado.tex}{\input{\caminhotex/03-resultado}}{%
-    \textbf{Erro: Arquivo de resultados.tex não encontrado.}
-  }
-}{}
-
-\IfStrEq{\conclusao}{sim}{%
-  \IfFileExists{\caminhotex/04-conclusao.tex}{\input{\caminhotex/04-conclusao}}{%
-    \textbf{Erro: Arquivo de conclusao.tex não encontrado.}
-  }
-}{}
-
-% =======================
-% Pós-textuais
-% =======================
-\clearpage
 \pagestyle{posttextual}
 \makeatletter
 \let\ps@plain\ps@posttextual
 \makeatother
+\newpage
 
-\IfStrEq{\referencias}{sim}{%
-  \IfFileExists{\caminhopostex/01-referencias.tex}{\input{\caminhopostex/01-referencias}}{%
-    \textbf{Erro: Arquivo de referencias.tex não encontrado.}
-  }
-}{}
-
-% \IfStrEq{\glossario}{sim}{%
-%   \IfFileExists{\caminhopostex/02-glossario.tex}{\input{\caminhopostex/02-glossario}}{%
-%     \textbf{Erro: Arquivo de glossario.tex não encontrado.}
-%   }
-% }{}
-
-\IfStrEq{\apendices}{sim}{%
-  \IfFileExists{\caminhopostex/03-apendice.tex}{\input{\caminhopostex/03-apendice}}{%
-    \textbf{Erro: Arquivo de apendices.tex não encontrado.}
-  }
-}{}
-
-\IfStrEq{\anexos}{sim}{%
-  \IfFileExists{\caminhopostex/04-anexo.tex}{\input{\caminhopostex/04-anexo}}{%
-    \textbf{Erro: Arquivo de anexos.tex não encontrado.}
-  }
+\IfStrEq{\referencias}{sim}{\IfFileExists{\caminhopostex/01-referencias}{\input{\caminhopostex/01-referencias}}{\textbf{Erro: Arquivo de referencias.tex não encontrado.}}}{}
+\IfStrEq{\glossariosec}{sim}{\IfFileExists{\caminhopostex/02-glossario}{\input{\caminhopostex/02-glossario}}{\textbf{Erro: Arquivo de glossario.tex não encontrado.}}}{}
+\IfStrEq{\apendices}{sim}{\IfFileExists{\caminhopostex/03-apendice}{\input{\caminhopostex/03-apendice}}{\textbf{Erro: Arquivo de apendice.tex não encontrado.}}}{}
+\IfStrEq{\anexos}{sim}{\IfFileExists{\caminhopostex/04-anexos}{\input{\caminhopostex/04-anexos}}{\textbf{Erro: Arquivo de anexos.tex não encontrado.}}}{}
+\IfStrEq{\indice}{sim}{\IfFileExists{\caminhopostex/05-indices}{\input{\caminhopostex/05-indices}}{\textbf{Erro: Arquivo de indices.tex não encontrado.}}}{}
+\IfStrEq{\agradecimentos}{sim}{%
+	\IfFileExists{\caminhopostex/06-agradecimentos}{%
+		\startpretextual
+		\input{\caminhopostex/06-agradecimentos}%
+	}{\textbf{Erro: Arquivo de agradecimentos.tex não encontrado.}}%
 }{}

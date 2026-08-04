@@ -1,0 +1,19 @@
+% Circuito Retificador Meia-Onda - Configuração simples
+% Código circuitikz puro (sem ambientes wrapper)
+
+% Fonte AC
+\draw (0, 0) to[sV, l^=$v_{in}$] (0, 2)
+      to[short] (1, 2);
+
+% Diodo
+\draw (1, 2) to[D, l=$D$] (2.5, 2);
+
+% Resistência de carga
+\draw (2.5, 2) to[short] (3, 2)
+      to[R, l_=$R_L$] (3, 0)
+      to[short] (0, 0);
+
+% Saída
+\draw (2.5, 2) to[open] (4.5, 2);
+\fill (2.5, 2) circle (2pt);
+\node[right] at (4.5, 2) {\small $v_{out}$};

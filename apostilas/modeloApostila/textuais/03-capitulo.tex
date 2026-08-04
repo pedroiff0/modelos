@@ -1,0 +1,353 @@
+\section{Exemplos}
+\label{cap3:sec:exemplos}
+
+\subsection{Macro personalizada}
+\label{cap3:subsec:macros}
+
+\phra{Esse comando serve para comentários destacados}
+
+\subsection{Ambientes básicos}
+\label{cap3:subsec:ambientes}
+
+\inserirfigura[width=0.5\textwidth]{montagem.png}{Exemplo de montagem de figura.}{\cite{autoria}}{fig:cap1_montagem}
+
+\inserirtabela{Título da tabela}{tab:cap1_main}{%
+  \begin{tabular}{lcccc}
+    \toprule
+    Coluna 1 & Coluna 2 & Coluna 3 & Coluna 4 & Coluna 5 \\
+    \midrule
+    Dado 1 & Dado 2 & Dado 3 & Dado 4 & Dado 5 \\
+    \bottomrule
+  \end{tabular}
+}{\cite{autoria}}
+
+\inserirquadro{Título do quadro}{quad:cap1_main}{%
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    Coluna 1 & Coluna 2 & Coluna 3 & Coluna 4 & Coluna 5 \\
+    \hline
+    Dado 1 & Dado 2 & Dado 3 & Dado 4 & Dado 5 \\
+    \hline
+  \end{tabular}
+}{\cite{autoria}}
+
+\inserirgrafico[width=0.5\textwidth]{montagem.png}{Exemplo de montagem de figura.}{\cite{autoria}}{fig:cap1_grafico1}
+
+\inserirfluxograma[width=0.6\textwidth]{montagem.png}{Exemplo de fluxograma: algoritmo de decisão}{\cite{autoria}}{fig:fluxo_exemplo}
+
+\begin{equation}
+\label{eq:cap:dois}
+    E = mc^2
+\end{equation}
+
+\begin{align}
+\label{eq:cap:um}
+f(x) &= ax^2 + bx + c \\
+\label{eq:cap:tres}
+&= a(x - r_1)(x - r_2)
+\end{align}
+
+\subsection{Ambientes Extras}
+
+\begin{algoritmoenv}{Implementação do método RK4 para integração numérica de EDOs.}{lst:cap1_rk4}
+\begin{lstlisting}[language=Python]
+def rk4_step(f, t, y, h):
+  """Um passo do método RK4.
+  f: função f(t, y)
+  t: instante atual
+  y: valor atual de y(t)
+  h: passo de integração
+  retorna: y(t+h)
+  """
+  k1 = f(t, y)
+  k2 = f(t + h/2, y + h*k1/2)
+  k3 = f(t + h/2, y + h*k2/2)
+  k4 = f(t + h, y + h*k3)
+  return y + (h/6)*(k1 + 2*k2 + 2*k3 + k4)
+
+def integrate_rk4(f, t0, y0, t1, n_steps):
+  h = (t1 - t0)/n_steps
+  t = t0
+  y = y0
+  traj = [(t, y)]
+  for _ in range(n_steps):
+    y = rk4_step(f, t, y, h)
+    t += h
+    traj.append((t, y))
+  return traj
+
+# Exemplo de uso: y' = -y  com y(0)=1 -> solução analítica y=exp(-t)
+if __name__ == '__main__':
+  import math
+  f = lambda t, y: -y
+  sol = integrate_rk4(f, 0.0, 1.0, 5.0, 100)
+  for t, y in sol[::10]:
+    print(f"t={t:.2f}, y={y:.6f}, exact={math.exp(-t):.6f}")
+\end{lstlisting}
+\fonte{\cite{autoriafoto}}
+\end{algoritmoenv}
+
+\begin{pseudocodenv}{Cálculo do máximo divisor comum (Euclides)}{lst:euclid}
+\begin{lstlisting}[language=Pseudo]
+Entrada: a, b inteiros não-negativos
+Enquanto b != 0 faça
+	r := a mod b
+	a := b
+	b := r
+FimEnquanto
+Retorna a
+\end{lstlisting}
+\fonte{\cite{algoodoo}}
+\end{pseudocodenv}
+
+\begin{saidaenv}{Saída de exemplo para a entrada (48, 18)}{out:euclid}
+\begin{lstlisting}[style=saidaoutputsmall]
+Entrada: (48, 18)
+Matriz U inicial:
+ 2.0                     -6.0                     -1.0 |                   -38.0
+-3.0                     -1.0                      7.0 |                   -34.0
+-8.0                      1.0                     -2.0 |                   -20.0
+
+
+Matriz L inicial:
+1.0                      0.0                      0.0 |                   -38.0
+0.0                      1.0                      0.0 |                   -34.0
+0.0                      0.0                      1.0 |                   -20.0
+
+Matriz L após etapa:
+ 1.0                      0.0                      0.0 |                   -38.0
+-1.5                      1.0                      0.0 |                   -34.0
+-4.0                      2.3                      1.0 |                   -20.0
+
+
+Matriz U após etapa:
+2.0                     -6.0                     -1.0 |                   -38.0
+0.0                    -10.0                      5.5 |                   -34.0
+0.0                      0.0                   -18.65 |                   -20.0
+
+
+Solução pela decomposição LU sem pivotamento:
+x1 = 4.0
+x2 = 8.0
+x3 = -1.9999999999999993
+
+Saida: 
+Resíduo
+r = b - A x:
+               0.0
+-7.105427357601002e-15
+               0.0
+\end{lstlisting}
+\fonte{\cite{autoria}}
+\end{saidaenv}
+
+\begin{saidaenv}{Exemplo de saída verbatim para um algoritmo de decisão.}{out:decisao}
+\begin{lstlisting}[style=saidaoutput]
+Entrada: x = 5
+Decisão: x > 0
+Saída: "x é positivo"
+\end{lstlisting}
+\fonte{\cite{autoria}}
+\end{saidaenv}
+
+\subsection{Ambientes de Teoria}
+
+% Teorema
+
+\begin{teorema}{Condição de Existência}
+Se $A\in\mathbb{R}^{n\times n}$ é não singular, o sistema linear $Ax=b$ admite solução única.
+\label{cap2:teo:existencia}
+\end{teorema}
+
+% Axioma
+
+\begin{axioma}{Condição de Existência}
+Se $A\in\mathbb{R}^{n\times n}$ é não singular, o sistema linear $Ax=b$ admite solução única.
+\label{cap2:teo:axioma}
+\end{axioma}
+
+% Conjectura
+
+\begin{lema}{Condição de Existência}
+Se $A\in\mathbb{R}^{n\times n}$ é não singular, o sistema linear $Ax=b$ admite solução única.
+\label{cap2:teo:lema}
+\end{lema}
+
+% Conjectura
+
+\begin{conjectura}{Condição de Existência}
+Se $A\in\mathbb{R}^{n\times n}$ é não singular, o sistema linear $Ax=b$ admite solução única.
+\label{cap2:teo:conjec}
+\end{conjectura}
+
+% Proposição
+
+\begin{proposicao}{Condição de Existência}
+Se $A\in\mathbb{R}^{n\times n}$ é não singular, o sistema linear $Ax=b$ admite solução única.
+\label{cap2:teo:existenciaum}
+\end{proposicao}
+
+% Definição
+\begin{definicao}{Matriz Singular}
+Uma matriz é dita singular se seu determinante é zero; nesse caso, o sistema pode não ter solução única.
+\label{cap2:def:singular}
+\end{definicao}
+
+%Exemplo
+\begin{exemplo}{Sistema Simples}
+Considere $x+y=2$ e $x-y=0$. A solução é $(x,y)=(1,1)$; pode ser resolvida por eliminação de Gauss.
+\label{cap2:ex:sistema}
+\end{exemplo}
+
+% Observacao
+\begin{observacao}{Sobre Condicionamento}
+O condicionamento da matriz influencia a precisão numérica das soluções; matrizes mal condicionadas amplificam erros de arredondamento.
+\label{cap2:obs:condum}
+\end{observacao}
+
+% Corolario
+\begin{corolario}{Sobre Condicionamento}
+O condicionamento da matriz influencia a precisão numérica das soluções; matrizes mal condicionadas amplificam erros de arredondamento.
+\label{cap2:obs:cond}
+\end{corolario}
+
+% Demonstração
+\begin{prova}
+A demonstração segue dos teoremas básicos de álgebra linear: se $Ax=0$ implica $x=0$, então $A$ tem posto completo e é invertível.
+\end{prova}
+
+\begin{importante}
+Lembre-se de verificar a singularidade da matriz antes de tentar resolver um sistema linear, para evitar erros de cálculo ou resultados imprecisos.
+\end{importante}
+
+\begin{atencao}
+atencao
+\end{atencao}
+
+\problemlabellink{prob:ex3}
+\begin{problem}{}
+Considere o sistema linear $Ax=b$ onde Determine se o sistema tem solução única e, em caso afirmativo, encontre a solução.
+\end{problem}
+
+% Exercício com hiperlink p resposta
+\exerciselabellink{ex:cap7_ex1}
+\begin{exercise}{Titulo do}
+Mostre que $f(x)=\sin x$ é Lipschitz em qualquer intervalo compacto.
+\end{exercise}
+
+% Resposta para o exercício com hiperlink para o exercício
+
+\begin{respostaTo}{ex:cap7_ex1}
+$ 12 \pi $ 
+\end{respostaTo}
+
+% --- Lista de atividades com problemas linkáveis ---
+\begin{listaatividade}{Atividades}
+
+\problemlabellink{prob:ex1}
+\begin{problem}[Verificar solução]
+Considere o sistema linear $Ax=b$ com
+\[
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix},\quad b=\begin{pmatrix}5\\6\end{pmatrix}.
+\]
+\end{problem}
+
+\problemlabellink{prob:ex2}
+\begin{problem}[Outra questão]
+Mostre que $\det(A)\neq0$ implica solução única.
+\end{problem}
+
+\end{listaatividade}
+
+% --- Respostas vinculadas de volta aos problemas ---
+\begin{respostaTo}{prob:ex1}
+A solução é $x=( -4,\,4.5 )^\top$ (exemplo).
+\end{respostaTo}
+
+\begin{respostaTo}{prob:ex2}
+Pelo teorema da inversibilidade, se $\det(A)\neq0$ então $A$ é invertível, logo existe solução única $x=A^{-1}b$.
+\end{respostaTo}
+
+\begin{respostaTo}{prob:ex3}
+A solução é $x=( -1,\,2 )^\top$ (exemplo).
+\end{respostaTo}
+
+% -----------------------------
+% Exemplos de uso dos ambientes
+% -----------------------------
+\subsection{Exemplos de Uso dos Ambientes}
+
+% --- Desafio (independente) com link para resposta ---
+\desafiolabellink{des:ex1}
+\begin{desafio}{Pequeno Desafio}
+Mostre que a soma de dois números pares é par.
+\end{desafio}
+
+\begin{respostaTo}{des:ex1}
+Sejam $a=2k$ e $b=2m$. Então $a+b=2(k+m)$, que é par.
+\end{respostaTo}
+
+% --- Desafio bordered (com moldura) ---
+\desafiolabellink{des:ex2}
+\begin{desafioBorder}{Desafio com Moldura}
+Prove que a soma de dois números ímpares é par.
+\end{desafioBorder}
+
+\begin{respostaTo}{des:ex2}
+Se $a=2k+1$ e $b=2m+1$ então $a+b=2(k+m+1)$, par.
+\end{respostaTo}
+
+% --- Problema bordered e sua resposta ---
+\problemlabellink{prob:border1}
+\begin{problemBorder}[Sistema 2x2]
+Resolva o sistema $\begin{pmatrix}1&2\\3&4\end{pmatrix}x=\begin{pmatrix}5\\6\end{pmatrix}$.
+\end{problemBorder}
+
+\begin{respostaTo}{prob:border1}
+Resolução por inversão: $x=\begin{pmatrix}-4\\4.5\end{pmatrix}$.
+\end{respostaTo}
+
+% --- Exercício bordered e sua resposta ---
+\exerciselabellink{ex:border1}
+\begin{exerciseBorder}[Lipschitz]
+Mostre que $f(x)=x^2$ é Lipschitz em qualquer intervalo fechado $[a,b]$.
+\end{exerciseBorder}
+
+\begin{respostaTo}{ex:border1}
+Em $[a,b]$ tem-se $|f'(x)|=|2x|\le 2\max\{|a|,|b|\}$, portanto $f$ é Lipschitz.
+\end{respostaTo}
+
+% --- Problema sem moldura (exemplo já existente) ---
+\problemlabellink{prob:ex4}
+\begin{problem}{Exemplo sem moldura}
+Calcule o determinante de $\begin{pmatrix}1&0\\0&2\end{pmatrix}$.
+\end{problem}
+
+\begin{respostaTo}{prob:ex4}
+O determinante é $1\cdot 2 - 0 = 2$.
+\end{respostaTo}
+
+% --- Exemplos de `saibamais` e `resolucao` ---
+\begin{saibamais}
+Um pequeno comentário adicional: ao resolver sistemas lineares, preste atenção às operações elementares e à estabilidade numérica.
+\end{saibamais}
+
+% Resolução ligada a um problema existente (usa o rótulo do problema)
+\begin{resolucao}{prob:ex1}
+Passos para resolver o sistema: calcular o determinante, verificar se é não-nulo e aplicar a fórmula ou inversão da matriz. Neste caso, o determinante é $1\cdot4-2\cdot3=-2\neq0$, logo existe solução única. Resolver por inversão fornece o vetor mencionado anteriormente.
+\end{resolucao}
+
+% Resolução para um desafio (exemplo)
+\begin{resolucao}{des:ex1}
+A prova é direta: escrevemos os números pares como $2k$ e $2m$ e somamos. Isso já foi mostrado na resposta associada.
+\end{resolucao}
+
+% --- Exemplo de uso do ambiente generico ---
+\begin{generico}{Dica}{Uso Rápido}
+Ao manipular matrizes 2x2, lembrar de calcular o determinante primeiro; se for zero, a matriz não é invertível.
+\end{generico}
+
+\addtoGlossario{BANTTTT}{Associação Brasileira de Normas Técnicas, responsável por estabelecer normas técnicas para diversos setores, incluindo a formatação de trabalhos acadêmicos.}
+\addtoGlossario{ABNT}{Associação Brasileira de Normas Técnicas, responsável por estabelecer normas técnicas para diversos setores, incluindo a formatação de trabalhos acadêmicos.}
+\addtoSiglas{ABNT}{Associação Brasileira de Normas Técnicas}
+\addtoSimbolos{R}{Conjunto dos números reais}

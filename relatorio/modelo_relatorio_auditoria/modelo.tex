@@ -1,0 +1,68 @@
+% =============================================================================
+% MODELO DE RELATÓRIO DE AUDITORIA TÉCNICA
+% -----------------------------------------------------------------------------
+% Compilação:  make            (duas passadas de pdflatex)
+%              latexmk -pdf modelo.tex
+% Versão de entrega (sem as marcações laranja de pendência):
+%              make final     — ou trocar "rascunho" por "entrega" abaixo.
+% -----------------------------------------------------------------------------
+% ONDE MEXER:
+%   empresa.sty                        -> COMECE AQUI: empresa, equipe, objeto,
+%                                         datas e os números do levantamento
+%   dados/levantamento-patrimonial.tex -> tabelas do levantamento
+%   figuras/                           -> fotografias e logomarca
+%   secoes/*.tex                       -> texto do relatório
+%   relatorioauditoria.cls             -> leiaute (raramente precisa de ajuste)
+% =============================================================================
+\documentclass[rascunho]{relatorioauditoria}
+
+\usepackage{marca}
+\usepackage{empresa}
+
+\hypersetup{
+  pdftitle={Relatório de auditoria técnica},
+  pdfauthor={Empresa},
+  pdfsubject={Auditoria técnica},
+  pdfkeywords={auditoria; conformidade}
+}
+
+\begin{document}
+
+% ---------------------------------------------------------------- capa -------
+\capa
+
+% ------------------------------------------------- ficha de identificação ----
+\fichaidentificacao
+
+% ------------------------------------------------------------- sumário -------
+\tableofcontents
+\clearpage
+
+% -------------------------------------------------------------- corpo --------
+% Remova as seções que não se aplicarem ao escopo contratado; a numeração se
+% ajusta sozinha.
+\input{secoes/01-apresentacao-empresa}
+\input{secoes/02-justificativa}
+\input{secoes/03-objetivos}
+\input{secoes/04-metodologia}
+\input{secoes/05-descricao}
+\input{secoes/06-seguranca-informacao}
+\input{secoes/07-manutencao-monitoramento}
+\input{secoes/08-controle-registros}
+\input{secoes/09-treinamento-uso}
+\input{secoes/10-seguranca-emergencia}
+\input{secoes/11-gestao-ambiental}
+\input{secoes/12-analise-critica}
+\input{secoes/13-nao-conformidades}
+\input{secoes/14-recomendacoes-conclusao}
+
+% ---------------------------------------------------------- referências ------
+\input{secoes/15-referencias}
+
+% ------------------------------------------------------------ assinaturas ----
+\folhaassinaturas
+
+% ----------------------------------------------------------- contracapa ------
+\contracapa
+
+\end{document}

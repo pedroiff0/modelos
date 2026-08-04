@@ -1,0 +1,527 @@
+% ============================
+% LISTAS (FIGURAS, TABELAS, QUADROS, GRÁFICOS, SUMÁRIO)
+% ============================
+
+% Comando para fonte abaixo dos elementos
+\newcommand{\fonte}[1]{%
+  % Centraliza e padroniza a indicação de fonte para qualquer ambiente
+  \par\addvspace{0.5em}%
+  \begin{center}\footnotesize Fonte: #1\end{center}%
+  \vspace{0.2em}%
+}
+
+% Legendas padrão
+\captionsetup{
+  justification=centering,
+  labelsep=endash,
+  labelfont=bf
+}
+
+% Tipos padrão
+\captionsetup[table]{name=Tabela,position=above}
+\captionsetup[figure]{name=Figura,position=above}
+
+% Floats específicos
+\newfloat{quadro}{htbp}{loq}
+\floatname{quadro}{Quadro}
+\newfloat{grafico}{htbp}{lgr}
+\floatname{grafico}{Gráfico}
+% Fluxograma: similar to gráfico but named 'Fluxograma'
+\newfloat{fluxograma}{htbp}{lfl}
+\floatname{fluxograma}{Fluxograma}
+% Pseudo-código: float for pseudocode blocks
+\newfloat{pseudocodigo}{htbp}{lop}
+% Avoid naming a float "output" because "\output" is a TeX primitive
+% Use `saida` (Portuguese for output/saída) instead.
+\newfloat{saida}{htbp}{loo}
+\floatname{pseudocodigo}{Pseudocódigo}
+\floatname{saida}{Saída}
+\newfloat{algoritmo}{htbp}{loa}
+\floatname{algoritmo}{Algoritmo}
+\floatstyle{plaintop}
+\restylefloat{quadro}
+\restylefloat{grafico}
+\restylefloat{algoritmo}
+\restylefloat{fluxograma}
+\restylefloat{pseudocodigo}
+\restylefloat{saida}
+
+% Make floats numbering follow section (two-level numbering like 1.2)
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{quadro}{section}
+\counterwithin{grafico}{section}
+\counterwithin{algoritmo}{section}
+\counterwithin{saida}{section}
+\counterwithin{fluxograma}{section}
+\counterwithin{pseudocodigo}{section}
+
+% Ensure tocloft-formatting macros for `algoritmo` exist without
+% forcing a duplicate \newlistof (which errors if the list is already
+% registered). Create lengths/commands only when missing.
+
+\newlength{\sumarioespacamento}
+
+% \subnivel controla apenas o espaçamento comum entre todos os níveis
+\setlength{\sumarioespacamento}{\dimexpr\subnivel em\relax}
+
+\makeatletter
+\@ifundefined{cftalgoritmoindent}{%
+  \newlength{\cftalgoritmoindent}
+  \setlength{\cftalgoritmoindent}{0pt}
+  \newlength{\cftalgoritmonumwidth}
+  \setlength{\cftalgoritmonumwidth}{5.5em}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{\sumarioespacamento}
+  \providecommand{\cftalgoritmopresnum}{Algoritmo~}
+  \providecommand{\cftalgoritmoaftersnum}{\hfill-\hspace{0.4em}}
+}{%
+  \setlength{\cftalgoritmoindent}{0pt}
+  \setlength{\cftalgoritmonumwidth}{5.5em}
+  \renewcommand{\cftalgoritmopresnum}{Algoritmo~}
+  \renewcommand{\cftalgoritmoaftersnum}{\hfill-\hspace{0.4em}}
+}
+\makeatother
+
+% Define a minimal pseudo-code language for listings so "language=Pseudo" works
+\lstdefinelanguage{Pseudo}{
+  keywords={Entrada,Enquanto,FimEnquanto,Retorna,Se,Entao,Senão,Para,FimPara},
+  sensitive=false,
+  morecomment=[l]{//},
+  morestring=[b]"%
+}
+
+% Define a minimal pseudo-code language for listings so "language=Pseudo" works
+\lstdefinelanguage{output}{
+  keywords={Entrada,Variaveis,Saida},
+  sensitive=true,
+  morecomment=[l]{//},
+  morestring=[b]"%
+}
+
+% Style for terminal-like outputs: preserves multiple spaces, uses fixed columns
+% so matrices / aligned numeric columns render properly and remain copy/paste-friendly.
+\lstdefinestyle{saidaoutput}{%
+  basicstyle=\ttfamily\scriptsize,% slightly smaller monospace font for long lines
+  columns=fixed,% use fixed-width columns for alignment
+  keepspaces=true,% preserve multiple spaces and tabs
+  showstringspaces=false,
+  breaklines=true,% allow breaking long lines instead of overflowing
+  breakatwhitespace=true,% prefer to break at spaces to keep columns readable
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\ },% visual hint for broken lines
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{gray!6},
+  numbers=none,
+  xleftmargin=0pt,
+  linewidth=\linewidth,% ensure listings use the available text width
+  aboveskip=6pt,
+  belowskip=6pt,
+  upquote=true% better quotes handling for verbatim-like text
+}
+
+\lstdefinestyle{saidaoutputsmall}{%
+  basicstyle=\ttfamily\scriptsize,% slightly smaller monospace font for long lines
+  columns=fullflexible,% allow flexible column breaks to avoid overflow while keeping monospace look
+  keepspaces=true,% preserve multiple spaces and tabs
+  showstringspaces=false,
+  breaklines=true,% allow breaking long lines instead of overflowing
+  breakatwhitespace=true,% prefer to break at spaces to keep columns readable
+  breakindent=0pt,% no additional indent on wrapped lines
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\ },% visual hint for broken lines
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{gray!6},
+  numbers=none,
+  xleftmargin=0pt,
+  xrightmargin=0pt,
+  linewidth=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax,% fit inside text width accounting for frame
+  aboveskip=6pt,
+  belowskip=6pt,
+  upquote=true% better quotes handling for verbatim-like text
+}
+
+
+% Helper for textual pseudocode: prints a caption above a typed \begin{lstlisting}
+% Usage:
+%  \pseudocodocaption{Título do pseudocódigo}{lst:rotulo}
+%  \begin{lstlisting}[language=Pseudo]
+%  ... código em texto ...
+%  \end{lstlisting}
+\providecommand{\pseudocodocaption}[2]{%
+  \refstepcounter{pseudocodigo}% increment counter (created by newfloat earlier)
+  \addcontentsline{lop}{pseudocodigo}{\protect\numberline{\cftpseudocodigopresnum\thepseudocodigo\cftpseudocodigoaftersnum}#1}%
+  \par\begin{center}\textbf{Pseudocódigo} \thepseudocodigo\ -- #1 \end{center}\label{#2}\par
+}
+
+% Caption helper for `saida` float (keeps list entries simple to avoid tocloft
+% name collisions). Usage: \saidacaption{Título}{rotulo}
+\providecommand{\saidacaption}[2]{%
+  \refstepcounter{saida}% increment counter
+  \addcontentsline{loo}{saida}{\protect\numberline{\thesaida}#1}%
+  \par\begin{center}\textbf{Saída} \thesaida\ -- #1 \end{center}\label{#2}\par
+}
+
+\captionsetup[quadro]{name=Quadro,position=top,justification=centering,labelsep=endash,labelfont=bf,list=no}
+\captionsetup[grafico]{name=Gráfico,position=top,justification=centering,labelsep=endash,labelfont=bf,list=no}
+
+% Nomes das listas
+\newcommand{\listofquadros}{\listof{quadro}{Quadros}}
+\newcommand{\listofgraficos}{\listof{grafico}{Gráficos}}
+\newcommand{\listofgrafico}{\listofgraficos}
+\providecommand{\listofalgoritmos}{\listof{algoritmo}{Algoritmos}}
+\providecommand{\listoffluxogramas}{\listof{fluxograma}{Fluxogramas}}
+\providecommand{\listofpseudocodigos}{\listof{pseudocodigo}{Pseudocódigos}}
+
+% Padrão único das listas
+\setlength{\cftfigindent}{0pt}
+\setlength{\cftfignumwidth}{5.5em}
+\renewcommand{\cftfigpresnum}{Figura~}
+\renewcommand{\cftfigaftersnum}{\hfill-\hspace{0.4em}}
+
+\setlength{\cfttabindent}{0pt}
+\setlength{\cfttabnumwidth}{5.5em}
+\renewcommand{\cfttabpresnum}{Tabela~}
+\renewcommand{\cfttabaftersnum}{\hfill-\hspace{0.4em}}
+
+\makeatletter
+\@ifundefined{cftquadroindent}{}{
+  \setlength{\cftquadroindent}{0pt}
+  \setlength{\cftquadronumwidth}{5.5em}
+  \renewcommand{\cftquadropresnum}{Quadro~}
+  \renewcommand{\cftquadroaftersnum}{\hfill-\hspace{0.4em}}
+}
+\@ifundefined{cftgraficoindent}{}{
+  \setlength{\cftgraficoindent}{0pt}
+  \setlength{\cftgraficonumwidth}{5.5em}
+  \renewcommand{\cftgraficopresnum}{Gráfico~}
+  \renewcommand{\cftgraficoaftersnum}{\hfill-\hspace{0.4em}}
+}
+\@ifundefined{cftalgoritmoindent}{}{
+  \setlength{\cftalgoritmoindent}{0pt}
+  \setlength{\cftalgoritmonumwidth}{5.5em}
+  \renewcommand{\cftalgoritmopresnum}{Algoritmo~}
+  \renewcommand{\cftalgoritmoaftersnum}{\hfill-\hspace{0.4em}}
+}
+% fluxograma tocloft settings
+\@ifundefined{cftfluxogramaindent}{}{%
+  \setlength{\cftfluxogramaindent}{0pt}
+  \setlength{\cftfluxogramanumwidth}{5.5em}
+  \renewcommand{\cftfluxografopresnum}{Fluxograma~}
+  \renewcommand{\cftfluxogramaaftersnum}{\hfill-\hspace{0.4em}}
+}
+% pseudocodigo tocloft settings (create lengths/commands if missing)
+\@ifundefined{cftpseudocodigoindent}{%
+  \newlength{\cftpseudocodigoindent}
+  \setlength{\cftpseudocodigoindent}{0pt}
+  \newlength{\cftpseudocodigonumwidth}
+  \setlength{\cftpseudocodigonumwidth}{5.5em}
+  \providecommand{\cftpseudocodigopresnum}{Pseudocódigo~}
+  \providecommand{\cftpseudocodigoaftersnum}{\hfill-\hspace{0.4em}}
+}{%
+  \setlength{\cftpseudocodigoindent}{0pt}
+  \setlength{\cftpseudocodigonumwidth}{5.5em}
+  \renewcommand{\cftpseudocodigopresnum}{Pseudocódigo~}
+  \renewcommand{\cftpseudocodigoaftersnum}{\hfill-\hspace{0.4em}}
+}
+\makeatother
+
+% Lista de equações
+\newlistof{equationlist}{loe}{Equações}
+\setlength{\cftequationlistindent}{0pt}
+\setlength{\cftequationlistnumwidth}{5.5em}
+\renewcommand{\cftequationlistpresnum}{Equação~}
+\renewcommand{\cftequationlistaftersnum}{\hfill-\hspace{0.4em}}
+
+
+% Pontilhado único nas listas
+\renewcommand{\cftdotsep}{2}
+\renewcommand{\cftfigdotsep}{\cftdotsep}
+\renewcommand{\cfttabdotsep}{\cftdotsep}
+\makeatletter
+\@ifundefined{cftquadrodotsep}{} {\renewcommand{\cftquadrodotsep}{\cftdotsep}}
+\@ifundefined{cftgraficodotsep}{} {\renewcommand{\cftgraficodotsep}{\cftdotsep}}
+\@ifundefined{cftalgoritmodotsep}{} {\renewcommand{\cftalgoritmodotsep}{\cftdotsep}}
+\makeatother
+\renewcommand{\cftequationlistdotsep}{\cftdotsep}
+
+% Listas especiais
+\newlist{simbolos}{description}{1}
+\setlist[simbolos]{labelwidth=4em,labelsep=0.5em,leftmargin=*,style=standard,font=\normalfont}
+\newlist{siglas}{description}{1}
+\setlist[siglas]{labelwidth=4em,labelsep=0.5em,leftmargin=*,style=standard,font=\normalfont}
+\newlist{glossario}{description}{1}
+\setlist[glossario]{labelwidth=4em,labelsep=0.5em,leftmargin=*,style=standard,font=\normalfont}
+
+% Alíneas e subalíneas (ABNT)
+\newlist{alineas}{enumerate}{1}
+\setlist[alineas]{
+  label=\alph*),
+  ref=\alph*),
+  leftmargin=2.5cm,
+  labelsep=0.6em,
+  align=left,
+  itemsep=0pt,
+  topsep=0pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+\newlist{subalineas}{itemize}{1}
+\setlist[subalineas]{
+  ref=--,
+  label=--,
+  leftmargin=2.8em,
+  labelsep=0.6em,
+  itemsep=0pt,
+  topsep=0pt,
+  parsep=0pt,
+  partopsep=0pt
+}
+
+% Padrão para enumerate de 1º nível (mesma convenção de alíneas)
+\setlist[enumerate,1]{
+  label=\alph*),
+  ref=\alph*),
+  leftmargin=2.5cm,
+  labelsep=0.6em,
+  align=left
+}
+
+% Nota de rodapé (atalho)
+\newcommand{\notarodape}[1]{\footnote{#1}}
+
+% Comandos de inserção
+% \inserirtabela{Título da tabela}{tab:rotulo}{%
+%   \begin{tabular}{c|c}
+%     \hline
+%     Coluna 1 & Coluna 2 \\
+%     \hline
+%     Dado 1 & Dado 2 \\
+%     \hline
+%   \end{tabular}
+% }{\cite{roteiro}}
+
+\newcommand{\inserirtabela}[4]{%
+  \begin{table}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    #3
+    \fonte{#4}
+  \end{table}
+}
+
+% \inserirfigura{width=0.5\textwidth}{montagem.png}{Exemplo de montagem de figura.}{\cite{autoria}}{fig:montagem}
+
+\newcommand{\inserirfigura}[5][]{%
+  \begin{figure}[H]
+    \centering
+    \caption{#3}
+    \label{#5}
+    \includegraphics[#1]{\figuracaminho #2}
+    \fonte{#4}
+  \end{figure}
+}
+
+% Helper para inserir fluxogramas (mesmo estilo de \inserirfigura)
+\newcommand{\inserirfluxograma}[5][]{%
+  \begin{fluxograma}[H]
+    \centering
+    \caption{#3}
+    \label{#5}
+    \includegraphics[#1]{\figuracaminho #2}
+    \fonte{#4}
+  \end{fluxograma}
+}
+
+% \inserirgrafico{width=0.5\textwidth}{montagem.png}{Exemplo de montagem de figura.}{\cite{autoria}}{fig:montagem}
+
+\newcommand{\inserirgrafico}[5][]{%
+  \begin{grafico}[H]
+    \centering
+    \caption{#3}
+    \label{#5}
+    \addcontentsline{lgr}{figure}{\protect\numberline{\thegrafico}#3}
+    \includegraphics[#1]{\figuracaminho #2}
+    \fonte{#4}
+  \end{grafico}
+}
+
+% \inserirquadro{Título do quadro}{quad:rotulo}{%
+%   \begin{tabular}{|c|c|}
+%     \hline
+%     Coluna 1 & Coluna 2 \\
+%     \hline
+%     Dado 1 & Dado 2 \\
+%     \hline
+%   \end{tabular}
+% }{\cite{autoria}}
+
+\newcommand{\inserirquadro}[4]{%
+  \begin{quadro}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    \addcontentsline{loq}{table}{\protect\numberline{\thequadro}#1}
+    #3
+    \fonte{#4}
+  \end{quadro}
+}
+
+\newcommand{\inserirelementografico}[6][]{%
+  \begin{#2}[H]
+    \centering
+    \caption{#4}
+    \label{#6}
+    \includegraphics[#1]{\figuracaminho #3}
+    \fonte{#5}
+  \end{#2}
+}
+
+% Simples helpers para reutilizar \begin{lstlisting} e adicionar
+% título rotulado acima e fonte abaixo do bloco de código.
+% Uso:
+%   \algoritmocaption{Título do algoritmo}{alg:rotulo}
+%   \begin{lstlisting}[language=Python]
+%   ... código ...
+%   \end{lstlisting}
+%   \algfonte{Elaboração própria}
+\newcommand{\algoritmocaption}[2]{%
+  \refstepcounter{algoritmo}% incrementa contador de algoritmos
+  % adiciona à lista de algoritmos (.loa)
+  \addcontentsline{loa}{algoritmo}{\protect\numberline{\cftalgoritmopresnum\thealgoritmo\cftalgoritmoaftersnum}#1}%
+  \par\begin{center}\textbf{Algoritmo} \thealgoritmo\ -- #1 \end{center}\label{#2}\par
+}
+
+% Note: \addindice is implemented in the preamble (manual accumulator).
+% Do not redefine it here.
+
+\newcommand{\addtoequationlist}[1]{%
+  \addcontentsline{loe}{equationlist}{\protect\numberline{\theequation}#1}%
+}
+
+% Global storage for símbolos and siglas lists (allow adding from anywhere)
+\makeatletter
+\providecommand{\listaSimbolos}{}
+\providecommand{\listaSiglas}{}
+% Append entries safely (keeps existing formatting)
+% Use safe appending to the list macros to avoid recursive token insertion
+\newcommand{\addtoSimbolos}[2]{%
+  \appto\listaSimbolos{\item[#1] #2}%
+}
+\newcommand{\addtoSiglas}[2]{%
+  \appto\listaSiglas{\item[#1] #2}%
+}
+% backward-compatibility alias (some files used the misspelled name)
+\let\addtoSigas\addtoSiglas
+\makeatother
+
+% ============================
+% SUMÁRIO (controlado por \subnivel)
+% ============================
+\newlength{\cftsubsubsubsectionindent}
+\newlength{\cftsubsubsubsectionnumwidth}
+\newlength{\cftsubsubsubsubsectionindent}
+\newlength{\cftsubsubsubsubsectionnumwidth}
+
+
+% Hierarchical TOC indentation: fixed, modest numwidths and cumulative indents
+% Section: no indent, number width 2.5em
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{2.5em}
+
+% Subsection: indent = section indent + section num width, numwidth modestly larger
+\setlength{\cftsubsecindent}{\cftsecindent}
+\addtolength{\cftsubsecindent}{\cftsecnumwidth}
+\setlength{\cftsubsecnumwidth}{3.0em}
+
+% Subsubsection: indent = subsection indent + subsection num width
+\setlength{\cftsubsubsecindent}{\cftsubsecindent}
+\addtolength{\cftsubsubsecindent}{\cftsubsecnumwidth}
+\setlength{\cftsubsubsecnumwidth}{3.5em}
+
+% Fourth level
+\setlength{\cftsubsubsubsectionindent}{\cftsubsubsecindent}
+\addtolength{\cftsubsubsubsectionindent}{\cftsubsubsecnumwidth}
+\setlength{\cftsubsubsubsectionnumwidth}{4.0em}
+
+% Fifth level
+\setlength{\cftsubsubsubsubsectionindent}{\cftsubsubsubsectionindent}
+\addtolength{\cftsubsubsubsubsectionindent}{\cftsubsubsubsectionnumwidth}
+\setlength{\cftsubsubsubsubsectionnumwidth}{4.5em}
+
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+\newcommand{\cftsubsubsubsectionleader}{\cftdotfill{\cftdotsep}}
+\newcommand{\cftsubsubsubsubsectionleader}{\cftdotfill{\cftdotsep}}
+
+% Exibição por nível no sumário (tocloft, respeita tocdepth)
+% Match body formatting: section=bold, subsection=normal, subsubsection=italic,
+% subsubsubsection=bold+italic
+\renewcommand{\cftsecfont}{\normalfont\bfseries}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsubsecfont}{\normalfont\itshape}
+\newcommand{\cftsubsubsubsectionfont}{\normalfont\bfseries\itshape}
+\newcommand{\cftsubsubsubsubsectionfont}{\normalfont\itshape}
+
+\renewcommand{\cftsecpagefont}{\normalfont\bfseries}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\renewcommand{\cftsubsecpagefont}{\normalfont\bfseries}
+\renewcommand{\cftsubsubsecpagefont}{\normalfont}
+
+\newcommand{\cftsubsubsubsectionpagefont}{\normalfont\bfseries\itshape}
+\newcommand{\cftsubsubsubsubsectionpagefont}{\normalfont\itshape}
+
+% Entradas de níveis customizados no sumário respeitando tocdepth
+\makeatletter
+\renewcommand*{\l@section}[2]{%
+  \@dottedtocline{1}{\cftsecindent}{\cftsecnumwidth}{\cftsecfont #1}{\cftsecpagefont #2}}
+\renewcommand*{\l@subsection}[2]{%
+  \@dottedtocline{2}{\cftsubsecindent}{\cftsubsecnumwidth}{\cftsubsecfont #1}{\cftsubsecpagefont #2}}
+\renewcommand*{\l@subsubsection}[2]{%
+  \@dottedtocline{3}{\cftsubsubsecindent}{\cftsubsubsecnumwidth}{\cftsubsubsecfont #1}{\cftsubsubsecpagefont #2}}
+\providecommand*{\l@subsubsubsection}{}
+\renewcommand*{\l@subsubsubsection}[2]{%
+  \@dottedtocline{4}{\cftsubsubsubsectionindent}{\cftsubsubsubsectionnumwidth}{\cftsubsubsubsectionfont #1}{\cftsubsubsubsectionpagefont #2}}
+\providecommand*{\l@subsubsubsubsection}{}
+\renewcommand*{\l@subsubsubsubsection}[2]{%
+  \@dottedtocline{5}{\cftsubsubsubsubsectionindent}{\cftsubsubsubsubsectionnumwidth}{\cftsubsubsubsubsectionfont #1}{\cftsubsubsubsubsectionpagefont #2}}
+\makeatother
+
+\makeatletter
+\providecommand*{\l@quadro}{}
+\renewcommand*{\l@quadro}[2]{\@dottedtocline{1}{0pt}{10em}{#1}{#2}}
+\providecommand*{\l@grafico}{}
+\renewcommand*{\l@grafico}[2]{\@dottedtocline{1}{0pt}{10em}{#1}{#2}}
+\providecommand*{\l@fluxograma}{}
+\renewcommand*{\l@fluxograma}[2]{\@dottedtocline{1}{0pt}{\cftfluxogramanumwidth}{#1}{#2}}
+\providecommand*{\l@pseudocodigo}{}
+\renewcommand*{\l@pseudocodigo}[2]{\@dottedtocline{1}{0pt}{\cftpseudocodigonumwidth}{#1}{#2}}
+\providecommand*{\l@algoritmo}{}
+\renewcommand*{\l@algoritmo}[2]{\@dottedtocline{1}{0pt}{\cftalgoritmonumwidth}{#1}{#2}}
+% Part entries: show Roman numeral at left and uppercase title in chapter color
+\providecommand*{\l@part}{}
+\renewcommand*{\l@part}[2]{%
+  % Espaçamento extra antes da parte
+  \addvspace{8pt}%
+  % Center the part text. We expect #1 to already contain the Roman
+  % numeral and the word PARTE (stored by \addcontentsline in the
+  % \parte macro). Draw dot leaders to the right and print page number.
+  \noindent
+  \begingroup
+    \parindent=0pt
+    \leavevmode
+    \makebox[\textwidth]{\hfil{\large\bfseries\textcolor{chapterhead}{\MakeTextUppercase{#1}}}\hfil\cftdotfill{\cftdotsep}\cftsecpagefont #2}%
+  \endgroup
+  \par
+}
+
+% Increase vertical spacing in the main TOC for readability
+\setlength{\cftbeforesecskip}{8pt}
+\setlength{\cftbeforesubsecskip}{5pt}
+\makeatother

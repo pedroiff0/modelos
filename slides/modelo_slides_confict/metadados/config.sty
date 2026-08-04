@@ -1,0 +1,665 @@
+% Pacotes e macros de metadados para o template de slides (beamer)
+
+% Carregar pacotes úteis
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+\usepackage{bookmark}
+\usepackage[backend=biber, 
+            natbib=true, 
+            sortcites, 
+            sorting=nyt, 
+            doi=true, 
+            url=true, 
+            eprint=true, 
+            style=abnt
+            ]{biblatex}
+\usepackage{csquotes}
+\addbibresource{bib/referencias.bib}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{ragged2e}
+\usepackage{siunitx}
+\usepackage{xstring}
+\usepackage{url}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{setspace}
+\tcbuselibrary{skins,breakable}
+
+
+% --- DEFINIÇÃO DAS MACROS (Pode ficar em um arquivo de estilo .sty ou no preâmbulo) ---
+\newcommand{\logoEsqSup}[1]{\gdef\camLogoEsqSup{#1}}
+\newcommand{\logoEsqInf}[1]{\gdef\camLogoEsqInf{#1}}
+
+
+% --- CORES E AMBIENTES INSPIRADOS EM tudo.sty ---
+\definecolor{airforceblue}{rgb}{0.36, 0.54, 0.66}
+\definecolor{aliceblue}{rgb}{0.94, 0.97, 1.0}
+\definecolor{cadmiumgreen}{RGB}{50,160,65}
+\definecolor{honeydew}{rgb}{0.94, 1.0, 0.94}
+\definecolor{carnelian}{RGB}{200,25,30}
+\definecolor{melon}{rgb}{0.99, 0.74, 0.71}
+\definecolor{orange-red}{rgb}{1.0, 0.27, 0.0}
+\definecolor{peach-orange}{rgb}{1.0, 0.8, 0.6}
+\definecolor{pastelyellow}{rgb}{1.0, 0.92, 0.71}
+\definecolor{uscgold}{rgb}{1.0, 0.8, 0.0}
+\definecolor{purpleheart}{rgb}{0.41, 0.21, 0.61}
+\definecolor{lightmauve}{rgb}{0.86, 0.82, 1.0}
+\definecolor{darkbrown}{rgb}{0.4, 0.26, 0.13}
+\definecolor{moccasin}{rgb}{0.98, 0.92, 0.84}
+\definecolor{ashgrey}{rgb}{0.38, 0.38, 0.38}
+\definecolor{lightgray}{rgb}{0.90, 0.90, 0.90}
+\definecolor{cadetgrey}{rgb}{0.57, 0.64, 0.69}
+\definecolor{ocre}{RGB}{29,152,66}
+\definecolor{CodeGreen}{rgb}{0,0.6,0}
+\definecolor{CodePurple}{rgb}{0.58,0,0.82}
+\definecolor{CodeOrange}{rgb}{1,.45,0}
+\definecolor{CodeGrey}{rgb}{0.92,0.92,0.92}
+
+\colorlet{mainColor1}{cadmiumgreen}
+\colorlet{mainColor2}{honeydew}
+\colorlet{bodyColor}{white}
+\colorlet{titleColor}{mainColor1}
+\colorlet{chipColor}{mainColor1}
+\colorlet{normalTitleBlockColor}{mainColor1}
+\colorlet{normalBlockColor}{mainColor2}
+\colorlet{exampleTitleBlockColor}{airforceblue}
+\colorlet{exampleBlockColor}{aliceblue}
+\colorlet{alertTitleBlockColor}{carnelian}
+\colorlet{alertBlockColor}{melon}
+
+\hypersetup{hidelinks,colorlinks=false,breaklinks=true,urlcolor=black,linkcolor=black,citecolor=black}
+
+% --- REMOVER ELEMENTOS PADRÃO DO BEAMER ---
+\setbeamertemplate{navigation symbols}{}
+\usefonttheme{professionalfonts}
+
+% --- MARGENS E ÁREA DE TRABALHO ---
+% Cabeçalho: 2.2cm na parte superior
+% Rodapé: ~1.2cm na parte inferior
+% Margens respeitam espaço reservado para header/footer
+\setbeamersize{text margin left=1.15cm, text margin right=1.15cm}
+\setlength{\parindent}{0pt}
+\setlength{\leftmargini}{0.65cm}
+\setlength{\leftmarginii}{0.65cm}
+
+% Customizar frametitle para respeitar o cabeçalho sem encostar na borda
+\newlength{\ConfictHeaderHeight}
+\newlength{\ConfictFooterHeight}
+\setlength{\ConfictHeaderHeight}{2.2cm}
+\setlength{\ConfictFooterHeight}{1.0cm}
+
+\makeatletter
+\setbeamertemplate{frametitle}{%
+    \vspace*{0.15cm}%
+    \begin{beamercolorbox}[wd=\paperwidth,leftskip=\beamer@leftmargin,rightskip=\beamer@rightmargin,sep=0pt]{frametitle}%
+        \usebeamerfont{frametitle}\insertframetitle\par%
+    \end{beamercolorbox}%
+    \vspace*{0.25cm}%
+}
+\newenvironment{fullwidth}{%
+    \par\noindent\begin{minipage}{\textwidth}%
+}{%
+    \end{minipage}\par%
+}
+
+\setbeamerfont{section page title}{size=\Huge,series=\bfseries}
+\setbeamercolor{section page title}{fg=black,bg=}
+\AtBeginSection[]{%
+    \begin{frame}[c]
+        \centering
+        \vfill
+        {\usebeamerfont{section page title}\usebeamercolor[fg]{section page title}\insertsection\par}%
+        \vfill
+    \end{frame}
+}
+\makeatother
+
+% Customizar authblk quando o pacote estiver disponível
+\providecommand\Authsep{, }
+\providecommand\Authand{, }
+\providecommand\Authands{ e }
+\renewcommand\Authsep{, }
+\renewcommand\Authand{, }
+\renewcommand\Authands{ e }
+
+% --- FONTES E ELEMENTOS DO BEAMER EM PRETO ---
+\setbeamercolor{normal text}{fg=black,bg=bodyColor}
+\setbeamercolor{structure}{fg=black}
+\setbeamercolor{title}{fg=black,bg=}
+\setbeamercolor{subtitle}{fg=black,bg=}
+\setbeamercolor{author}{fg=black,bg=}
+\setbeamercolor{institute}{fg=black,bg=}
+\setbeamercolor{date}{fg=black,bg=}
+\setbeamercolor{titlelike}{fg=black,bg=}
+\setbeamercolor{frametitle}{fg=black,bg=}
+\setbeamercolor{framesubtitle}{fg=black,bg=}
+\setbeamercolor{section in toc}{fg=black,bg=}
+\setbeamercolor{subsection in toc}{fg=black,bg=}
+\setbeamercolor{subsubsection in toc}{fg=black,bg=}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=black}
+\setbeamercolor{itemize subsubitem}{fg=black}
+\setbeamercolor{enumerate item}{fg=black}
+\setbeamercolor{enumerate subitem}{fg=black}
+\setbeamercolor{description item}{fg=black}
+\setbeamercolor{caption}{fg=black}
+\setbeamercolor{caption name}{fg=black}
+\newcommand{\PrismCaptionLine}[3]{%
+    {\usebeamerfont{caption}\usebeamercolor[fg]{caption}\textbf{#1}~#2\IfStrEq{#3}{}{}{ - #3}\par}%
+}
+
+\setbeamertemplate{caption}{%
+    \centering
+    \PrismCaptionLine{\insertcaptionname}{\insertcaptionnumber}{\insertcaption}%
+}
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamerfont{caption name}{size=\scriptsize}
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+
+% Captions sempre acima; fonte sempre abaixo e alinhada à largura do elemento.
+\newsavebox{\inserirbox}
+\newlength{\lastinserirwidth}
+\setlength{\lastinserirwidth}{0pt}
+\providecommand{\figuracaminho}{}
+
+\newcommand{\fonte}[1]{%
+    \par\vspace{0.2em}%
+    \ifdim\lastinserirwidth>0pt
+        \noindent\makebox[\linewidth][c]{\makebox[\lastinserirwidth][l]{\scriptsize Fonte: #1}}%
+        \setlength{\lastinserirwidth}{0pt}%
+    \else
+        {\scriptsize\noindent Fonte: #1\par}%
+    \fi
+}
+
+\newfloat{quadro}{htbp}{loq}
+\floatname{quadro}{Quadro}
+\newfloat{grafico}{htbp}{lgr}
+\floatname{grafico}{Gráfico}
+\newfloat{fluxograma}{htbp}{lfl}
+\floatname{fluxograma}{Fluxograma}
+\newfloat{pseudocodigo}{htbp}{lop}
+\newfloat{saida}{htbp}{loo}
+\floatname{pseudocodigo}{Pseudocódigo}
+\floatname{saida}{Saída}
+\newfloat{algoritmo}{htbp}{loa}
+\floatname{algoritmo}{Algoritmo}
+\floatstyle{plaintop}
+\restylefloat{quadro}
+\restylefloat{grafico}
+\restylefloat{algoritmo}
+\restylefloat{fluxograma}
+\restylefloat{pseudocodigo}
+\restylefloat{saida}
+
+\makeatletter
+\providecommand{\fnum@figure}{\textbf{\figurename}~\thefigure}
+\providecommand{\fnum@table}{\textbf{\tablename}~\thetable}
+\renewcommand{\fnum@quadro}{\textbf{\fname@quadro}~\thequadro}
+\renewcommand{\fnum@grafico}{\textbf{\fname@grafico}~\thegrafico}
+\renewcommand{\fnum@fluxograma}{\textbf{\fname@fluxograma}~\thefluxograma}
+\renewcommand{\fnum@pseudocodigo}{\textbf{\fname@pseudocodigo}~\thepseudocodigo}
+\renewcommand{\fnum@saida}{\textbf{\fname@saida}~\thesaida}
+\renewcommand{\fnum@algoritmo}{\textbf{\fname@algoritmo}~\thealgoritmo}
+\renewcommand{\floatc@plain}[2]{%
+    \setbox\@tempboxa\hbox{{\scriptsize #1 - #2}}%
+    \ifdim\wd\@tempboxa>\hsize
+        {\scriptsize #1 - #2\par}%
+    \else
+        \hbox to\hsize{\hfil\box\@tempboxa\hfil}%
+    \fi
+}
+\let\floatc@plaintop\floatc@plain
+\makeatother
+
+\newcommand{\inserirtabela}[4]{%
+    \begin{table}[H]
+        \centering
+        \caption{#1}
+        \label{#2}
+        \sbox{\inserirbox}{#3}%
+        \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+        \setlength{\lastinserirwidth}{\wd\inserirbox}%
+        \fonte{#4}%
+    \end{table}
+}
+
+\newcommand{\inserirfigura}[5][]{%
+    \begin{figure}[H]
+        \centering
+        \caption{#3}
+        \label{#5}
+        \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho#2}}%
+        \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+        \setlength{\lastinserirwidth}{\wd\inserirbox}%
+        \fonte{#4}%
+    \end{figure}
+}
+
+\newcommand{\inserirquadro}[4]{%
+    \begin{quadro}[H]
+        \centering
+        \caption{#1}
+        \label{#2}
+        \sbox{\inserirbox}{#3}%
+        \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+        \setlength{\lastinserirwidth}{\wd\inserirbox}%
+        \fonte{#4}%
+    \end{quadro}
+}
+
+\newcommand{\inserirgrafico}[5][]{%
+    \begin{grafico}[H]
+        \centering
+        \caption{#3}
+        \label{#5}
+        \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho#2}}%
+        \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+        \setlength{\lastinserirwidth}{\wd\inserirbox}%
+        \fonte{#4}%
+    \end{grafico}
+}
+
+\newcommand{\inserirelemento}[5]{%
+    \begin{#1}[H]
+        \centering
+        \caption{#2}
+        \label{#3}
+        \sbox{\inserirbox}{#4}%
+        \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+        \setlength{\lastinserirwidth}{\wd\inserirbox}%
+        \fonte{#5}%
+    \end{#1}
+}
+
+\newcommand{\inserirfluxograma}[5][]{%
+    \begin{fluxograma}[H]
+        \centering
+        \caption{#3}
+        \label{#5}
+        \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho#2}}%
+        \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+        \setlength{\lastinserirwidth}{\wd\inserirbox}%
+        \fonte{#4}%
+    \end{fluxograma}
+}
+
+\newcommand{\inserirelementografico}[6][]{%
+    \begin{#2}[H]
+        \centering
+        \caption{#4}
+        \label{#6}
+        \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho#3}}%
+        \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+        \setlength{\lastinserirwidth}{\wd\inserirbox}%
+        \fonte{#5}%
+    \end{#2}
+}
+
+\lstdefinelanguage{Pseudo}{%
+    keywords={Entrada,Enquanto,FimEnquanto,Retorna,Se,Entao,Senão,Para,FimPara},
+    sensitive=false,
+    morecomment=[l]{//},
+    morestring=[b]"%
+}
+
+\lstdefinestyle{codigoslide}{%
+    basicstyle=\ttfamily\scriptsize,
+    columns=fixed,
+    keepspaces=true,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    framesep=3pt,
+    rulecolor=\color{black!30},
+    backgroundcolor=\color{gray!6},
+    numbers=none,
+    xleftmargin=0pt,
+    xrightmargin=0pt,
+    linewidth=\linewidth,
+    aboveskip=0pt,
+    belowskip=0pt
+}
+
+\newenvironment{algoritmoenv}[2]{%
+    \begin{algoritmo}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    \begin{minipage}{0.9\linewidth}
+}{%
+    \end{minipage}
+    \setlength{\lastinserirwidth}{0.9\linewidth}%
+    \fonte{Elaboração própria.}%
+    \end{algoritmo}
+}
+
+\newenvironment{pseudocodenv}[2]{%
+    \begin{pseudocodigo}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    \begin{minipage}{0.9\linewidth}
+}{%
+    \end{minipage}
+    \setlength{\lastinserirwidth}{0.9\linewidth}%
+    \fonte{Elaboração própria.}%
+    \end{pseudocodigo}
+}
+
+\newenvironment{saidaenv}[2]{%
+    \begin{saida}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    \begin{minipage}{0.9\linewidth}
+}{%
+    \end{minipage}
+    \setlength{\lastinserirwidth}{0.9\linewidth}%
+    \fonte{Elaboração própria.}%
+    \end{saida}
+}
+\setbeamercolor{bibliography item}{fg=black}
+\setbeamercolor{bibliography entry author}{fg=black}
+\setbeamercolor{bibliography entry title}{fg=black}
+\setbeamercolor{bibliography entry location}{fg=black}
+\setbeamercolor{bibliography entry note}{fg=black}
+\setbeamercolor{alerted text}{fg=black}
+\setbeamercolor{example text}{fg=black}
+\setbeamercolor{block title}{fg=black,bg=normalTitleBlockColor!25}
+\setbeamercolor{block body}{fg=black,bg=normalBlockColor}
+\setbeamercolor{block title example}{fg=black,bg=exampleTitleBlockColor!25}
+\setbeamercolor{block body example}{fg=black,bg=exampleBlockColor}
+\setbeamercolor{block title alerted}{fg=black,bg=alertTitleBlockColor!25}
+\setbeamercolor{block body alerted}{fg=black,bg=alertBlockColor!35}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\AtBeginDocument{\color{black}}
+
+% --- AMBIENTES PORTADOS DO PADRÃO tudo.sty, SEM ALTERAR CABEÇALHO/RODAPÉ ---
+\tcbset{
+    prismbox/.style={
+        enhanced,
+        breakable,
+        coltext=black,
+        fonttitle=\bfseries\color{black},
+        boxrule=0.8pt,
+        arc=2mm,
+        left=8pt,
+        right=8pt,
+        top=6pt,
+        bottom=6pt,
+        before skip=8pt,
+        after skip=8pt
+    }
+}
+
+\newtcolorbox{tBox}{prismbox,colback=lightgray!20,colframe=black}
+\newtcolorbox{theoBox}{prismbox,colback=mainColor2,colframe=mainColor1}
+\newtcolorbox{defBox}{prismbox,colback=aliceblue,colframe=airforceblue}
+\newtcolorbox{exampleBox}{prismbox,colback=exampleBlockColor,colframe=exampleTitleBlockColor}
+\newtcolorbox{propBox}{prismbox,colback=pastelyellow!45,colframe=uscgold!80!black}
+\newtcolorbox{corolBox}{prismbox,colback=lightmauve!45,colframe=purpleheart!70!black}
+\newtcolorbox{demoBox}{prismbox,colback=white,colframe=black}
+\newtcolorbox{problemBox}{prismbox,colback=lightgray!30,colframe=black}
+\newtcolorbox{problemBoxBorder}{prismbox,colback=white,colframe=black}
+\newtcolorbox{exerciseBoxNoBorder}{prismbox,colback=lightgray!20,colframe=lightgray!20,boxrule=0pt}
+\newtcolorbox{exerciseBoxBorder}{prismbox,colback=white,colframe=black}
+\newtcolorbox{saibaMaisBox}{prismbox,colback=aliceblue,colframe=airforceblue}
+\newtcolorbox{resolucaoBox}{prismbox,colback=white,colframe=black}
+
+\newcounter{theoremeT}
+\newcounter{definitionT}
+\newcounter{exampleT}
+\newcounter{observationT}
+\newcounter{propositionT}
+\newcounter{corollaryT}
+\newcounter{exerciseT}
+\newcounter{problemT}
+\newcounter{desafioT}
+\newcounter{respostaT}
+\newcounter{proofT}
+\newcounter{saibamaisT}
+\newcounter{genericT}
+\newcounter{resolutionT}
+
+\renewcommand{\thetheoremeT}{\arabic{theoremeT}}
+\renewcommand{\thedefinitionT}{\arabic{definitionT}}
+\renewcommand{\theexampleT}{\arabic{exampleT}}
+\renewcommand{\theobservationT}{\arabic{observationT}}
+\renewcommand{\thepropositionT}{\arabic{propositionT}}
+\renewcommand{\thecorollaryT}{\arabic{corollaryT}}
+\renewcommand{\theexerciseT}{\arabic{exerciseT}}
+\renewcommand{\theproblemT}{\arabic{problemT}}
+\renewcommand{\thedesafioT}{\arabic{desafioT}}
+\renewcommand{\therespostaT}{\arabic{respostaT}}
+\renewcommand{\theproofT}{\arabic{proofT}}
+\renewcommand{\thesaibamaisT}{\arabic{saibamaisT}}
+\renewcommand{\thegenericT}{\arabic{genericT}}
+\renewcommand{\theresolutionT}{\arabic{resolutionT}}
+
+\newcommand{\PrismEnvironmentTitle}[3]{%
+    \noindent\textbf{#1}~#2\IfStrEq{#3}{}{}{ - #3}\par\smallskip\ignorespaces
+}
+
+\newenvironment{teorema}[1][]{%
+    \begin{theoBox}%
+    \refstepcounter{theoremeT}%
+    \PrismEnvironmentTitle{Teorema}{\thetheoremeT}{#1}
+}{%
+    \par\smallskip\end{theoBox}%
+}
+
+\newenvironment{definicao}[1][]{%
+    \begin{defBox}%
+    \refstepcounter{definitionT}%
+    \PrismEnvironmentTitle{Definição}{\thedefinitionT}{#1}
+}{%
+    \par\smallskip\end{defBox}%
+}
+
+\newenvironment{exemplo}[1][]{%
+    \begin{exampleBox}%
+    \refstepcounter{exampleT}%
+    \PrismEnvironmentTitle{Exemplo}{\theexampleT}{#1}
+}{%
+    \par\smallskip\end{exampleBox}%
+}
+
+\newenvironment{observacao}[1][]{%
+    \begin{corolBox}%
+    \refstepcounter{observationT}%
+    \PrismEnvironmentTitle{Observação}{\theobservationT}{#1}
+}{%
+    \par\smallskip\end{corolBox}%
+}
+
+\newenvironment{proposicao}[1][]{%
+    \begin{propBox}%
+    \refstepcounter{propositionT}%
+    \PrismEnvironmentTitle{Proposição}{\thepropositionT}{#1}
+}{%
+    \par\smallskip\end{propBox}%
+}
+
+\newenvironment{corolario}[1][]{%
+    \begin{corolBox}%
+    \refstepcounter{corollaryT}%
+    \PrismEnvironmentTitle{Corolário}{\thecorollaryT}{#1}
+}{%
+    \par\smallskip\end{corolBox}%
+}
+
+\newenvironment{prova}[1][]{%
+    \begin{demoBox}%
+    \refstepcounter{proofT}%
+    \PrismEnvironmentTitle{Demonstração}{\theproofT}{#1}
+}{%
+    \par\smallskip\end{demoBox}%
+}
+
+\newenvironment{problema}[1][]{%
+    \begin{problemBox}%
+    \refstepcounter{problemT}%
+    \PrismEnvironmentTitle{Problema}{\theproblemT}{#1}
+}{%
+    \par\smallskip\end{problemBox}%
+}
+
+\newenvironment{problemaBorder}[1][]{%
+    \begin{problemBoxBorder}%
+    \refstepcounter{problemT}%
+    \PrismEnvironmentTitle{Problema}{\theproblemT}{#1}
+}{%
+    \par\smallskip\end{problemBoxBorder}%
+}
+
+\newenvironment{desafio}[1][]{%
+    \begin{problemBox}%
+    \refstepcounter{desafioT}%
+    \PrismEnvironmentTitle{Desafio}{\thedesafioT}{#1}
+}{%
+    \par\smallskip\end{problemBox}%
+}
+
+\newenvironment{exercise}[1][]{%
+    \begin{exerciseBoxNoBorder}%
+    \refstepcounter{exerciseT}%
+    \PrismEnvironmentTitle{Exercício}{\theexerciseT}{#1}
+}{%
+    \par\smallskip\end{exerciseBoxNoBorder}%
+}
+
+\newenvironment{exerciseBorder}[1][]{%
+    \begin{exerciseBoxBorder}%
+    \refstepcounter{exerciseT}%
+    \PrismEnvironmentTitle{Exercício}{\theexerciseT}{#1}
+}{%
+    \par\smallskip\end{exerciseBoxBorder}%
+}
+
+\newenvironment{resposta}[1][]{%
+    \begin{theoBox}%
+    \refstepcounter{respostaT}%
+    \PrismEnvironmentTitle{Resposta}{\therespostaT}{#1}
+}{%
+    \par\smallskip\end{theoBox}%
+}
+
+\newenvironment{saibamais}[1][]{%
+    \begin{saibaMaisBox}%
+    %\refstepcounter{saibamaisT}%
+    \PrismEnvironmentTitle{Saiba mais}{}{#1}
+}{%
+    \par\smallskip\end{saibaMaisBox}%
+}
+
+\newenvironment{generico}[2]{%
+    \begin{tBox}%
+    \refstepcounter{genericT}%
+    \PrismEnvironmentTitle{#1}{\thegenericT}{#2}
+}{%
+    \par\smallskip\end{tBox}%
+}
+
+\newenvironment{resolucao}[1]{%
+    \begin{resolucaoBox}%
+    \refstepcounter{resolutionT}%
+    \PrismEnvironmentTitle{Resolução}{\theresolutionT}{#1}
+}{%
+    \par\smallskip\end{resolucaoBox}%
+}
+
+\makeatletter
+\@ifpackageloaded{biblatex}{%
+
+  \defbibheading{bibliography}[\bibname]{%
+    \singlespacing
+    \capitulosumario{#1}%
+  }
+  \AtBeginBibliography{%
+    \singlespacing
+    \sloppy
+    \clubpenalty4000
+    \widowpenalty4000
+    \sfcode`\.=\@m
+  }
+
+  % Format URLs and access dates according to ABNT-like labels
+  % Format DOI, URLs and access dates: normal font, with Portuguese labels
+  \urlstyle{same} % print \url in the surrounding font
+  \DeclareFieldFormat{doi}{DOI\addcolon\space\href{https://doi.org/#1}{\textnormal{#1}}}
+  \DeclareFieldFormat{url}{Dispon\'{{\i}}vel em\addcolon\space\href{#1}{\textnormal{#1}}}
+
+  % Print urldate content as-is (no label); label inserted by the macros below.
+  \DeclareFieldFormat{urldate}{\textnormal{#1}}
+
+  % Use Portuguese abbreviated month names for \printurldate
+  \DefineBibliographyExtras{portuguese}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+  \DefineBibliographyExtras{brazil}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+
+  % Print DOI (on its own block), then eprint, then URL and access date each on their own block
+  \renewbibmacro*{doi+eprint+url}{%
+    \iffieldundef{doi}{}{% if DOI present, print on its own block
+      \newunit\newblock
+      \printfield{doi}%
+    }%
+    % keep eprint handling from the style if present
+    \usebibmacro{eprint}%
+    % now print URL and access date on separate lines/blocks
+    \iffieldundef{url}{}{% if URL present
+      \newunit\newblock
+      \printfield{url}%
+    }%
+    \iffieldundef{urlday}{}{% if access date present (parsed as urlday/urlmonth/urlyear)
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+  % Also ensure the standard url+urldate macro prints the access date
+  \renewbibmacro*{url+urldate}{%
+    \printfield{url}%
+    \iffieldundef{urlday}{}{%
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+}{}
+\makeatother
+
+
+% --- CABEÇALHO E RODAPÉ PARA TODAS AS SLIDES ---
+\setbeamertemplate{headline}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north, inner sep=0pt] at (current page.north) {
+            \includegraphics[width=\paperwidth, height=\ConfictHeaderHeight]{capa/cabecalho.png}
+        };
+    \end{tikzpicture}%
+    \rule{0pt}{\ConfictHeaderHeight}
+}
+
+\setbeamertemplate{footline}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south, inner sep=0pt, yshift=0.25cm] at (current page.south) {
+            \makebox[\paperwidth][c]{\includegraphics[width=8cm, height=0.8cm]{capa/footer.png}}
+        };
+    \end{tikzpicture}%
+    \rule{0pt}{\ConfictFooterHeight}
+}

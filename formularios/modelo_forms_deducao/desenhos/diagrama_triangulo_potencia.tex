@@ -1,0 +1,25 @@
+% Triângulo de Potência - Relações entre S, P, Q
+% Código TikZ puro (sem ambientes wrapper)
+
+% Eixos
+\draw[->] (-0.5, 0) -- (5, 0) node[right] {\small $P$ (Real, W)};
+\draw[->] (0, -0.5) -- (0, 4) node[above] {\small $Q$ (Reativa, VAr)};
+
+% Potência Aparente (hipotenusa) - S
+\draw[line width=2.5pt, orange, ->] (0, 0) -- (4, 2);
+\node[orange, above left] at (2, 1.3) {\small $\mathbf{S}$};
+
+% Potência Real (P) - eixo horizontal
+\draw[line width=2pt, red] (0, 0) -- (4, 0);
+\node[red, below] at (2, -0.4) {\small $P = S\cos\theta$};
+
+% Potência Reativa (Q) - eixo vertical
+\draw[line width=2pt, blue] (4, 0) -- (4, 2);
+\node[blue, right] at (4.3, 1) {\small $Q = S\sin\theta$};
+
+% Ângulo de fase
+\draw[dashed, gray] (1.2, 0) arc (0:26.6:1.2);
+\node[gray, small] at (1.4, 0.35) {\tiny $\theta$};
+
+% Fator de potência
+\node[purple, below right] at (0.5, 2.5) {\small $\cos\theta = \frac{P}{S}$};

@@ -1,0 +1,14 @@
+% Gráfico de Resposta em Frequência - RLC
+% Código pgfplots puro (sem ambientes wrapper)
+
+\begin{axis}[
+    xlabel={Frequência (rad/s)},
+    ylabel={Ganho (dB)},
+    width=8cm, height=5cm,
+    xmode=log, ymode=linear,
+    grid=none,
+    domain=0.1:100,
+]
+% Resposta passa-banda de RLC
+\addplot[red, line width=2pt, samples=100] { 20*log10(1/sqrt( 1 + (x - 1/x)^2 )) };
+\end{axis}

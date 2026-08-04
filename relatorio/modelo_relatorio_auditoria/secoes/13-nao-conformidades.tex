@@ -1,0 +1,106 @@
+% =============================================================================
+\clearpage
+\section{Não conformidades identificadas}
+\label{sec:naoconformidades}
+
+Foram identificadas \raQtdNCTotal\ não conformidades, classificadas quanto ao
+grau de risco segundo o critério declarado na seção~\ref{sec:criterio-risco}.
+Distribuem-se em \raQtdNCTecnicas\ ocorrências de natureza técnica e
+\raQtdNCAdmin\ de natureza organizacional e administrativa.
+
+\nota{lance uma NC sempre que houver requisito aplicável não atendido,
+independentemente da complexidade ou do custo da correção. Se o corpo do
+relatório afirma que falta sinalização exigida por norma, que não há plano de
+manutenção previsto na \abnt{5674} ou que não há segregação de resíduos imposta
+por lei, isso é não conformidade --- não "oportunidade de melhoria". A
+divergência entre o que o texto descreve e o que o registro classifica é o erro
+mais comum neste tipo de relatório.}
+
+\subsection{Quadro-resumo}
+
+\quadrolongo{Resumo das não conformidades identificadas.}{resumonc}
+\begingroup
+\footnotesize
+\setstretch{1.1}
+\setlength{\parskip}{0pt}
+\begin{longtable}{@{}C{1.3cm}L{5.5cm}C{1.5cm}L{3.6cm}C{1.4cm}@{}}
+    \toprule
+    \racab{Código} & \racab{Descrição} & \racab{Grau} &
+    \racab{Referência} & \racab{Prazo} \\
+    \midrule
+  \endfirsthead
+    \multicolumn{5}{@{}l}{\footnotesize\itshape\color{grafiteclaro}%
+      Continuação do Quadro \thequadro}\\
+    \toprule
+    \racab{Código} & \racab{Descrição} & \racab{Grau} &
+    \racab{Referência} & \racab{Prazo} \\
+    \midrule
+  \endhead
+    \midrule
+    \multicolumn{5}{@{}r}{\footnotesize\itshape\color{grafiteclaro}continua}\\
+  \endfoot
+    \bottomrule
+  \endlastfoot
+  \multicolumn{5}{@{}l}{\rasub{Técnicas}} \\
+  NC-01 & \dado{[descrição sintética]} & \selorisco{ALTO} &
+    \abnt{5410}; \nr{10} & 15 dias \\
+  NC-02 & \dado{[descrição sintética]} & \selorisco{MEDIO} &
+    \abnt{5674} & 60 dias \\
+  \multicolumn{5}{@{}l}{\rasub{Organizacionais e administrativas}} \\
+  NC-03 & \dado{[descrição sintética]} & \selorisco{BAIXO} &
+    \dado{[referência]} & 90 dias \\
+\end{longtable}
+\vspace{-0.4em}
+\raFonte{\fontepadrao}
+\endgroup
+
+\clearpage
+% =============================================================================
+\subsubsection*{Não conformidades técnicas}
+
+% -----------------------------------------------------------------------------
+% \naoconformidade{código}{título}{ALTO|MEDIO|BAIXO}{referência}{prazo}
+% Gera o cabeçalho colorido e o rótulo sec:NC-01, referenciável com \ref.
+% A chave do grau é ASCII (MEDIO, não MÉDIO); o rótulo impresso sai acentuado.
+% -----------------------------------------------------------------------------
+\naoconformidade{NC-01}{\dado{[Título da não conformidade]}}
+  {ALTO}{\abnt{5410}; \nr{10}}{15 dias}
+
+\nota{estrutura recomendada de cada NC, em três parágrafos:
+(1) o que foi constatado, com remissão à figura que serve de evidência;
+(2) qual requisito normativo é descumprido e por quê;
+(3) qual a consequência plausível no contexto de uso do ambiente --- é isso que
+justifica o grau atribuído.}
+
+\dado{[Constatação, com remissão à evidência fotográfica.]}
+
+\dado{[Requisito normativo descumprido.]}
+
+\dado{[Consequência plausível, coerente com o grau atribuído. Atenção: se o
+texto descreve exposição de partes energizadas, o grau tem de ser ALTO --- grau
+e descrição não podem divergir.]}
+
+\acaocorretiva{\dado{[ação objetiva, verificável e com responsável implícito;
+quando couber, exigir profissional habilitado e ART registrada.]}}
+
+\inserirfigura[0.88\textwidth]{exemplo-nc01.jpg}
+  {NC-01 --- \dado{[o que a foto evidencia]}.}
+  {\fontepadrao}{nc01}
+
+% -----------------------------------------------------------------------------
+\naoconformidade{NC-02}{\dado{[Título da não conformidade]}}
+  {MEDIO}{\abnt{5674}}{60 dias}
+
+\dado{[Constatação.]}
+
+\acaocorretiva{\dado{[ação corretiva recomendada.]}}
+
+% =============================================================================
+\subsubsection*{Não conformidades organizacionais e administrativas}
+
+\naoconformidade{NC-03}{\dado{[Título da não conformidade]}}
+  {BAIXO}{\dado{[referência]}}{90 dias}
+
+\dado{[Constatação.]}
+
+\acaocorretiva{\dado{[ação corretiva recomendada.]}}

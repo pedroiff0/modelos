@@ -1,0 +1,21 @@
+% Circuito RLC em Paralelo - Configuração típica
+% Código circuitikz puro (sem ambientes wrapper)
+
+% Ramo superior
+\draw (0, 0) to[sV, l^=$V$] (0, 2)
+      to[short] (1, 2);
+
+% Ramo 1 - Resistor
+\draw (1, 2) to[R, l=$R$] (1, 0);
+
+% Ramo 2 - Indutor
+\draw (2, 2) to[L, l=$L$] (2, 0);
+
+% Ramo 3 - Capacitor
+\draw (3, 2) to[C, l=$C$] (3, 0);
+
+% Fio de retorno
+\draw (1, 0) -- (3, 0) -- (0, 0);
+
+% Etiqueta
+\node[below right] at (2, -0.5) {\small $\frac{1}{Z} = \frac{1}{R} + j(\omega C - \frac{1}{\omega L})$};

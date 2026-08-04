@@ -1,0 +1,55 @@
+%%%%%%%%%%%%%%%%%
+% French-only main file for building the French CV
+%%%%%%%%%%%%%%%%%
+
+\PassOptionsToPackage{dvipsnames}{xcolor}
+
+\documentclass[10pt,a4paper,ragged2e,academicons]{altacv}
+
+% Layout
+\geometry{left=1cm,right=9cm,marginparwidth=6.8cm,marginparsep=1.2cm,top=1.25cm,bottom=1.25cm}
+
+% Fontes e idioma
+\ifxetexorluatex
+  \setmainfont{Carlito}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage[default]{lato}
+\fi
+
+% Idioma: carregar babel com opção french (e brazilian para o \selectlanguage)
+\usepackage[brazilian,french]{babel}
+\usepackage{csquotes}
+\usepackage{bookmark}
+\usepackage{multicol}
+
+\addbibresource{sample.bib}
+
+% Cores
+\definecolor{Roxo}{HTML}{6A0DAD}
+\definecolor{Azul}{HTML}{1E90FF}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{666666}
+\colorlet{heading}{Roxo}
+\colorlet{accent}{Azul}
+\colorlet{emphasis}{Roxo} % rend le nom et les textes de mise en évidence en violet
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+% Configuration des hyperliens : liens en violet, citations en bleu
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=Roxo,
+  linkcolor=Roxo,
+  citecolor=Azul
+}
+
+% Document
+\begin{document}
+
+\input{french.tex}
+
+\end{document}

@@ -1,0 +1,18 @@
+% Exemplo básico de desenho TikZ
+% Uso: \inserirdesenho{exemplo_tikz_basico}
+
+\begin{tikzpicture}[diagram]
+  % Eixos
+  \draw[phasor axis] (-0.5,0) -- (3,0) node[right] {$x$};
+  \draw[phasor axis] (0,-0.5) -- (0,3) node[above] {$y$};
+  
+  % Vetor de exemplo
+  \draw[phasor vector, blue] (0,0) -- (2.5, 1.5) node[above right] {$\vec{V}$};
+  
+  % Ângulo
+  \draw[angle arc] (1, 0) arc (0:31:1);
+  \node at (1.3, 0.3) {$\theta$};
+  
+  % Grade
+  \draw[very thin, gray] (0,0) grid (3,3);
+\end{tikzpicture}

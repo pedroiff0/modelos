@@ -1,0 +1,132 @@
+\begin{capitulozero}{Como utilizar essa apostila}
+
+\presection{Para escrita do texto}
+
+\section{Diretórios}
+\label{cap0:sec:diretorios}
+
+\subsection{Manual de uso dos diretórios}
+
+\addindice{Inicialmente} Por padrão o projeto está organizado em três diretórios principais: `textuais/`, `postextuais/` e `metadados/`.
+
+\begin{alineas}
+
+  \item  `textuais/`: contém os capítulos do texto, organizados em arquivos separados: NN-capitulo.tex
+  \item `postextuais/`: contém os arquivos post-textuais, como as referências, glossário, apêndices, anexos e índices.
+  \item `metadados/`: contém arquivos de configuração geral do documento, como preâmbulo, variáveis, leiaute e formatação. Edite com cuidado e prefira sobrepor macros em `99-sobreposicao.sty` quando possível. 
+  \item `bib/`: contém o arquivo de referências bibliográficas (referencias.bib) usado pelo `biber`. Edite este arquivo para adicionar ou modificar as referências do seu trabalho.
+  \item `img/`: pasta padrão para inserir imagens. Use o helper `inserirfigura{nomearquivo}{legenda}{fonte}{label}` para inserir figuras, onde `nomearquivo` é o nome do arquivo de imagem (com extensão) localizado nesta pasta.
+  \item 'pretextuais/': contém os arquivos de elementos pré-textuais, como capa, ficha catalográfica, errata, prefácio, agradecimentos e sumário.
+\end{alineas}
+
+\subsubsection{O diretório img}
+
+Para inserção de figuras, gráficos, fluxogramas e outros elementos visuais, utilize a pasta `img/` como local padrão para armazenar os arquivos de imagem. Isso mantém o projeto organizado e facilita a referência às figuras no texto. Use o helper ` inserirfigura{nomearquivo}{legenda}{fonte}{label}` para inserir as figuras, onde `nomearquivo` é o nome do arquivo de imagem (com extensão) localizado na pasta `img/`. 
+Para mais exemplos de inserção de figuras, consulte o manual de uso dos ambientes na seção \ref{cap3:subsec:ambientes}, consulte também examples.tex para exemplos de uso de todos os ambientes.
+
+\subsubsection{O diretório bib}
+
+O diretório `bib/` contém o arquivo `referencias.bib`, que é o banco de dados de referências bibliográficas utilizado pelo `biber` para gerar a seção de referências do documento. Para adicionar ou modificar as referências do seu trabalho, edite o arquivo `referencias.bib` seguindo a sintaxe do BibTeX. Cada entrada deve conter os campos necessários para o tipo de referência (livro, artigo, website, etc.) e uma chave única para ser usada nas citações no texto. Consulte o arquivo para exemplos.
+
+\subsubsection{O diretório pretextuais}
+
+O diretório `pretextuais/` contém os arquivos de elementos pré-textuais do documento, como capa, ficha catalográfica, errata, prefácio, agradecimentos e sumário. Esses arquivos são incluídos no documento principal (`modelo.tex`) de forma controlada por meio de variáveis definidas em `metadados/03-variaveis.sty`. Para editar ou personalizar esses elementos, basta modificar os arquivos correspondentes dentro do diretório `pretextuais/` ou ajustar as variáveis de controle em `03-variaveis.sty` para incluir ou excluir determinados elementos pré-textuais conforme necessário.
+
+Nota importante: os itens pré-textuais são automáticos via variáveis em `metadados/03-variaveis.sty`, caso queira alterar o modelo interno de exibição, edite os arquivos correspondentes em `pretextuais/` (ex.: `01-capa.tex` para a capa, `06-sumario.tex` para o sumário, etc.). Caso queira apenas trocar as informações, edite as variáveis em `03-variaveis.sty`. Alguns exemplos de uso estão listados no próprio arquivo de variáveis, e também na seção \ref{cap3:subsec:ambientes}.
+
+\subsubsection{O diretório textuais}
+
+O diretório `textuais/` contém os arquivos dos capítulos do texto, organizados em arquivos separados com o formato `NN-capitulo.tex`, onde `NN` é um número sequencial (00, 01, 02, etc.) e `capitulo` é uma descrição do conteúdo do capítulo. Esses arquivos são incluídos no documento principal (`modelo.tex`) de forma controlada por meio de variáveis definidas em `metadados/03-variaveis.sty`. Para editar ou personalizar os capítulos do texto, basta modificar os arquivos correspondentes dentro do diretório `textuais/` ou ajustar as variáveis de controle em `03-variaveis.sty` para incluir ou excluir determinados capítulos conforme necessário.
+
+Nota importante: o arquivo 00-capitulo.tex é um exemplo de capítulo inicial, e foi configurado para não mudar em nada o texto principal (01..08). Ele pode ser utilziado como por exemplo de capitulo de revisão prévia do conteúdo a ser abordado na apostila, ou para incluir um capítulo introdutório. Ele é opcional, e pode ser incluído ou não via variável `\capzero` em `03-variaveis.sty`. A maneira de seu uso fica a critério do usuário, e ele pode ser editado livremente para atender às necessidades do conteúdo da apostila, caso necessário, ele pode se tornar um capitulo como outro qualquer. A delimitação do que é o capitulo 0 é de acordo com o ambiente capitulozero, que é um ambiente especial para o capítulo 0, e que pode ser editado em `metadados/02-listas.sty` caso queira alterar a formatação ou o estilo deste capítulo específico.
+
+\subsubsection{O diretório postextuais}
+
+O diretório `postextuais/` contém os arquivos dos elementos pós-textuais do documento, como referências, glossário, apêndices, anexos e índices. Esses arquivos são incluídos no documento principal (`modelo.tex`) de forma controlada por meio de variáveis definidas em `metadados/03-variaveis.sty`. Para editar ou personalizar os elementos pós-textuais, basta modificar os arquivos correspondentes dentro do diretório `postextuais/` ou ajustar as variáveis de controle em `03-variaveis.sty` para incluir ou excluir determinados elementos pós-textuais conforme necessário.
+
+
+Nota importante: os itens pós-textuais são automáticos via variáveis em `metadados/03-variaveis.sty`, caso queira alterar o modelo interno de exibição, edite os arquivos correspondentes em `postextuais/` (ex.: `01-referencias.tex` para as referências, `02-glossario.tex` para o glossário, etc.). Para utilizar os Anexos e Apêndices, edite os arquivos `03-apendice.tex` e `04-anexos.tex` respectivamente, e para incluir o índice, edite o arquivo `05-indices.tex`. Para os itens glossário e indices, uma macro foi criada e deve ser utilizada durante a escrita dos elementos textuais. Exemplos de uso da macro podem ser visualizados nos arquivos `02-glossario.tex` e `05-indices.tex`, e também na seção \ref{cap3:subsec:ambientes}.
+
+\subsubsection{O diretório metadados}
+
+Esse é o diretório mais crucial para todo o projeto. Aqui está toda a configuração em acordo à ABNT (ver seção de ABNT). Todos os comandos criados, variáveis, formatações, leiaute, personalizações e configurações gerais do documento estão contidos nos arquivos deste diretório. Para editar ou personalizar o documento, é necessário entender a estrutura e o conteúdo desses arquivos. O arquivo `01-preambulo.sty` contém as configurações gerais do preâmbulo do documento, incluindo a definição de pacotes, formatação geral e comandos personalizados. O arquivo `02-personalizados.sty` é destinado a personalizações específicas do usuário, onde você pode adicionar macros, comandos ou configurações adicionais conforme necessário. O arquivo `03-variaveis.sty` é onde estão definidas as variáveis de controle para a inclusão de elementos pré-textuais, capítulos textuais e elementos pós-textuais. O arquivo `04-leiaute.sty` contém as definições de leiaute e formatação do documento, incluindo a configuração de margens, espaçamento, fontes, cabeçalhos e rodapés. O arquivo `05-listas.sty` contém as definições de ambientes para listas, como o ambiente `alineas` utilizado para criar listas alíneas, e o ambiente `capitulozero` utilizado para o capítulo 0. Para editar ou personalizar o documento, é necessário entender a estrutura e o conteúdo desses arquivos, e fazer as alterações necessárias de acordo com as suas necessidades. Recomenda-se fazer backup dos arquivos antes de realizar alterações significativas, e testar as mudanças em um ambiente de desenvolvimento LaTeX para garantir que o documento seja compilado corretamente após as modificações. 
+
+Nota importante: o arquivo de design está exclusivamente carregado em 08-design.sty e quaisquer sobreposições de macros ou personalizações devem ser feitas preferencialmente em `99-sobreposicao.sty` para evitar conflitos com as configurações gerais do documento.
+
+Uma seção mais detalhada sobre a estrutura e o conteúdo de cada um desses arquivos pode ser encontrada na seção \ref{cap3:subsec:ambientes} deste capítulo, onde também são fornecidos exemplos de uso dos ambientes e macros disponíveis.
+
+\subsection{Manual de uso dos ambientes}
+
+Para maiores detalhes dos ambientes, consulte o arquivo `metadados/05-listas.sty`, onde estão definidos os ambientes personalizados para o documento. Esses ambientes incluem, mas não se limitam a:
+\begin{alineas}
+    \item `alineas`: ambiente para criar listas alíneas, utilizado para criar listas com itens numerados ou não numerados, com recuos e espaçamento personalizados.
+    \item `capitulozero`: ambiente especial para o capítulo 0, que pode ser utilizado para incluir um capítulo introdutório ou de revisão prévia do conteúdo a ser abordado na apostila. Ele possui uma formatação específica, e pode ser editado em `metadados/02-listas.sty` caso queira alterar a formatação ou o estilo deste capítulo específico.
+    \item `glossario`: ambiente para criar o glossário do documento, onde você pode listar termos e definições relevantes para o conteúdo do trabalho.
+    \item `indices`: ambiente para criar os índices do documento, como índice de assuntos, índice de figuras, índice de tabelas, etc., onde você pode listar os termos e suas respectivas páginas no documento.
+    \item `referencias`: ambiente para criar a seção de referências do documento, onde você pode listar as fontes bibliográficas utilizadas no trabalho, seguindo as normas ABNT.
+\end{alineas}
+
+Visite a seção \ref{cap3:subsec:ambientes} para exemplos de uso desses ambientes, e consulte os arquivos correspondentes em `metadados/05-listas.sty` para detalhes sobre a definição e personalização de cada ambiente.
+
+\subsection{Manual de uso das macros}
+
+Visite a seção \ref{cap4:sec:configs} para exemplos de uso das macros disponíveis no documento, e consulte os arquivos correspondentes em `metadados/03-variaveis.sty` para detalhes sobre a definição e personalização de cada macro. As macros são comandos personalizados que facilitam a escrita e formatação do documento, permitindo que você insira elementos específicos de forma rápida e consistente ao longo do texto. Exemplos de macros incluem comandos para inserir figuras, criar citações, formatar títulos, entre outros.
+
+\subsection{Manual de uso de Referências}
+
+Visite a seção \ref{cap6:sec:abnt} para exemplos de uso das referências bibliográficas seguindo as normas ABNT, e consulte o arquivo `bib/referencias.bib` para detalhes sobre a definição e formatação das entradas bibliográficas. O arquivo `referencias.bib` é o banco de dados de referências utilizado pelo `biber` para gerar a seção de referências do documento, e deve ser editado seguindo a sintaxe do BibTeX para adicionar ou modificar as referências do seu trabalho.
+
+\section{ABNT e o projeto}
+
+\subsection{NBR 6034:2004}
+
+Índices - Apresentação 
+
+\subsection{NBR 12225:2004}
+
+Lombada - Apresentação
+
+\subsection{NBR 6027:2012}
+
+Sumário - Apresentação
+
+\subsection{NBR 6024:2012}
+
+Numeração progressiva das seções de um documento — Apresentação
+
+\subsection{NBR 10719:2015}
+
+Relatórios - Apresentação
+
+\subsection{NBR 6028:2021}
+
+Informação e documentação — Resumo, resenha e recensão — Apresentação
+
+\subsection{NBR 10520:2023}
+
+Citações em documentos — Apresentação
+
+\subsection{NBR 14724:2024}
+
+Trabalhos acadêmicos - Apresentação
+
+\subsection{NBR 6023:2025}
+
+Referêcias e Elaboração - Apresentação
+
+\subsection{NBR 15287:2025}
+
+Projeto de Pesquisa - Apresentação
+
+\section{Para alterações}
+
+Inicalmente faça um backup do diretório. Para alterações significativas, recomenda-se ir aos poucos, visto que o documento é muito interligado, e mudanças em um arquivo podem afetar outros arquivos. Para alterações de leiaute, formatação ou personalizações, prefira fazer as alterações em `99-sobreposicao.sty` para evitar conflitos com as configurações gerais do documento. Para alterações de conteúdo, edite os arquivos correspondentes em `textuais/` para os capítulos do texto, e em `postextuais/` para os elementos pós-textuais. Para alterações de elementos pré-textuais, edite os arquivos correspondentes em `pretextuais/` ou ajuste as variáveis de controle em `03-variaveis.sty` para incluir ou excluir determinados elementos pré-textuais conforme necessário.
+
+As normas ABNT são complexas e possuem muitos detalhes, e o projeto foi desenvolvido para atender a maioria desses detalhes de forma automática, mas é importante entender a estrutura do projeto e as normas para fazer alterações significativas sem comprometer a conformidade com as normas. Recomenda-se consultar as normas ABNT relevantes para o tipo de trabalho que está sendo produzido, e fazer as alterações necessárias de acordo com essas normas. Outro detalhe importante das regras é que foram feitas alterações visuais a fim de deixar mais didático ao aluno que for utilizar esta apostila. A adição de cores, links, e formatações específicas foram feitas para facilitar a leitura e a navegação pelo documento, mas é importante lembrar que essas alterações visuais não comprometem a conformidade com as normas ABNT, desde que as regras de formatação geral sejam seguidas.
+
+\section{Para Compilar}
+
+Para compilar o documento, é necessário ter uma instalação do LaTeX em seu computador. Recomenda-se utilizar uma distribuição completa, como TeX Live ou MiKTeX, para garantir que todos os pacotes necessários estejam disponíveis. Para compilar utilizando compiladores online, recomenda-se o uso do Overleaf Nota: O Overleaf gratuito não compila esse projeto, é necessária uma inscrição (estudante, ou profissional) para compilação. (https://www.overleaf.com/), que é uma plataforma de edição e compilação de documentos LaTeX online, onde você pode criar um projeto, fazer upload dos arquivos do projeto e compilar o documento diretamente no navegador. Para compilar localmente, você pode utilizar um editor de LaTeX, como TeXstudio, TeXworks ou Visual Studio Code com extensão LaTeX, para abrir o arquivo `modelo.tex` e compilar o documento utilizando o compilador `pdflatex` ou `xelatex`, dependendo das configurações do projeto. Certifique-se de compilar o documento várias vezes para garantir que todas as referências cruzadas, índices e outros elementos sejam atualizados corretamente. Ainda na compilação Online, é recomendado o uso do Prism (https://prism.openai.com) para análise de erros e sugestões de melhorias no código LaTeX, o que pode ajudar a identificar e corrigir problemas de formatação ou sintaxe no documento.
+
+
+\end{capitulozero}

@@ -1,20 +1,130 @@
-% Conteúdo para: textos/1-introducao.tex
+%% Introdução %%
+
+%% Aqui você deve inserir a introdução do seu relatório, apresentando o contexto do trabalho, os objetivos e a organização do texto. A introdução deve ser clara e objetiva, fornecendo ao leitor uma visão geral do que será abordado no relatório.
+
+%% Para editar a formatação da introdução, consulte metadados/06-formatacao.sty e ajuste os comandos \section (1), \subsection (2), \subsubsection (3) \subsubsubsection (4) e \subsubsubsubsection (5) conforme necessário. O comando \lipsum é utilizado para gerar texto de exemplo, que pode ser substituído pelo conteúdo real da introdução. 
+
+%% Utilize \ref{sec:intro} para referenciar a seção de introdução em outras partes do texto, garantindo uma navegação eficiente para o leitor.
+
 \section{Introdução}
-\label{sec:introducao}
+\label{sec:intro}
 
-Este documento é um exemplo completo de uso do template ABNT (NBR 6022:2018) para artigos científicos.
-Ele mostra como:
+Este capítulo apresenta a contextualização do experimento de eletromagnetismo, os objetivos do relatório e a organização do texto. A discussão conceitual segue referências clássicas de Física, como Halliday, Resnick e Walker \cite{halliday2012} e Serway e Jewett \cite{serway2015}.
 
-\begin{itemize}
-  \item Definir título, autores e informações gerais via \texttt{modelo.tex};
-  \item Usar seções e subtítulos com espaçamento simples e layout de duas colunas;
-  \item Inserir figuras, tabelas, quadros e algoritmos com legendas no estilo ABNT;
-  \item Citar referências com \texttt{abntex2cite} e gerar a lista de referências automaticamente;
-  \item Criar apêndices, anexos e agradecer no final do documento.
-\end{itemize}
+\subsection{Contexto do Experimento}
+Segundo Halliday, Resnick e Walker, "o campo elétrico é uma propriedade do espaço" \cite[p.~45]{halliday2012}. Essa definição orienta a interpretação dos fenômenos observados em bancada.
+\lipsum[1]
 
-A seguir, o template demonstra cada um desses recursos com exemplos práticos.
+texto \cite[]{ufba}
+textao \cite[]{dgtiff}
 
-Segundo a norma ABNT, o texto deve ser em espaçamento simples, fonte legível e margens 3/2 cm.
 
-A introdução apresenta o tema, contextualiza o problema e descreve os objetivos do trabalho. Deve conter uma breve revisão de literatura e justificar a relevância do estudo.
+\subsection{Objetivos}
+O experimento\notarodape{Os ensaios foram conduzidos no Laboratório de Física Experimental III.} busca:
+\begin{enumerate}
+  \item observar grandezas elétricas e magnéticas em montagem didática;
+  \item comparar medidas obtidas em bancada com valores de referência;
+  \item interpretar resultados com base em modelos teóricos.
+\end{enumerate}
+
+\subsection{Organização do Relatório}
+A estrutura do documento foi dividida nos seguintes blocos:
+\begin{enumerate}
+  \item fundamentação e motivação do estudo;
+  \item descrição do procedimento experimental;
+  \item apresentação de tabelas, figuras, quadros e gráficos;
+  \item análise crítica dos resultados e conclusões.
+\end{enumerate}
+
+
+\subsubsection{Destaques Metodológicos}
+\lipsum[2]
+
+\subsubsubsection{Contribuição Técnica}
+\lipsum[3]
+
+\subsubsubsubsection{Síntese do Capítulo}
+\lipsum[4]
+
+\addtoGlossario{BANTTTT}{Associação Brasileira de Normas Técnicas, responsável por estabelecer normas técnicas para diversos setores, incluindo a formatação de trabalhos acadêmicos.}
+\addtoGlossario{ABNT}{Associação Brasileira de Normas Técnicas, responsável por estabelecer normas técnicas para diversos setores, incluindo a formatação de trabalhos acadêmicos.}
+
+\section{Isso é um título de seção}
+\label{cap1:sec:conceitos}
+
+\lipsum[1-2]
+
+\section{Isso é um título de seção Isso é um título de seção Isso é um título de seção}
+
+Aqui vão algumas citações de teste:
+
+% \cite[]{joao2013_portugues}
+% \cite[]{marconi2007}
+% \cite[]{cervo2007}
+% \cite[]{taylor2008}
+% \cite[]{garcia2014}
+% \cite[]{assaf2007}
+% \cite[]{brasil2022}
+% \cite[]{ibge2023}
+
+\subsection{Isso é um título de subseção Isso é um título de subseção Isso é um título de subseção}
+\label{cap1:subsec:conceitos} 
+
+\subsubsection{Isso é um título de subsubseção}
+\label{cap1:subsubsec:conceitos}
+
+\subsubsubsection{Isso é um título de subsubsubseção}
+\label{cap1:subsubsubsec:conceitos}
+
+\subsubsubsubsection{Isso é um título de subsubsubsubseção}
+\label{cap1:subsubsubsubsec:conceitos}
+
+
+\subsubsubsubsection{Isso é um título de subsubsubsubseção sem label e maior ainda muito maior do que o título de seção}
+
+\subsubsubsubsection{Isso é um título de subsubsubsubseção}
+
+\subsection{Alineas}
+
+\lipsum[1]
+
+\lipsum[2] 
+
+texto bem legal maneiro \notarodape{Isso é uma nota de rodapé.}
+
+\begin{alineas}
+    \item Isso é uma alínea.
+    \item Isso é outra alínea.
+    \item E isso é mais uma alínea.
+\end{alineas}
+
+\subsection{SubAlineas}
+
+\lipsum[1]
+
+\begin{subalineas}
+    \item Isso é uma subalínea.
+    \item Isso é outra subalínea.
+    \item E isso é mais uma subalínea.
+    \item E isso é mais uma subalínea.
+\end{subalineas}
+
+\subsection{Alineas e SubAlineas}
+
+\lipsum[1-2]
+
+\begin{alineas}
+    \item Isso é uma alínea.
+    \item Isso é outra alínea. Isso é outra alínea. Isso é outra alínea. Isso é outra alínea. Isso é outra alínea. Isso é outra alínea.
+    \begin{subalineas}
+        \item Isso é uma subalínea.
+        \item Isso é outra subalínea.
+        \item E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea.
+        \begin{subsubalineas}
+        \item Isso é uma subalínea.
+        \item Isso é outra subalínea.
+        \item E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea. E isso é mais uma subalínea.
+        \end{subsubalineas}
+    \end{subalineas}
+    \item E isso é mais uma alínea.
+\end{alineas}

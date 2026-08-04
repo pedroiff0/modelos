@@ -14,9 +14,13 @@ POR_SRC := main_portuguese.tex
 
 ENG_PDF := englishCV.pdf
 POR_PDF := portugueseCV.pdf
+SPA_PDF := spanishCV.pdf
+FRE_PDF := frenchCV.pdf
+SPA_SRC := spanishCV.tex
+FRE_SRC := frenchCV.tex
 
-.PHONY: all englishCV portugueseCV clean
-all: englishCV portugueseCV
+.PHONY: all englishCV portugueseCV spanishCV frenchCV clean
+all: englishCV portugueseCV spanishCV frenchCV
 
 # Build English CV: prefer an existing $(ENG_SRC), otherwise create a temporary copy and compile
 $(ENG_PDF): $(MAIN) english.tex
@@ -53,6 +57,28 @@ $(POR_PDF): $(MAIN) portuguese.tex
 portugueseCV: $(POR_PDF)
 	@echo "Generated $(POR_PDF)"
 	@$(MAKE) clean >/dev/null 2>&1 || true
+
+# Build Spanish CV
+spanishCV: $(SPA_PDF)
+	@echo "Generated $(SPA_PDF)"
+	@$(MAKE) clean >/dev/null 2>&1 || true
+
+$(SPA_PDF): $(SPA_SRC) spanish.tex page1sidebarES.tex
+	@echo "Building $@..."
+	$(LATEXMK) -jobname=$(basename $@) $(SPA_SRC)
+	@latexmk -c -jobname=$(basename $@) $(SPA_SRC) >/dev/null 2>&1 || true
+	@rm -f "$(basename $@).run" "$(basename $@).bcf" "$(basename $@).bcf-SAVE-ERROR" "$(basename $@).bcf*" "$(basename $@).xml" "$(basename $@).synctex.gz" "$(basename $@).bbl" "$(basename $@).blg" 2>/dev/null || true
+
+# Build French CV
+frenchCV: $(FRE_PDF)
+	@echo "Generated $(FRE_PDF)"
+	@$(MAKE) clean >/dev/null 2>&1 || true
+
+$(FRE_PDF): $(FRE_SRC) french.tex page1sidebarFR.tex
+	@echo "Building $@..."
+	$(LATEXMK) -jobname=$(basename $@) $(FRE_SRC)
+	@latexmk -c -jobname=$(basename $@) $(FRE_SRC) >/dev/null 2>&1 || true
+	@rm -f "$(basename $@).run" "$(basename $@).bcf" "$(basename $@).bcf-SAVE-ERROR" "$(basename $@).bcf*" "$(basename $@).xml" "$(basename $@).synctex.gz" "$(basename $@).bbl" "$(basename $@).blg" 2>/dev/null || true
 
 clean:
 	@echo "Cleaning auxiliary files (keeps .pdf and .tex)..."

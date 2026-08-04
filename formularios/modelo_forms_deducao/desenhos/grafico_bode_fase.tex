@@ -1,0 +1,19 @@
+% Gráfico de Bode - Fase (Passa-Baixas 1ª Ordem)
+% Código pgfplots puro (sem ambientes wrapper)
+
+\begin{axis}[
+    xlabel={Frequência (rad/s)},
+    ylabel={Fase (graus)},
+    width=8cm, height=5cm,
+    xmode=log, ymode=linear,
+    grid=none,
+    ymin=-95, ymax=5,
+    domain=0.01:100,
+]
+% Fase de passa-baixas: angle(H(jw)) = -arctan(w)
+\addplot[green, line width=2pt, samples=150] { -atan(x) * 180/pi };
+
+% Frequência natural (-45 graus)
+\draw[red, dashed] (1, -45) -- (1, -95);
+\node[red] at (1.1, -80) {\small $-45^\circ$};
+\end{axis}

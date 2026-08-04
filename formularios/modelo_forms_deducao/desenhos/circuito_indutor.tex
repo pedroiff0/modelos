@@ -1,0 +1,11 @@
+% Circuito com Indutor Simples - Fonte AC e Bobina
+% Código circuitikz puro (sem ambientes wrapper)
+
+\draw (0, 0) to[sV, l^=$V_m\sin(\omega t)$] (0, 3)
+      to[short] (2, 3)
+      to[L, l_=$L$] (2, 0)
+      to[short] (0, 0);
+
+% Etiqueta tensão/corrente
+\node[right] at (3, 1.5) {\small $Z_L = j\omega L$};
+\node[right] at (3, 1) {\small I atrasa $90^\circ$};

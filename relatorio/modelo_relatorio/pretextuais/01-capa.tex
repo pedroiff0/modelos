@@ -1,20 +1,36 @@
 \begin{center}
 \thispagestyle{empty}
 
-{\normalsize\bfseries\MakeUppercase{\instituicao \, \campus \\ \curso \\ \disciplinaFormatada}}
+% Insere o PDF de fundo (apenas nesta página)
+\AddToShipoutPictureBG*{%
+	\AtPageLowerLeft{%
+		\includegraphics[width=\paperwidth,height=\paperheight]{img/capa_iff.pdf}%
+	}%
+}
+
+\vspace*{3\baselineskip}
+\hspace{1cm}
+{\normalsize\bfseries\MakeUppercase{\instituicao \, \campus \\ \curso}}
 
 \vspace{5\baselineskip} % 3 linhas de espaço entre instituição e aluno
 
-{\normalsize\MakeUppercase{\aluno}}
+{\normalsize{\ccsecend \\ \ccsecendd \\ CEP: \cepunb}}
+
+\vspace{5\baselineskip} % 3 linhas de espaço entre instituição e aluno
+
+{\normalsize{RELATÓRIO TÉCNICO N\textdegree \numero \\ \ifx\issn\empty\else{\normalsize\normalfont\issn}\fi}}
 
 \vspace{10\baselineskip} % 12 linhas entre aluno e título
 
-{\normalsize\bfseries\MakeUppercase{\titulo}\\}
-{\normalsize \subtitulo}
+{\normalsize\bfseries\MakeUppercase{\titulo}}\ifx\subtitulo\empty\else: {\normalsize\normalfont\subtitulo}\fi\\
+
+% \vspace{5\baselineskip} % 3 linhas de espaço entre instituição e aluno
+
+% {\normalsize \aluno}
 
 \vfill % preenche o espaço restante, empurrando o que vem depois para o rodapé
 
-{\normalsize \local \,-- \estado \\
-\ano}
+{\classificacaoseguranca \\ \versao}
+% {\normalsize \local \,-- \estado \\ \ano}
 
 \end{center}

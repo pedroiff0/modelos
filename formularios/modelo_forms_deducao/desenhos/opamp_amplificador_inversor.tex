@@ -1,0 +1,27 @@
+% Op-Amp Amplificador Inversor
+% Uso: \inserirdesenho{opamp_amplificador_inversor}
+
+\begin{tikzpicture}[circuit, scale=1.0]
+  % Op-Amp
+  \draw (2, 2) node[op amp] (OA1) {};
+  
+  % Entrada não-inversora (terra)
+  \draw (OA1.+) -- (1.2, 2.5) node[ground] {};
+  
+  % Entrada inversora com circuito de realimentação
+  \draw (OA1.-) -- (1.2, 1.5);
+  \draw (1.2, 1.5) -- (0.5, 1.5) to[R=$R_i$] (0.5, 0.5);
+  
+  % Realimentação
+  \draw (OA1.-) -- (1.2, 1.5) -- (1.2, 0.5) to[R=$R_f$] (3.5, 0.5) -- (3.5, 2) -- (OA1.out);
+  
+  % Entrada de sinal
+  \draw (0, 0.5) node[left] {$V_{in}$} -- (0.5, 0.5);
+  \draw (0.5, 0.5) node[ground] {};
+  
+  % Saída
+  \draw (OA1.out) -- (4.2, 2) node[right] {$V_{out}$};
+  
+  % Label ganho
+  \node at (2, -0.3) {Ganho: $A_v = -R_f / R_i$};
+\end{tikzpicture}

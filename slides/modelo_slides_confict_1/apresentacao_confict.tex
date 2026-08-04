@@ -1,0 +1,92 @@
+% Slide de Apresentação em Conferência CONFICT/CONPG
+% Padrão: XVIII CONFLICT / XI CONPG
+
+\documentclass[10pt, aspectratio=169]{beamer}
+
+% --- PACOTES BÁSICOS ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+
+% Load user metadata and helper macros
+\input{metadados/config.sty}
+\input{metadados/variaveis.sty}
+
+% --- Informações do documento ---
+\title{PROPRIEDADES ESTELARES E CARACTERÍSTICAS QUÍMICAS DO GAIA NEARBY STARS CATALOGUE OBSERVADAS PELO GALAH DR4}
+
+\author[Pedro Henrique Rocha de Andrade et al.]{%
+\texorpdfstring{\underline{Pedro Henrique Rocha de Andrade}}{Pedro Henrique Rocha de Andrade}\inst{1} \and
+Ana Cecilia Soja\inst{1} \and
+Maria Luiza Linhares Dantas\inst{2}%
+}
+
+\institute[IFFluminense e PUC Chile]{%
+\inst{1} Instituto Federal de Educação, Ciência e Tecnologia Fluminense campus Bom Jesus do Itabapoana, Rio de Janeiro, Brasil\\
+\inst{2} Instituto de Astrofísica, Pontificia Universidad Católica de Chile, Av. Vicuña Mackenna 4860, Santiago, Chile%
+}
+\date{}
+
+\setbeamerfont{title}{size=\large}
+\setbeamerfont{author}{size=\scriptsize}
+\setbeamerfont{institute}{size=\scriptsize}
+
+
+\begin{document}
+
+% --------- CAPA (TÍTULO, AUTORES, AFILIAÇÕES) --------
+\begin{frame}
+  \vspace*{1cm}
+  \begin{minipage}{\textwidth}
+    \noindent
+    \begin{minipage}[t]{0.46\textwidth}
+      \includegraphics[width=5cm]{capa/iffbomjesus.pdf}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.55\textwidth}
+      \raggedleft
+      \textbf{\small \EixoTematico}
+    \end{minipage}
+  \end{minipage}
+
+  \begin{center}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+    \vspace{0.4cm}
+    {\usebeamerfont{author}\insertauthor\par}
+    \vspace{0.2cm}
+    {\usebeamerfont{institute}\insertinstitute\par}
+  \end{center}
+
+  \begin{minipage}{\textwidth}
+    \noindent
+    \begin{minipage}[t]{0.46\textwidth}
+      \includegraphics[width=2cm]{capa/cnpq.eps}
+    \end{minipage}%
+    \hfill
+    % \begin{minipage}[t]{0.46\textwidth}
+    %   \raggedleft
+    %   \textbf{\small \EixoTematico}
+    % \end{minipage}
+  \end{minipage}
+
+\end{frame}
+
+% --------- SUMÁRIO --------
+
+\section{Sumário}
+
+\begin{frame}
+\frametitle{Sumário}
+
+\tableofcontents
+
+\end{frame}
+
+\section{Introdução}
+
+\begin{frame}
+\frametitle{Seção de introdução}
+
+\end{frame}
+
+\end{document}

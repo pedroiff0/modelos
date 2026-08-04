@@ -1,0 +1,75 @@
+% ============================
+% Modelo
+% ============================
+\pagenumbering{arabic}
+\pagestyle{empty}
+\hypersetup{pageanchor=false}
+
+\edef\caminhopretex{pretextuais}
+\edef\caminhotex{textuais}
+\edef\caminhopostex{postextuais}
+
+\IfStrEq{\capa}{sim}{\IfFileExists{\caminhopretex/01-capa}{\include{\caminhopretex/01-capa}}{\textbf{Erro: Arquivo de capa.tex não encontrado.}}}{}
+
+% Página em branco após capa
+\clearpage
+\thispagestyle{empty}
+\mbox{}
+\clearpage
+
+\setcounter{page}{1}
+
+% Ficha catalográfica (opcional)
+\IfStrEq{\fichacatalografica}{sim}{\IfFileExists{\caminhopretex/02-ficha-catalografica}{\include{\caminhopretex/02-ficha-catalografica}}{}}{}
+
+% Errata
+\IfStrEq{\errata}{sim}{\IfFileExists{\caminhopretex/03-errata}{\include{\caminhopretex/03-errata}}{\textbf{Erro: Arquivo de errata.tex não encontrado.}}}{}
+
+% Prefácio (opcional)
+\IfStrEq{\prefacio}{sim}{\IfFileExists{\caminhopretex/04-prefacio}{\include{\caminhopretex/04-prefacio}}{}}
+
+% Agradecimentos (opcional)
+\IfStrEq{\agradecimentos}{sim}{\IfFileExists{\caminhopretex/05-agradecimentos}{\include{\caminhopretex/05-agradecimentos}}{}}{}
+
+% Sumário
+\IfStrEq{\sumario}{sim}{\IfFileExists{\caminhopretex/06-sumario}{\include{\caminhopretex/06-sumario}}{\textbf{Erro: Arquivo de 06-sumario.tex não encontrado.}}}{}
+
+\clearpage
+\hypersetup{pageanchor=true}
+
+\IfStrEq{\capzero}{sim}{\IfFileExists{\caminhotex/00-capitulo}{\include{\caminhotex/00-capitulo}}{\textbf{Erro: Arquivo 00-capitulo.tex não encontrado.}}}{}
+
+% apply margins and section behavior for textual material only
+\applyTextualMargins
+% enable recto-only sections only when frenteVerso==sim
+\IfStrEq{\frenteVerso}{sim}{\enableRectoSections}{}
+\pagestyle{textualbar}
+
+% Inclusão controlada de capítulos/textuais por variável (cap0..cap8)
+\IfStrEq{\capum}{sim}{\IfFileExists{\caminhotex/01-capitulo}{\include{\caminhotex/01-capitulo}}{\textbf{Erro: Arquivo 01-capitulo.tex não encontrado.}}}{}
+\IfStrEq{\capdois}{sim}{\IfFileExists{\caminhotex/02-capitulo}{\include{\caminhotex/02-capitulo}}{\textbf{Erro: Arquivo 02-capitulo.tex não encontrado.}}}{}
+\IfStrEq{\captres}{sim}{\IfFileExists{\caminhotex/03-capitulo}{\include{\caminhotex/03-capitulo}}{\textbf{Erro: Arquivo 03-capitulo.tex não encontrado.}}}{}
+\IfStrEq{\capquatro}{sim}{\IfFileExists{\caminhotex/04-capitulo}{\include{\caminhotex/04-capitulo}}{\textbf{Erro: Arquivo 04-capitulo.tex não encontrado.}}}{}
+\IfStrEq{\capcinco}{sim}{\IfFileExists{\caminhotex/05-capitulo}{\include{\caminhotex/05-capitulo}}{\textbf{Erro: Arquivo 05-capitulo.tex não encontrado.}}}{}
+\IfStrEq{\capseis}{sim}{\IfFileExists{\caminhotex/06-capitulo}{\include{\caminhotex/06-capitulo}}{\textbf{Erro: Arquivo 06-capitulo.tex não encontrado.}}}{}
+\IfStrEq{\capsete}{sim}{\IfFileExists{\caminhotex/07-capitulo}{\include{\caminhotex/07-capitulo}}{\textbf{Erro: Arquivo 07-capitulo.tex não encontrado.}}}{}
+\IfStrEq{\capoito}{sim}{\IfFileExists{\caminhotex/08-capitulo}{\include{\caminhotex/08-capitulo}}{\textbf{Erro: Arquivo 08-capitulo.tex não encontrado.}}}{}
+\clearpage
+% restore margins and normal section behavior before post-textual elements
+\resetMargins
+% disable wrapper only if it was enabled
+\IfStrEq{\frenteVerso}{sim}{\disableRectoSections}{}
+
+% Elementos pos textuaisß
+\pagestyle{posttextual}
+\makeatletter
+\let\ps@plain\ps@posttextual
+\makeatother
+\newpage
+
+\IfStrEq{\referencias}{sim}{\IfFileExists{\caminhopostex/01-referencias}{\include{\caminhopostex/01-referencias}}{\textbf{Erro: Arquivo de referencias.tex não encontrado.}}}{}
+\IfStrEq{\glossariosec}{sim}{\IfFileExists{\caminhopostex/02-glossario}{\include{\caminhopostex/02-glossario}}{\textbf{Erro: Arquivo de glossario.tex não encontrado.}}}{}
+\IfStrEq{\apendices}{sim}{\IfFileExists{\caminhopostex/03-apendice}{\include{\caminhopostex/03-apendice}\pagestyle{posttextual}}{\textbf{Erro: Arquivo de apendice.tex não encontrado.}}}{}
+\IfStrEq{\anexos}{sim}{\IfFileExists{\caminhopostex/04-anexos}{\include{\caminhopostex/04-anexos}\pagestyle{posttextual}}{\textbf{Erro: Arquivo de anexos.tex não encontrado.}}}{}
+\IfStrEq{\respostas}{sim}{\IfFileExists{\caminhopostex/06-respostas}{\include{\caminhopostex/06-respostas}\pagestyle{posttextual}}{\textbf{Erro: Arquivo de respostas.tex não encontrado.}}}{}
+\IfStrEq{\indice}{sim}{\IfFileExists{\caminhopostex/05-indices}{\include{\caminhopostex/05-indices}}{\textbf{Erro: Arquivo de indices.tex não encontrado.}}}{}

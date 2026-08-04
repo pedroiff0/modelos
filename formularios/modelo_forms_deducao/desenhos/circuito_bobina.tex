@@ -1,0 +1,22 @@
+% Circuito Bobina (Indutor) - Enrolamento de fio
+% Código circuitikz puro (sem ambientes wrapper)
+
+% Fonte AC
+\draw (0, 0) to[sV, l^=$V$] (0, 2.5)
+      to[short] (1.5, 2.5);
+
+% Enrolamento da bobina (espiras múltiplas)
+\draw (1.5, 2.5) to[L, l=$L$] (2.5, 2.5);
+
+% Resistência em série (representa perdas)
+\draw (2.5, 2.5) to[R, l_=$R$] (3.5, 2.5)
+      to[short] (4, 2.5);
+
+% Retorno à terra
+\draw (1.5, 0) -- (0, 0);
+\draw (4, 2.5) to[short] (4.5, 2.5);
+\draw (4.5, 2.5) to[open] (4.5, 0);
+\draw (4.5, 0) -- (1.5, 0);
+
+% Saída medição
+\node[right] at (4.5, 2.5) {\small Medição};

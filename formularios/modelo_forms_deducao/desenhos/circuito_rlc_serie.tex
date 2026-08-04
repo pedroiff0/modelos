@@ -1,0 +1,14 @@
+% Circuito RLC em Série - Configuração típica
+% Código circuitikz puro (sem ambientes wrapper)
+
+\draw (0, 0) to[sV, l^=$V_m$] (0, 3)
+      to[short] (1, 3)
+      to[R, l_=$R$] (2.5, 3)
+      to[L, l_=$L$] (4, 3)
+      to[C, l_=$C$] (5.5, 3)
+      to[short] (5.5, 0)
+      to[short] (0, 0);
+
+% Corrente e impedância
+\node[above left] at (0.5, 2) {\small $I = \frac{V}{Z}$};
+\node[below right] at (4, -0.5) {\small $Z = R + j(\omega L - \frac{1}{\omega C})$};

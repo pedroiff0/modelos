@@ -1,0 +1,28 @@
+% Filtro Ativo Passa-Baixas (Op-Amp)
+% Uso: \inserirdesenho{circuito_filtro_ativo}
+
+\begin{tikzpicture}[circuit, scale=1.0]
+  % Op-Amp
+  \draw (3, 2) node[op amp] (OA1) {};
+  
+  % Entrada + (inversora)
+  \draw (OA1.-) -- (2.2, 1.5);
+  \draw (2.2, 1.5) -- (1.5, 1.5) to[R=$R_i$] (1.5, 0.5);
+  
+  % Entrada - (não-inversora com realimentação)
+  \draw (OA1.+) -- (1, 2.5);
+  \draw (1, 2.5) -- (0.5, 2.5) node[ground] {};
+  
+  % Rede RC de realimentação
+  \draw (2.2, 1.5) -- (2.2, 0.5) to[C=$C_f$] (3.8, 0.5) to[R=$R_f$] (3.8, 2) -- (OA1.out);
+  
+  % Entrada de sinal
+  \draw (0.5, 1.5) node[left] {$V_{in}$} -- (1.5, 1.5);
+  \draw (1.5, 0.5) node[ground] {};
+  
+  % Saída
+  \draw (OA1.out) -- (4.5, 2) node[right] {$V_{out}$};
+  
+  % Label
+  \node at (2, -0.5) {Filtro Passa-Baixas};
+\end{tikzpicture}

@@ -1,0 +1,109 @@
+% =============================================================================
+% empresa.sty — TODOS os dados variáveis do relatório
+% -----------------------------------------------------------------------------
+% COMECE POR AQUI. Este é o único arquivo que precisa ser editado para trocar
+% empresa, equipe, objeto auditado ou datas. O texto das seções, a capa, a ficha
+% de identificação, a folha de assinaturas e a contracapa leem tudo daqui.
+%
+% Valores marcados com \dado{} aparecem destacados em laranja no modo
+% "rascunho": são os campos que ainda dependem de confirmação. No modo
+% "entrega" saem sem destaque.
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{empresa}[2026/08/04 v1.0 Dados variaveis do relatorio]
+
+% =============================================================================
+% 1. A EMPRESA EMITENTE
+% =============================================================================
+\newcommand{\raEmpresaNome}{\dado{[Razão social da empresa] Ltda.}}
+\newcommand{\raEmpresaFantasia}{\dado{[Nome fantasia]}}
+\newcommand{\raEmpresaCurta}{\dado{[Marca]}}
+% Usado como tagline da logomarca desenhada em TikZ (ver marca.sty).
+\newcommand{\raEmpresaAreaAtuacao}{Engenharia e Auditoria}
+\newcommand{\raEmpresaSlogan}{\dado{[Slogan de uma linha]}}
+\newcommand{\raEmpresaCNPJ}{\dado{00.000.000/0001-00}}
+\newcommand{\raEmpresaCREA}{\dado{CREA-XX PJ 0000.0.0000}}
+\newcommand{\raEmpresaEndereco}{\dado{[Rua, nº, sala -- Bairro -- Cidade/UF -- CEP 00000-000]}}
+\newcommand{\raEmpresaEmail}{\dado{contato@empresa.com.br}}
+\newcommand{\raEmpresaSite}{\dado{www.empresa.com.br}}
+\newcommand{\raEmpresaTelefone}{\dado{(00) 0000-0000}}
+\newcommand{\raEmpresaFundacao}{\dado{20XX}}
+\newcommand{\raEmpresaTempoAtuacao}{\dado{[N]} anos}
+
+% =============================================================================
+% 2. EQUIPE TÉCNICA
+% -----------------------------------------------------------------------------
+% Cada linha: \auditor{nome}{papel}{registro profissional}{e-mail}
+% Acrescente ou remova linhas livremente — capa e contracapa se adaptam.
+% =============================================================================
+\providecommand{\auditor}[4]{}
+\newcommand{\raEquipe}{%
+  \auditor{\dado{[Nome do auditor-líder]}}
+          {Auditor-líder; coordenação técnica e análise crítica}
+          {\dado{CREA-XX 0000000000-D}}
+          {\dado{nome@empresa.com.br}}
+  \auditor{\dado{[Nome do 2º auditor]}}
+          {\dado{[Área de responsabilidade]}}
+          {\dado{CREA-XX 0000000000-D}}
+          {\dado{nome@empresa.com.br}}
+  \auditor{\dado{[Nome do 3º auditor]}}
+          {\dado{[Área de responsabilidade]}}
+          {\dado{CREA-XX 0000000000-D}}
+          {\dado{nome@empresa.com.br}}
+}
+\newcommand{\raAuditorLider}{\dado{[Nome do auditor-líder]}}
+\newcommand{\raAuditorLiderCREA}{\dado{CREA-XX 0000000000-D}}
+
+% =============================================================================
+% 3. OBJETO AUDITADO
+% =============================================================================
+\newcommand{\raObjeto}{\dado{[Objeto auditado por extenso]}}
+\newcommand{\raObjetoCurto}{\dado{[Objeto -- forma curta]}}
+\newcommand{\raInstituicao}{\dado{[Instituição auditada]}}
+\newcommand{\raInstituicaoSigla}{\dado{[SIGLA]}}
+\newcommand{\raCampus}{\dado{[Campus / unidade]}}
+\newcommand{\raEstadoSigla}{\dado{[UF]}}
+\newcommand{\raEstado}{\dado{[Estado]}}
+\newcommand{\raSolicitante}{\dado{[Setor solicitante]}}
+\newcommand{\raSetorResponsavel}{\dado{[Setor responsável pelo objeto]}}
+\newcommand{\raResponsavelLab}{\dado{[Nome do(a) responsável designado(a)]}}
+\newcommand{\raResponsavelCargo}{Responsável técnico pelo \raObjetoCurto}
+\newcommand{\raPublicoAtendido}{\dado{[Público atendido]}}
+
+% =============================================================================
+% 4. O RELATÓRIO
+% =============================================================================
+\newcommand{\raTituloRelatorio}{Relatório de auditoria técnica do \raObjeto}
+\newcommand{\raTituloCurto}{Auditoria do \raObjetoCurto}
+\newcommand{\raCodigoRelatorio}{\dado{XX-AUD-20XX-000}}
+\newcommand{\raVersaoRelatorio}{v1.0}
+\newcommand{\raDataRelatorio}{\dado{[Mês] de 20XX}}
+\newcommand{\raAnoRelatorio}{\dado{20XX}}
+\newcommand{\raVisitaUm}{\dado{[dd] de [mês] de 20XX}}
+\newcommand{\raVisitaDois}{\dado{[dd] de [mês] de 20XX}}
+\newcommand{\raPeriodoAuditoria}{\dado{[mês] de 20XX}}
+% Normas citadas na ficha de identificação — ajuste ao escopo real.
+\newcommand{\raNormasReferencia}{\abnt{ISO 19011}; \abnt{5410}; \abnt{5674};
+  \abnt{ISO/CIE 8995-1}; \nr{10}; \nr{17}}
+
+% =============================================================================
+% 5. NÚMEROS DO LEVANTAMENTO
+% -----------------------------------------------------------------------------
+% Centralizados aqui para que texto, tabelas e conclusão NUNCA divirjam.
+% Ao alterar uma linha de dados/levantamento-patrimonial.tex, atualize aqui.
+% =============================================================================
+\newcommand{\raTotalBens}{\dado{000}}     % itens passíveis de tombamento
+\newcommand{\raBensPatr}{\dado{00}}       % com plaqueta de patrimônio
+\newcommand{\raBensNaoPatr}{\dado{00}}    % sem plaqueta de patrimônio
+\newcommand{\raPercPatr}{\dado{00\%}}
+\newcommand{\raPercNaoPatr}{\dado{00\%}}
+
+% Contagem de não conformidades, por natureza e por grau.
+\newcommand{\raQtdNCTecnicas}{\dado{[n]}}
+\newcommand{\raQtdNCAdmin}{\dado{[n]}}
+\newcommand{\raQtdNCTotal}{\dado{[n]}}
+\newcommand{\raQtdNCAlto}{\dado{[n]}}
+\newcommand{\raQtdNCMedio}{\dado{[n]}}
+\newcommand{\raQtdNCBaixo}{\dado{[n]}}
+
+\endinput

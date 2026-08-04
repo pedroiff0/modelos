@@ -1,0 +1,22 @@
+% Exemplo de gráfico com pgfplots
+% Uso: \inserirdesenho{exemplo_grafico_onda}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8cm,
+    height=6cm,
+    xlabel={Tempo (s)},
+    ylabel={Amplitude},
+    legend pos=north east,
+    ]
+    
+    % Função seno
+    \addplot[blue, thick, domain=0:4*pi, samples=200] {sin(deg(x))};
+    \addlegendentry{$\sin(x)$}
+    
+    % Função cosseno
+    \addplot[red, thick, domain=0:4*pi, samples=200] {cos(deg(x))};
+    \addlegendentry{$\cos(x)$}
+    
+  \end{axis}
+\end{tikzpicture}

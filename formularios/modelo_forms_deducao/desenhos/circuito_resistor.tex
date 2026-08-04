@@ -1,0 +1,11 @@
+% Circuito com Resistor Simples - Fonte AC e Carga
+% Código circuitikz puro (sem ambientes wrapper)
+
+\draw (0, 0) to[sV, l^=$V_m\sin(\omega t)$] (0, 3)
+      to[short] (2, 3)
+      to[R, l_=$R$] (2, 0)
+      to[short] (0, 0);
+
+% Etiqueta tensão/corrente
+\node[right] at (3, 1.5) {\small $I = \frac{V_m}{R}$};
+\node[right] at (3, 1) {\small Sem defasagem};

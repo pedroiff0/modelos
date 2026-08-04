@@ -1,0 +1,78 @@
+% Configurações do documento
+\usepackage[brazilian]{babel}
+\usepackage[top=3cm, left=3cm, right=2cm, bottom=2cm]{geometry}
+\usepackage{array}
+\usepackage{setspace}
+\usepackage{lipsum}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{authblk}
+\usepackage{multicol}
+\usetikzlibrary{positioning}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+\usepackage{bookmark}
+\usepackage[backend=biber, 
+            natbib=true, 
+            sortcites, 
+            sorting=nyt, 
+            doi=true, 
+            url=true, 
+            eprint=true, 
+            style=abnt
+            ]{biblatex}
+\usepackage{csquotes}
+
+\addbibresource{bib/references.bib}
+
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{ragged2e}
+\usepackage{siunitx}
+\usepackage{xstring}
+\usepackage{url}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{listings}
+
+\hypersetup{hidelinks,colorlinks=false,breaklinks=true,urlcolor=black,linkcolor=black,citecolor=black}
+
+% Customizar authblk quando o pacote estiver disponível
+\providecommand\Authsep{, }
+\providecommand\Authand{, }
+\providecommand\Authands{ e }
+\renewcommand\Authsep{, }
+\renewcommand\Authand{, }
+\renewcommand\Authands{ e }
+
+
+% \onehalfspacing % Espaçamento 1.5
+\singlespacing % Espaçamento simples
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+
+% Fonte padrão
+\usepackage{lmodern}
+
+\def\aj{AJ}
+\def\araa{ARA\&A}
+\def\apj{ApJ}
+\def\apjl{ApJ}
+\def\apjs{ApJS}
+\def\apss{Ap\&SS}
+\def\aap{A\&A}
+\def\aapr{A\&A~Rev.}
+\def\aaps{A\&AS}
+\def\mnras{MNRAS}
+\def\pasp{PASP}
+\def\pasj{PASJ}
+\def\pasa{PASA}
+\def\qjras{QJRAS}
+\def\nat{Nature}
+\def\aplett{Astrophys.~Lett.}
+\def\aas{AAS}
+\def\eprint{e--print}

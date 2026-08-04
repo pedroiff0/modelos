@@ -1,0 +1,102 @@
+% =============================================================================
+% marca.sty — Identidade visual do modelo de relatório técnico
+% -----------------------------------------------------------------------------
+% O lockup completo usa o arquivo apontado por \raArquivoLogo quando ele existe;
+% caso contrário, é redesenhado em TikZ a partir do nome da empresa definido em
+% empresa.sty. Assim o modelo compila sem nenhuma imagem externa e passa a usar
+% a arte oficial no instante em que o arquivo é colocado em figuras/.
+%
+% PARA TROCAR A MARCA, na ordem de preferência:
+%   1. salve a arte em figuras/logo.png (nada mais a fazer); ou
+%   2. redefina \raSimboloTikz abaixo com o símbolo da sua empresa; ou
+%   3. ajuste apenas as cores em relatorioauditoria.cls — o símbolo genérico
+%      (hexágono + vértice) já se adapta à paleta.
+%
+% Comandos:
+%   \raLogoSimbolo[<largura>]   símbolo isolado (padrão 2.4cm)
+%   \raLogoCompleta[<largura>]  símbolo + marca nominal (padrão 6cm)
+%   \raLogoAssinatura[<altura>] versão horizontal compacta (padrão 1.1cm)
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{marca}[2026/08/04 v1.0 Identidade visual do modelo]
+
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\providecommand{\textls}[2][]{#2}
+
+% Caminho da arte oficial. Se o arquivo não existir, o lockup é desenhado.
+\newcommand{\raArquivoLogo}{figuras/logo.png}
+
+% --- Símbolo genérico: hexágono com um vértice inscrito ----------------------
+\newcommand{\raSimboloTikz}{%
+  \begin{tikzpicture}[line join=round, line cap=round, x=1cm, y=1cm]
+    \useasboundingbox (-3.35,-3.35) rectangle (3.35,3.35);
+
+    % Hexágono externo — anel duplo
+    \draw[azulinst, line width=3.4pt, rounded corners=3pt]
+      (3.0,0) -- (1.5,2.598) -- (-1.5,2.598) -- (-3.0,0)
+      -- (-1.5,-2.598) -- (1.5,-2.598) -- cycle;
+    \draw[verdeclaro, line width=1.1pt, rounded corners=2pt]
+      (2.42,0) -- (1.21,2.096) -- (-1.21,2.096) -- (-2.42,0)
+      -- (-1.21,-2.096) -- (1.21,-2.096) -- cycle;
+
+    \begin{scope}
+      \clip[rounded corners=2pt]
+        (2.42,0) -- (1.21,2.096) -- (-1.21,2.096) -- (-2.42,0)
+        -- (-1.21,-2.096) -- (1.21,-2.096) -- cycle;
+      \fill[white] (-3,-3) rectangle (3,3);
+
+      % Vértice: banda angular espessa
+      \fill[verdeinst]
+        (-1.90,-1.35) -- (-0.05,0.92) -- (1.80,-1.35) -- (1.00,-1.35)
+        -- (-0.05,-0.06) -- (-1.10,-1.35) -- cycle;
+      \fill[verdeinst, opacity=0.55]
+        (-0.05,0.92) -- (0.62,0.10) -- (0.20,-0.42) -- (-0.05,-0.06) -- cycle;
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\newcommand{\raLogoSimbolo}[1][2.4cm]{\resizebox{#1}{!}{\raSimboloTikz}}
+
+% --- Marca nominal — lê o nome curto e o slogan de empresa.sty ---------------
+\newcommand{\raWordmark}{%
+  {\bfseries\fontsize{34}{34}\selectfont\textcolor{azulinst}{\raEmpresaCurta}}%
+}
+\newcommand{\raTagline}{%
+  {\bfseries\fontsize{9.6}{11}\selectfont\color{grafiteclaro}
+   \textls[180]{\MakeUppercase{\raEmpresaAreaAtuacao}}}%
+}
+
+% --- Lockup vertical (capa e contracapa) -------------------------------------
+\newcommand{\raLogoCompleta}[1][6cm]{%
+  \IfFileExists{\raArquivoLogo}%
+    {\includegraphics[width=\dimexpr#1\relax]{\raArquivoLogo}}%
+    {\raLogoCompletaTikz[#1]}%
+}
+
+\newcommand{\raLogoCompletaTikz}[1][6cm]{%
+  \begingroup
+  \setlength{\fboxsep}{0pt}%
+  \begin{tabular}{@{}c@{}}
+    \resizebox{0.42\dimexpr#1\relax}{!}{\raSimboloTikz}\\[0.34\baselineskip]
+    \resizebox{\dimexpr#1\relax}{!}{\raWordmark}\\[0.10\baselineskip]
+    \textcolor{verdeinst}{\rule{0.98\dimexpr#1\relax}{0.9pt}}\\[0.22\baselineskip]
+    \resizebox{0.92\dimexpr#1\relax}{!}{\raTagline}\\
+  \end{tabular}%
+  \endgroup
+}
+
+% --- Lockup horizontal (rodapés, ofícios, etiquetas) -------------------------
+\newcommand{\raLogoAssinatura}[1][1.1cm]{%
+  \begingroup
+  \raisebox{-0.32\dimexpr#1\relax}{\resizebox{!}{#1}{\raSimboloTikz}}%
+  \hspace{0.32em}%
+  \raisebox{-0.10\dimexpr#1\relax}{%
+    \begin{tabular}{@{}l@{}}
+      \resizebox{!}{0.40\dimexpr#1\relax}{\raWordmark}\\[0.16em]
+      \resizebox{!}{0.13\dimexpr#1\relax}{\raTagline}\\
+    \end{tabular}}%
+  \endgroup
+}
+
+\endinput

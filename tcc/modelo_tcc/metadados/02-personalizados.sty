@@ -5,30 +5,95 @@
 }
 \makeatother
 
-% --- FORMATAÇÃO DA BIBLIOGRAFIA ABNT COM TÍTULO CENTRALIZADO E NO SUMÁRIO ---
 \makeatletter
-\renewenvironment{thebibliography}[1]
-     {
-      \singlespacing
-      \capitulosumario{Referências}
-      \list{\@biblabel{\@arabic\c@enumiv}}%
-           {\leftmargin=0cm
-            \labelwidth=0cm
-            \labelsep=0cm
-            \itemindent=0pt
-            \parsep=0pt
-            \itemsep=\baselineskip
-            \raggedright
-            \usecounter{enumiv}}%
-      \singlespacing
-      \sloppy
-      \clubpenalty4000
-      \@clubpenalty \clubpenalty
-      \widowpenalty4000%
-      \sfcode`\.\@m
-     }
-     {\def\@noitemerr
-       {\@latex@warning{Empty `thebibliography' environment}}%
-      \endlist}
+\@ifpackageloaded{biblatex}{%
+
+  \defbibheading{bibliography}[\bibname]{%
+    \singlespacing
+    \capitulosumario{#1}%
+  }
+  \AtBeginBibliography{%
+    \singlespacing
+    \sloppy
+    \clubpenalty4000
+    \widowpenalty4000
+    \sfcode`\.=\@m
+  }
+
+  % Format URLs and access dates according to ABNT-like labels
+  % Format DOI, URLs and access dates: normal font, with Portuguese labels
+  \urlstyle{same} % print \url in the surrounding font
+  \DeclareFieldFormat{doi}{DOI\addcolon\space\href{https://doi.org/#1}{\textnormal{#1}}}
+  \DeclareFieldFormat{url}{Dispon\'{{\i}}vel em\addcolon\space\href{#1}{\textnormal{#1}}}
+
+  % Print urldate content as-is (no label); label inserted by the macros below.
+  \DeclareFieldFormat{urldate}{\textnormal{#1}}
+
+  % Use Portuguese abbreviated month names for \printurldate
+  \DefineBibliographyExtras{portuguese}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+  \DefineBibliographyExtras{brazil}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+
+  % Print DOI (on its own block), then eprint, then URL and access date each on their own block
+  \renewbibmacro*{doi+eprint+url}{%
+    \iffieldundef{doi}{}{% if DOI present, print on its own block
+      \newunit\newblock
+      \printfield{doi}%
+    }%
+    % keep eprint handling from the style if present
+    \usebibmacro{eprint}%
+    % now print URL and access date on separate lines/blocks
+    \iffieldundef{url}{}{% if URL present
+      \newunit\newblock
+      \printfield{url}%
+    }%
+    \iffieldundef{urlday}{}{% if access date present (parsed as urlday/urlmonth/urlyear)
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+  % Also ensure the standard url+urldate macro prints the access date
+  \renewbibmacro*{url+urldate}{%
+    \printfield{url}%
+    \iffieldundef{urlday}{}{%
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+}{}
 \makeatother
 
+% ---------------------------
+% Lombada descendente (spine) helper
+% ---------------------------
+% Usage: \lombada[<width>]
+% Produz uma lombada rotacionada -90° (descendente) mostrando em ordem
+% vertical: `\abrev`, `\titulo`, `\ano` (uma por linha). O texto é
+% centralizado na lombada e o comando aceita largura opcional.
+\providecommand{\lombada}[1][2.8cm]{%
+  \begin{center}
+    \setlength{\fboxsep}{6pt}% padding inside frame
+    \fbox{%
+      \begin{minipage}{#1}% narrow vertical box (spine width)
+        \centering
+        % rotate the textual block -90 degrees so it reads top->bottom
+        \rotatebox{-90}{%
+          \begin{minipage}{0.9\textheight}% rotated block height
+            \centering\small
+            % three lines in sequence (descendente)
+            	\textbf{\abrev}\\[0.8em]
+            	\textbf{\titulo}\\[0.8em]
+              \textbf{\ano}
+          \end{minipage}%
+        }%
+      \end{minipage}%
+    }%
+  \end{center}
+}

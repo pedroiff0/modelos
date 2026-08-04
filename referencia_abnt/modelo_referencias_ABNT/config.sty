@@ -6,15 +6,16 @@
 % 1. CONFIGURAÇÕES GERAIS, IDIOMA E FONTES
 %-------------------------------------------------------------------
 \usepackage[T1]{fontenc}
-\usepackage[portuguese]{babel}
+\usepackage[brazilian]{babel}
 \usepackage{indentfirst}
 \usepackage{microtype} % <-- ADICIONADO: Melhora a justificação e reduz avisos.
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault} % Torna a fonte sem serifa a padrão
+%\usepackage{helvet}
+\usepackage{times} % Fonte Times New Roman
+% \renewcommand{\familydefault}{\sfdefault} % Torna a fonte sem serifa a padrão
 %-------------------------------------------------------------------
 % 2. GEOMETRIA DA PÁGINA E LAYOUT DE COLUNAS
 %-------------------------------------------------------------------
-\usepackage[a4paper, left=2cm, right=2cm, top=2cm, bottom=2cm, headheight=15pt]{geometry}
+\usepackage[a4paper, left=3cm, right=2cm, top=3cm, bottom=2cm, headheight=12pt]{geometry}
 
 %-------------------------------------------------------------------
 % 3. FORMATAÇÃO DE PARÁGRAFOS E ESPAÇAMENTOS
@@ -24,7 +25,95 @@
 \onehalfspacing
 \raggedbottom % <-- ADICIONADO: Evita espaçamento vertical irregular entre páginas.
 
-\usepackage[alf,abnt-emphasize=bf]{abntex2cite} 
+\usepackage[hidelinks,unicode=true,hyperindex=true,pdfa=false]{hyperref}
+\pdfstringdefDisableCommands{%
+  \let\MakeTextUppercase\relax
+  \let\MakeUppercase\relax
+}
+\usepackage{caption} % Configurações de legendas
+\usepackage{hypcap} % Para corrigir links de figuras e tabelas
+\usepackage{url} % Para formatação de URLs
+\hypersetup{hidelinks,colorlinks=false,breaklinks=true,urlcolor=ocre,bookmarksopen=false,pdftitle={ReferenciasABNT},pdfauthor={IFF-BJI}}
+
+\usepackage[backend=biber, 
+            natbib=true, 
+            sortcites, 
+            sorting=nyt, 
+            doi=true, 
+            url=true, 
+            eprint=true, 
+            style=abnt
+            ]{biblatex}
+\usepackage{csquotes}
+\addbibresource{referencias.bib}
+
+\makeatletter
+\@ifpackageloaded{biblatex}{%
+
+  \defbibheading{bibliography}[\bibname]{%
+    \singlespacing
+    \begin{center}
+      \textbf{\MakeUppercase{#1}}
+      %\vspace{\baselineskip}
+    \end{center}
+  }
+  \AtBeginBibliography{%
+    \singlespacing
+    \sloppy
+    \clubpenalty4000
+    \widowpenalty4000
+    \sfcode`\.=\@m
+  }
+
+  % Format URLs and access dates according to ABNT-like labels
+  % Format DOI, URLs and access dates: normal font, with Portuguese labels
+  \urlstyle{same} % print \url in the surrounding font
+  \DeclareFieldFormat{doi}{DOI\addcolon\space\href{https://doi.org/#1}{\textnormal{#1}}}
+  \DeclareFieldFormat{url}{Dispon\'{{\i}}vel em\addcolon\space\href{#1}{\textnormal{#1}}}
+
+  % Print urldate content as-is (no label); label inserted by the macros below.
+  \DeclareFieldFormat{urldate}{\textnormal{#1}}
+
+  % Use Portuguese abbreviated month names for \printurldate
+  \DefineBibliographyExtras{portuguese}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+  \DefineBibliographyExtras{brazilian}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+
+  % Print DOI (on its own block), then eprint, then URL and access date each on their own block
+  \renewbibmacro*{doi+eprint+url}{%
+    \iffieldundef{doi}{}{% if DOI present, print on its own block
+      \newunit\newblock
+      \printfield{doi}%
+    }%
+    % keep eprint handling from the style if present
+    \usebibmacro{eprint}%
+    % now print URL and access date on separate lines/blocks
+    \iffieldundef{url}{}{% if URL present
+      \newunit\newblock
+      \printfield{url}%
+    }%
+    \iffieldundef{urlday}{}{% if access date present (parsed as urlday/urlmonth/urlyear)
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+  % Also ensure the standard url+urldate macro prints the access date
+  \renewbibmacro*{url+urldate}{%
+    \printfield{url}%
+    \iffieldundef{urlday}{}{%
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+}{}
+\makeatother
 
 %-------------------------------------------------------------------
 % 8. PACOTES UTILITÁRIOS

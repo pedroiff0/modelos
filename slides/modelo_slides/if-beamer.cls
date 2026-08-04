@@ -17,14 +17,14 @@
 \ProvidesClass{if-beamer}[10/09/2018, v1.0.1]
 
 \PassOptionsToPackage{svgnames}{xcolor}
-\LoadClass[aspectratio=169, compress, 8pt]{beamer}
+\LoadClass[aspectratio=169, compress, 10pt]{beamer}
 
 % --------------------------------------------------- %
 %                       Packages  	                  %
 % --------------------------------------------------- %
 \usepackage[brazilian]{babel}
 \selectlanguage{brazilian}   % muda o idioma para português
-% \usepackage[utf8]{inputenc}
+%\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 % \usepackage{t1enc}
 % \usepackage{helvet}
@@ -44,10 +44,101 @@
 \tcbuselibrary{skins}
 \usepackage{ragged2e}
 \usepackage{courier}
+\usepackage{setspace}
+\usepackage{fancyvrb}
 \usepackage{bookmark}
 \usepackage{amsfonts}
-% Adiciona suporte a citações no estilo ABNT
-\usepackage[alf,abnt-emphasize=bf]{abntex2cite}
+\usepackage{enumitem} % Para personalizar listas
+\usepackage{environ} % Para criar ambientes personalizados
+\usepackage{etoolbox} % Para personalizar comandos
+\usepackage{siunitx} % Para formatação de unidades e números
+\usepackage{xstring} % Para manipulação de strings (útil para formatação de títulos)
+\usepackage{textcase} % Para controle de caixa em títulos
+
+\def\figuracaminho{figuras/}
+\usepackage{hypcap} % Para corrigir links de figuras e tabelas
+% PERF: bookmark removido — carrega e indexa todos os bookmarks do PDF em
+%       memória durante a compilação, redundante com hyperref moderno e
+%       custoso no Overleaf. Reative se precisar de bookmarks coloridos:
+%       \usepackage{bookmark}
+\usepackage{url} % Para formatação de URLs
+\hypersetup{hidelinks,colorlinks=false,breaklinks=true,urlcolor=ocre,bookmarksopen=false,pdftitle={ApostilaCalc},pdfauthor={IFF-BJI}}
+
+\usepackage[backend=biber, 
+            natbib=true, 
+            sortcites, 
+            sorting=nyt, 
+            doi=true, 
+            url=true, 
+            eprint=true, 
+            style=abnt
+            ]{biblatex}
+\usepackage{csquotes}
+\addbibresource{referencias.bib}
+
+\makeatletter
+\@ifpackageloaded{biblatex}{%
+
+  \defbibheading{bibliography}[\bibname]{%
+    \begin{center}{\MakeUppercase{#1}}\end{center}%
+  }
+  \AtBeginBibliography{%
+    \sloppy
+    \clubpenalty4000
+    \widowpenalty4000
+    \sfcode`\.=\@m
+  }
+
+  % Format URLs and access dates according to ABNT-like labels
+  % Format DOI, URLs and access dates: normal font, with Portuguese labels
+  \urlstyle{same} % print \url in the surrounding font
+  \DeclareFieldFormat{doi}{DOI\addcolon\space\href{https://doi.org/#1}{\textnormal{#1}}}
+  \DeclareFieldFormat{url}{Dispon\'{{\i}}vel em\addcolon\space\href{#1}{\textnormal{#1}}}
+
+  % Print urldate content as-is (no label); label inserted by the macros below.
+  \DeclareFieldFormat{urldate}{\textnormal{#1}}
+
+  % Use Portuguese abbreviated month names for \printurldate
+  \DefineBibliographyExtras{portuguese}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+  \DefineBibliographyExtras{brazilian}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+
+  % Print DOI (on its own block), then eprint, then URL and access date each on their own block
+  \renewbibmacro*{doi+eprint+url}{%
+    \iffieldundef{doi}{}{% if DOI present, print on its own block
+      \newunit\newblock
+      \printfield{doi}%
+    }%
+    % keep eprint handling from the style if present
+    \usebibmacro{eprint}%
+    % now print URL and access date on separate lines/blocks
+    \iffieldundef{url}{}{% if URL present
+      \newunit\newblock
+      \printfield{url}%
+    }%
+    \iffieldundef{urlday}{}{% if access date present (parsed as urlday/urlmonth/urlyear)
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+  % Also ensure the standard url+urldate macro prints the access date
+  \renewbibmacro*{url+urldate}{%
+    \printfield{url}%
+    \iffieldundef{urlday}{}{%
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+}{}
+\makeatother
+
 
 \captionsetup{labelfont=bf,labelsep=colon}
 \renewcommand{\figurename}{Figura}
@@ -129,15 +220,15 @@
 \colorlet{chipColor}{mainColor1}
 
 % Sections colors
-\colorlet{sectionColor}{cadmiumgreen}
+\colorlet{sectionColor}{black}
 \colorlet{subsectionColor}{black}   
 
 % Footline colors
-\colorlet{authorFootlineColor}{cadmiumgreen}
-\colorlet{instituteFootlineColor}{cadmiumgreen}
+\colorlet{authorFootlineColor}{black}
+\colorlet{instituteFootlineColor}{black}
 \colorlet{titleFootlineColor}{black}
-\colorlet{pageFootlineColor}{cadmiumgreen}
-\colorlet{dateFootlineColor}{cadmiumgreen}
+\colorlet{pageFootlineColor}{black}
+\colorlet{dateFootlineColor}{black}
 
 % Block colors
 \colorlet{normalTitleBlockColor}{mainColor1}
@@ -208,7 +299,7 @@
 
 \useinnertheme{default}
 \setbeamercolor{item projected}{bg=chipColor,fg=chipTextColor}
-\beamer@compresstrue
+%\beamer@compresstrue
 \defbeamertemplate*{headline}{smoothbars theme}{%
   \begin{beamercolorbox}[ht=1.825ex,dp=2.750ex]{section in head/foot}
   \insertnavigation{\paperwidth}
@@ -545,7 +636,6 @@
     showtabs=false,                  
     tabsize=1
 }
-\lstset{style=mystyle}
 
 
 % \lstset
@@ -562,3 +652,811 @@
 %   {8}{{{\color{CodeOrange}8}}}1
 %   {9}{{{\color{CodeOrange}9}}}1
 % }
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usepackage{graphicx} % Figuras básicas
+\usepackage{float} % Posicionamento preciso
+\usepackage{caption}
+\usepackage{subcaption} % Subfiguras
+\usepackage{booktabs} % Tabelas profissionais
+\usepackage{tabularx} % Para tabelas com largura ajustável
+\usepackage{listings} % Inserção de código e algoritmos
+\usepackage{listingsutf8}
+% PERF: tikz removido do carregamento incondicional — é o pacote mais pesado
+%       do conjunto (~1-2 s só para inicializar as bibliotecas de path/shapes).
+%       Reative somente nos arquivos .tex que realmente desenham diagramas TikZ:
+%       \usepackage{tikz}
+\usepackage{enumitem} % Para personalizar listas
+\usepackage{environ} % Para criar ambientes personalizados
+\usepackage{etoolbox} % Para personalizar comandos
+\usepackage{siunitx} % Para formatação de unidades e números
+\usepackage{xstring} % Para manipulação de strings (útil para formatação de títulos)
+\usepackage{textcase} % Para controle de caixa em títulos
+\usepackage{xcolor} % Para cores personalizadas (opcional, para destaques)
+\definecolor{ocre}{RGB}{29,152,66} 
+\definecolor{chapterhead}{RGB}{14,69,31}
+\colorlet{CHAPTERHEAD}{chapterhead}
+% tocloft is for article/report-style ToC and defines \l@section etc.,
+% which are not available in Beamer. Commented out to avoid fatal errors.
+% \usepackage[titles]{tocloft}
+
+% banco de dados para listas ordenadas (substituído: usa arquivos auxiliares)
+% caixa temporária segura para medições de largura ao inserir elementos
+\newsavebox{\inserirbox}
+% largura do último elemento inserido (usada por \fonte para alinhar)
+\newlength{\lastinserirwidth}
+\setlength{\lastinserirwidth}{0pt}
+
+\newcommand{\fonte}[1]{%
+  \par\addvspace{0.5em}%
+  % Se houver uma largura do último elemento, alinhar "Fonte:" à esquerda desse elemento
+  \ifdim\lastinserirwidth>0pt
+    \noindent\makebox[\linewidth][c]{\makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #1}}%
+    % reset
+    \setlength{\lastinserirwidth}{0pt}%
+  \else
+    {\setstretch{1}\noindent\fontsize{10}{12}\selectfont Fonte: #1\par}%
+  \fi
+}
+
+\captionsetup{
+  justification=centering,
+  labelsep=endash,
+  labelfont=bf
+}
+
+% Captions: fonte 10pt e espaçamento simples
+\DeclareCaptionFont{capfont}{\setstretch{1}\fontsize{10}{12}\selectfont}
+\captionsetup{font=capfont}
+
+\newfloat{quadro}{htbp}{loq}
+\floatname{quadro}{Quadro}
+\newfloat{grafico}{htbp}{lgr}
+\floatname{grafico}{Gráfico}
+\newfloat{fluxograma}{htbp}{lfl}
+\floatname{fluxograma}{Fluxograma}
+\newfloat{pseudocodigo}{htbp}{lop}
+\newfloat{saida}{htbp}{loo}
+\floatname{pseudocodigo}{Pseudocódigo}
+\floatname{saida}{Saída}
+\newfloat{algoritmo}{htbp}{loa}
+\floatname{algoritmo}{Algoritmo}
+\floatstyle{plaintop}
+\restylefloat{quadro}
+\restylefloat{grafico}
+\restylefloat{algoritmo}
+\restylefloat{fluxograma}
+\restylefloat{pseudocodigo}
+\restylefloat{saida}
+
+% ----------------------------------------
+% D.2 — Estilos de listings (Pseudo, output, saidaoutput)
+% ----------------------------------------
+
+\lstdefinelanguage{Pseudo}{
+  keywords={Entrada,Enquanto,FimEnquanto,Retorna,Se,Entao,Senão,Para,FimPara},
+  sensitive=false,
+  morecomment=[l]{//},
+  morestring=[b]"%
+}
+
+\lstdefinelanguage{output}{
+  keywords={Entrada,Variaveis,Saida},
+  sensitive=true,
+  morecomment=[l]{//},
+  morestring=[b]"%
+}
+
+\lstdefinelanguage{Python}{
+  sensitive=false,
+  morecomment=[l]{//},
+  morestring=[b]"%
+}
+
+\lstdefinestyle{saidaoutput}{%
+  basicstyle=\ttfamily\scriptsize,% 
+  columns=fixed,% 
+  keepspaces=true,% 
+  showstringspaces=false,
+  breaklines=true,% 
+  breakatwhitespace=true,% 
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\ },% 
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{gray!6},
+  numbers=none,
+  xleftmargin=0pt,
+  linewidth=\linewidth,% 
+  aboveskip=0pt,
+  belowskip=0pt,
+  upquote=true% 
+}
+
+\lstdefinestyle{saidaoutputsmall}{%
+  basicstyle=\ttfamily\scriptsize,%
+  columns=fullflexible,%
+  keepspaces=true,%
+  showstringspaces=false,
+  breaklines=true,% 
+  breakatwhitespace=true,% 
+  breakindent=0pt,% 
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\ },% 
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{gray!6},
+  numbers=none,
+  xleftmargin=0pt,
+  xrightmargin=0pt,
+  linewidth=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax,% 
+  aboveskip=0pt,
+  belowskip=0pt,
+  upquote=true%
+}
+
+% ----------------------------------------
+% D.3 — Comandos de inserção (\inserirfigura, \inserirtabela, ...)
+% ----------------------------------------
+
+% \inserirtabela{Título da tabela}{tab:rotulo}{%
+%   \begin{tabular}{c|c}
+%     \hline
+%     Coluna 1 & Coluna 2 \\
+%     \hline
+%     Dado 1 & Dado 2 \\
+%     \hline
+%   \end{tabular}
+% }{\cite{roteiro}}
+
+\newcommand{\inserirtabela}[4]{%
+  \begin{table}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    % colocar a tabela dentro de uma caixa para medir largura e alinhar a fonte à esquerda dessa caixa
+    \sbox{\inserirbox}{#3}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{table}
+}
+
+% \inserirfigura{width=0.5\textwidth}{montagem.png}{Exemplo de montagem de figura.}{\cite{autoria}}{fig:montagem}
+
+\newcommand{\inserirfigura}[5][]{%
+  \begin{figure}[H]
+    \centering
+    \caption{#3}
+    \label{#5}
+    % guardar a figura numa caixa para obter sua largura e alinhar a fonte à esquerda dessa figura
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho #2}}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{figure}
+}
+
+% Helper para inserir fluxogramas (mesmo estilo de \inserirfigura)
+\newcommand{\inserirfluxograma}[5][]{%
+  \begin{fluxograma}[H]
+    \centering
+    \caption{#3}
+    \label{#5}
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho #2}}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{fluxograma}
+}
+
+% \inserirgrafico{width=0.5\textwidth}{montagem.png}{Exemplo de montagem de figura.}{\cite{autoria}}{fig:montagem}
+
+\newcommand{\inserirgrafico}[5][]{%
+  \begin{grafico}[H]
+    \centering
+    \caption{#3}
+    \label{#5}
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho #2}}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{grafico}
+}
+
+% \inserirquadro{Título do quadro}{quad:rotulo}{%
+%   \begin{tabular}{|c|c|}
+%     \hline
+%     Coluna 1 & Coluna 2 \\
+%     \hline
+%     Dado 1 & Dado 2 \\
+%     \hline
+%   \end{tabular}
+% }{\cite{autoria}}
+
+\newcommand{\inserirquadro}[4]{%
+  \begin{quadro}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    \sbox{\inserirbox}{#3}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{quadro}
+}
+
+\newcommand{\inserirelementografico}[6][]{%
+  \begin{#2}[H]
+    \centering
+    \caption{#4}
+    \label{#6}
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho #3}}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{#2}
+}
+
+% Nota de rodapé (atalho)
+\newcommand{\notarodape}[1]{\footnote{\setstretch{1}\fontsize{10}{12}\selectfont #1}}
+
+% ----------------------------------------
+% D.4 — Ambientes de código anotado (algoritmoenv, pseudocodenv, saidaenv)
+% ----------------------------------------
+
+% Listings configuration: UTF-8, Portuguese accents, non-italic comments
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  showstringspaces=false,
+  % inputencoding=utf8,
+  extendedchars=true,
+  commentstyle=\ttfamily\color{gray},
+  keywordstyle=\color{blue}\bfseries,    % keywords bold blue
+  stringstyle=\color{orange},
+  captionpos=t,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=6pt,
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{black!60},
+  backgroundcolor=\color{gray!2},
+  tabsize=2,
+  morecomment=[l][\color{gray}]{\#},
+  literate={á}{{\'a}}1 {Á}{{\'A}}1
+           {é}{{\'e}}1 {É}{{\'E}}1
+           {í}{{\'i}}1 {Í}{{\'I}}1
+           {ó}{{\'o}}1 {Ó}{{\'O}}1
+           {ú}{{\'u}}1 {Ú}{{\'U}}1
+           {ã}{{\~a}}1 {Ã}{{\~A}}1
+           {õ}{{\~o}}1 {Õ}{{\~O}}1
+           {â}{{\^a}}1 {Â}{{\^A}}1
+           {ê}{{\^e}}1 {Ê}{{\^E}}1
+           {ô}{{\^o}}1 {Ô}{{\^O}}1
+           {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+
+% Ambientes que capturam blocos verbatim (lstlisting, etc.)
+% Uso: \begin{algoritmoenv}{Título}{rotulo} ... \end{algoritmoenv}
+\newenvironment{algoritmoenv}[2]{%
+  \refstepcounter{algoritmo}%
+  \par\begin{center}{\setstretch{1}\fontsize{10}{12}\selectfont\textbf{Algoritmo} \thealgoritmo\ -- #1 }\end{center}\label{#2}
+  \begin{center}\begin{minipage}{\linewidth}%
+    \setlength{\lastinserirwidth}{\linewidth}%
+  \lstset{aboveskip=0pt,belowskip=0pt}%
+}{%
+  \end{minipage}\end{center}%
+  \setlength{\lastinserirwidth}{\linewidth}%
+}
+
+% Pseudocódigo: \begin{pseudocodenv}{Título}{rotulo} ... \end{pseudocodenv}
+\newenvironment{pseudocodenv}[2]{%
+  \refstepcounter{pseudocodigo}%
+  \par\begin{center}{\setstretch{1}\fontsize{10}{12}\selectfont\textbf{Pseudocódigo} \thepseudocodigo\ -- #1 }\end{center}\label{#2}\par
+  \begin{center}\begin{minipage}{\linewidth}%
+    \setlength{\lastinserirwidth}{\linewidth}%
+  \lstset{aboveskip=0pt,belowskip=0pt}%
+}{%
+  \end{minipage}\end{center}%
+  \setlength{\lastinserirwidth}{\linewidth}%
+}
+
+% Saída: \begin{saidaenv}{Título}{rotulo} ... \end{saidaenv}
+\newenvironment{saidaenv}[2]{%
+  \refstepcounter{saida}%
+  \par\begin{center}{\setstretch{1}\fontsize{10}{12}\selectfont\textbf{Saída} \thesaida\ -- #1 }\end{center}\label{#2}
+  \begin{center}\begin{minipage}{\linewidth}%
+    \setlength{\lastinserirwidth}{\linewidth}%
+  \lstset{aboveskip=0pt,belowskip=0pt}%
+}{%
+  \end{minipage}\end{center}%
+  \setlength{\lastinserirwidth}{\linewidth}%
+}
+
+% ----------------------------------------
+% D.5 — Captions avulsos (\algoritmocaption, \pseudocodocaption, \saidacaption)
+% ----------------------------------------
+
+% Simples para reutilizar \begin{lstlisting} e adicionar
+% título rotulado acima e fonte abaixo do bloco de código.
+% Uso:
+%   \algoritmocaption{Título do algoritmo}{alg:rotulo}
+%   \begin{lstlisting}[language=Python]
+%   ... código ...
+%   \end{lstlisting}
+%   \algfonte{Elaboração própria}
+\newcommand{\algoritmocaption}[2]{%
+  \refstepcounter{algoritmo}% 
+  \par\begin{center}\textbf{Algoritmo} \thealgoritmo\ -- #1 \end{center}\label{#2}\par
+}
+
+% Helper de pseudocódigo:
+% Uso:
+%  \pseudocodocaption{Título do pseudocódigo}{lst:rotulo}
+%  \begin{lstlisting}[language=Pseudo]
+%  ... código em texto ...
+%  \end{lstlisting}
+\providecommand{\pseudocodocaption}[2]{%
+  \refstepcounter{pseudocodigo}%
+  % \Pseudocodigos
+  \par\begin{center}\textbf{Pseudocódigo} \thepseudocodigo\ -- #1 \end{center}\label{#2}\par
+}
+
+\providecommand{\saidacaption}[2]{%
+  \refstepcounter{saida}% 
+  % \Saidas
+  \par\begin{center}\textbf{Saída} \thesaida\ -- #1 \end{center}\label{#2}\par
+}
+
+% Alíneas e subalíneas (estilo ABNT)
+% - alíneas: a), b), c) com recuo pendente e pequeno espaço entre rótulo e texto
+% - subalíneas: traço (-) alinhado como nível interno
+\newlist{alineas}{enumerate}{1}
+\setlist[alineas]{
+  label=\alph*),
+  ref=\alph*),
+  % queremos que a letra indicativa fique recuada em relação à margem esquerda
+  % e que o texto comece exatamente a 1.25cm. Para isso usamos `labelindent`
+  % para recuar o rótulo e calculamos `labelwidth` como o espaço restante.
+  labelindent=1.25cm,% rótulo começa onde o parágrafo inicia (parindent)
+  % usar o espaço interpala literal da fonte (um espaço entre palavras)
+  labelsep=\fontdimen2\font,
+  labelwidth=1.25em,% largura da caixa do rótulo (suficiente para "a)")
+  leftmargin=\dimexpr1.25cm+1.25em+\fontdimen2\font\relax,% início do texto: labelindent+labelwidth+labelsep
+  itemsep=0pt,
+  topsep=0pt,
+  parsep=0pt,
+  partopsep=0pt,
+  align=left,
+  font=\normalfont
+}
+
+\newlist{subalineas}{itemize}{1}
+\setlist[subalineas]{
+  label=--, % travessão (em-dash)
+  ref=--,
+  % posicionar o travessão exatamente abaixo da primeira letra da alínea (1.25cm)
+  labelindent=0cm,% desloca a caixa do rótulo para 1.25cm da margem
+  labelwidth=1.25em,% largura da caixa do rótulo (suficiente para o travessão)
+  % usar um único espaço literal entre o rótulo e o texto
+  labelsep=\fontdimen2\font,% um espaço entre travessão e início do texto da subalínea
+  leftmargin=\dimexpr1.25em+\fontdimen2\font\relax,% início do texto: labelwidth+labelsep
+  itemsep=0pt,
+  topsep=0pt,
+  parsep=0pt,
+  partopsep=0pt,
+  align=left,
+  font=\normalfont
+}
+
+% Subsubalíneas (nível adicional)
+% - mesmo estilo das alíneas e subalíneas; símbolo diferente e recuo adequado
+\newlist{subsubalineas}{itemize}{1}
+\setlist[subsubalineas]{
+  label=\textbullet, % marcador tipo bullet
+  ref=\textbullet,
+  % pequeno deslocamento para diferenciar do nível de subalíneas
+  labelindent=0.5em,
+  labelwidth=1.25em,
+  % usar um único espaço literal entre o marcador e o texto
+  labelsep=\fontdimen2\font,
+  leftmargin=\dimexpr1.25em+\fontdimen2\font\relax, % começa um pouco mais à direita que subalíneas
+  itemsep=0pt,
+  topsep=0pt,
+  parsep=0pt,
+  partopsep=0pt,
+  align=left,
+  font=\normalfont
+}
+
+
+\usepackage{amsmath,amsfonts,amssymb,amsthm} 
+
+\newcommand{\intoo}[2]{\mathopen{]}#1\,;#2\mathclose{[}}
+\newcommand{\ud}{\mathop{\mathrm{{}d}}\mathopen{}}
+\newcommand{\intff}[2]{\mathopen{[}#1\,;#2\mathclose{]}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\newtheorem{notation}{Notação}[section]
+
+\makeatletter
+\newtheoremstyle{ocrenumbox}% 
+{0pt}% 
+{0pt}% 
+{\normalfont}% 
+{}% 
+{\small\bf\sffamily\color{ocre}}% 
+{\;}% 
+{0.25em}% 
+{\small\sffamily\color{ocre}\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries\color{black}---\nobreakspace#3.}\par\smallskip} % 
+
+\newtheoremstyle{blacknumex}% 
+{5pt}% 
+{5pt}% 
+{\normalfont}% 
+{} % 
+{\small\bf\sffamily}% 
+{\;}% 
+{0.25em}% 
+{\small\sffamily{\tiny\ensuremath{\blacksquare}}\nobreakspace\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries---\nobreakspace#3.}\par\smallskip}% 
+
+\newtheoremstyle{blacknumbox} % 
+{0pt}% 
+{0pt}% 
+{\normalfont}% 
+{}% 
+{\small\bf\sffamily}% 
+{\;}% 
+{0.25em}% 
+{\small\sffamily\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries---\nobreakspace#3.}\par\smallskip}% 
+
+\newtheoremstyle{ocrenum}% 
+{5pt}% 
+{5pt}% 
+{\normalfont}%
+{}% 
+{\small\bf\sffamily\color{ocre}}% 
+{\;}% 
+{0.25em}%
+{\small\sffamily\color{ocre}\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries\color{black}---\nobreakspace#3.}\par\smallskip} %
+\newtheoremstyle{rednum}% 
+{5pt}% 
+{5pt}% 
+{\normalfont}%
+{}% 
+{\small\bf\sffamily\color{red}}% 
+{\;}% 
+{0.25em}%
+{\small\sffamily\color{red}\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries\color{black}---\nobreakspace#3.}\par\smallskip} %
+\makeatother
+
+% Theorem-like declarations with targeted heading colors
+\theoremstyle{blacknumbox}
+\newtheorem{theoremeT}{Teorema}[section]
+
+% Exercises keep the 'ocre' (green) heading
+\theoremstyle{ocrenumbox}
+\newtheorem{exerciseT}{Exercício}[section]
+
+% Examples in neutral (black) style
+\theoremstyle{blacknumex}
+
+% Respostas use red headings
+\theoremstyle{rednum}
+\newtheorem{respostaT}{Resposta}[section]
+
+\theoremstyle{blacknumbox}
+\newtheorem{vocabulary}{Vocabulário}[section]
+\newtheorem{definitionT}{Definição}[section]
+\newtheorem{observationT}{Observação}[section]
+% Ensure these use black headings (not green)
+\theoremstyle{blacknumbox}
+\newtheorem{proposition}{Proposição}[section]
+\newtheorem{axiomT}{Axioma}[section]
+\newtheorem{lemmaT}{Lema}[section]
+\newtheorem{conjectureT}{Conjectura}[section]
+
+
+\RequirePackage[framemethod=default]{mdframed} 
+
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{tBox}
+
+% Problem box: same background but no border (linewidth=0pt)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=gray!6,linewidth=0pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{problemBox}
+
+% Problem box (bordered, white background)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=white,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{problemBoxBorder}
+
+% Exercise boxes: bordered white and borderless gray
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=white,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{exerciseBoxBorder}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=gray!6,linewidth=0pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{exerciseBoxNoBorder}
+
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{eBox}
+
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{dBox} 
+
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{cBox}
+
+% Distinct boxes for theorem-like environments (sober, professional)
+% Unified sober boxes (thin black border, gray background)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{theoBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{lemmaBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{axiomBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=3pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=6pt,innerbottommargin=6pt]{exampleBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{corolBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{propBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{conjBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=green!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{demoBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=3pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=6pt,innerbottommargin=6pt]{defBox}
+% Attention / Important keep distinct backgrounds
+% set 'Atenção' to yellow and 'Importante' to red (sober tones)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=yellow!20,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{atencaoBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=red!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{importanteBox}
+\newenvironment{atencao}{%
+	\begin{atencaoBox}%
+	\noindent\textbf{Atenção}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{atencaoBox}%
+}
+
+\newenvironment{importante}{%
+	\begin{importanteBox}%
+	\noindent\textbf{Importante}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{importanteBox}%
+}
+
+\newenvironment{axioma}[1]{%
+	\begin{axiomBox}%
+	\refstepcounter{axiomT}%
+	\noindent\textbf{Axioma \theaxiomT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{axiomBox}%
+}
+\newenvironment{lema}[1]{%
+	\begin{lemmaBox}%
+	\refstepcounter{lemmaT}%
+	\noindent\textbf{Lema \thelemmaT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{lemmaBox}%
+}
+\newenvironment{proposicao}[1]{%
+	\begin{propBox}%
+	\refstepcounter{proposition}%
+	\noindent\textbf{Proposição \theproposition\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{propBox}%
+}
+\newenvironment{conjectura}[1]{%
+	\begin{tBox}%
+	\refstepcounter{conjectureT}%
+	\noindent\textbf{Conjectura \theconjectureT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{tBox}%
+}
+
+\newenvironment{definicao}[1]{%
+	\begin{defBox}%
+	\refstepcounter{definitionT}%
+	\noindent\textbf{Definição \thedefinitionT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{defBox}%
+}
+
+% --- Activity list box and problem linking helpers ---
+% Box for activity lists (gray background, header only)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=gray!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{listaAtBox}
+
+% listaatividade (singular) and listatividades (plural alias)
+\newenvironment{listaatividade}[1]{%
+	\begin{listaAtBox}%
+	\noindent\textbf{#1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{listaAtBox}%
+}
+\newenvironment{listatividades}[1]{% alias
+	\begin{listaAtBox}%
+	\noindent\textbf{#1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{listaAtBox}%
+}
+
+% Problema <-> Resposta linking: store a problem label before the environment
+\providecommand{\nexproblemlabel}{}
+\newcommand{\problemlabellink}[1]{%
+	\gdef\nexproblemlabel{#1}%
+	\StrSubstitute{#1}{:}{-}[\@tmpa]%
+	\StrSubstitute{\@tmpa}{.}{-}[\@tmpb]%
+	\gdef\nexproblemsanitized{\@tmpb}%
+}
+
+% Desafio: independent label/counter and linking helpers
+\providecommand{\nexdesafiolabel}{}
+\newcounter{desafio}[section]
+\renewcommand{\thedesafio}{\envprefixSection.\arabic{desafio}}
+\newcommand{\desafiolabellink}[1]{%
+	\gdef\nexdesafiolabel{#1}%
+	\StrSubstitute{#1}{:}{-}[\@tmpa]%
+	\StrSubstitute{\@tmpa}{.}{-}[\@tmpb]%
+	\gdef\nexdesafiosanitized{\@tmpb}%
+}
+
+% Redefine problem environment to include label and a link to the corresponding answer (ans:<label>)
+% Accept an optional title argument in square brackets (LaTeX theorem style)
+\renewenvironment{problem}[1][]{% optional argument
+	\begin{problemBox}%
+	\refstepcounter{problem}%
+	\ifx\nexproblemlabel\@empty\else\phantomsection\label{\nexproblemlabel}\fi%
+	\noindent\textbf{Problema \theproblem\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nexproblemlabel\@empty\else\hfill\hyperref[ans:\nexproblemlabel]{\(\square\)}\gdef\nexproblemlabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{problemBox}%
+}
+
+% Bordered problem environment (white background, visible border)
+\newenvironment{problemBorder}[1][]{%
+	\begin{problemBoxBorder}%
+	\refstepcounter{problem}%
+	\ifx\nexproblemlabel\@empty\else\phantomsection\label{\nexproblemlabel}\fi%
+	\noindent\textbf{Problema \theproblem\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nexproblemlabel\@empty\else\hfill\hyperref[ans:\nexproblemlabel]{\(\square\)}\gdef\nexproblemlabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{problemBoxBorder}%
+}
+
+% Desafio (alias to problem) and bordered variant
+\newenvironment{desafio}[1][]{%
+	\begin{problemBox}%
+	\refstepcounter{desafio}%
+	\ifx\nexdesafiolabel\@empty\else\phantomsection\label{\nexdesafiolabel}\fi%
+	\noindent\textbf{Desafio \thedesafio\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nexdesafiolabel\@empty\else\hfill\hyperref[ans:\nexdesafiolabel]{\(\square\)}\gdef\nexdesafiolabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{problemBox}%
+}
+
+\newenvironment{desafioBorder}[1][]{%
+	\begin{problemBoxBorder}%
+	\refstepcounter{desafio}%
+	\ifx\nexdesafiolabel\@empty\else\phantomsection\label{\nexdesafiolabel}\fi%
+	\noindent\textbf{Desafio \thedesafio\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nexdesafiolabel\@empty\else\hfill\hyperref[ans:\nexdesafiolabel]{\(\square\)}\gdef\nexdesafiolabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{problemBoxBorder}%
+}
+
+\newenvironment{teorema}[1]{%
+    \begin{theoBox}%
+    \refstepcounter{theoremeT}%
+    \noindent\textbf{Teorema \thetheoremeT\ #1}\par\smallskip\ignorespaces
+}{%
+    \par\smallskip\end{theoBox}%
+}
+% Exercise environment: uses the exerciseT counter and allows linking via \exerciselabellink
+% Exercise: default is no-border gray box (matching problem style)
+\newenvironment{exercise}[1][]{%
+	\begin{exerciseBoxNoBorder}%
+	\refstepcounter{exerciseT}%
+	\ifx\nextexerciselabel\@empty\else\phantomsection\label{\nextexerciselabel}\fi%
+	\noindent\textbf{Exercício \theexerciseT\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nextexerciselabel\@empty\else\hfill\hyperref[ans:\nextexerciselabel]{\(\square\)}\gdef\nextexerciselabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{exerciseBoxNoBorder}%
+}
+
+% Bordered exercise (white background with border)
+\newenvironment{exerciseBorder}[1][]{%
+	\begin{exerciseBoxBorder}%
+	\refstepcounter{exerciseT}%
+	\ifx\nextexerciselabel\@empty\else\phantomsection\label{\nextexerciselabel}\fi%
+	\noindent\textbf{Exercício \theexerciseT\ \ifx\relax#1\relax\else#1\fi}%
+	\ifx\nextexerciselabel\@empty\else\hfill\hyperref[ans:\nextexerciselabel]{\(\square\)}\gdef\nextexerciselabel{}\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{exerciseBoxBorder}%
+}
+\newenvironment{corolario}[1]{%
+	\begin{corolBox}%
+	\refstepcounter{corollaryT}%
+	\noindent\textbf{Corolário \thecorollaryT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{corolBox}%
+}
+
+\newenvironment{exemplo}[1]{%
+	\begin{exampleBox}%
+	\refstepcounter{exampleT}%
+	\noindent\textbf{Exemplo \theexampleT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{exampleBox}%
+}
+\newenvironment{observacao}[1]{%
+	\begin{corolBox}%
+	\refstepcounter{observationT}%
+	\noindent\textbf{Observação \theobservationT\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{corolBox}%
+}
+% Redefine prova to show a bold title line 'Demonstração' and share demoBox styling
+\newenvironment{prova}{%
+	\begin{demoBox}%
+	\noindent\textbf{Demonstração}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{demoBox}%
+}
+\newenvironment{resposta}[1]{%
+	\begin{theoBox}%
+	\refstepcounter{respostaT}%
+	\noindent\textbf{Resposta {\color{red}\therespostaT}\ #1}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{theoBox}%
+}
+
+\newcommand{\exerciselabellink}[1]{% 
+	\gdef\nextexerciselabel{#1}
+	\StrSubstitute{#1}{:}{-}[\@tmpa]
+	\StrSubstitute{\@tmpa}{.}{-}[\@tmpb]%
+	\gdef\nextexercisesanitized{\@tmpb}% 
+}
+
+\newenvironment{respostaTo}[1]{%
+	\begin{tBox}%
+	\phantomsection\label{ans:#1}
+	\noindent\textbf{\color{red}Resposta~{\hyperref[#1]{\ref*{#1}}}}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{tBox}%
+}
+
+% Saiba Mais box (informational)
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=blue!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{saibaMaisBox}
+\newenvironment{saibamais}{%
+	\begin{saibaMaisBox}%
+	\noindent\textbf{Saiba mais}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{saibaMaisBox}%
+}
+
+% Generic user-controlled box: \begin{generico}{Prefixo}{Título}
+\newenvironment{generico}[2]{%
+	\begin{tBox}%
+	\noindent\textbf{#1\ #2}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{tBox}%
+}
+
+% Resolução: título centrado, em negrito, linkado ao problema/questao/desafio
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=white,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{resolucaoBox}
+\newenvironment{resolucao}[1]{%
+	\begin{resolucaoBox}%
+	\phantomsection\label{res:#1}% anchor for the resolution
+	% detect label prefix to determine type (Desafio/Problema/Exercício)
+	\def\resotype{}%
+	\IfBeginWith{#1}{des:}{\def\resotype{Desafio}}{%
+		\IfBeginWith{#1}{prob:}{\def\resotype{Problema}}{%
+			\IfBeginWith{#1}{ex:}{\def\resotype{Exercício}}{}%
+		}%
+	}%
+	\noindent\begin{center}\textbf{\hyperref[#1]{Resolução\ifx\resotype\@empty\else\ do~\resotype\fi~\ref*{#1}}}\end{center}\par\smallskip\ignorespaces
+}{%
+	\par\smallskip\end{resolucaoBox}%
+}

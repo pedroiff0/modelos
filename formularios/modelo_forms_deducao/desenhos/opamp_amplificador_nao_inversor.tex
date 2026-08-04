@@ -1,0 +1,28 @@
+% Amplificador Não-Inversor - Op-Amp configuração
+% Código circuitikz puro (sem ambientes wrapper)
+
+% Op-Amp
+\draw (1, 1) node[op amp, xscale=-1] (opamp) {};
+
+% Fonte de alimentação (implícita no símbolo)
+
+% Entradas
+\draw (0, 1.5) to[short] (opamp.+);
+\node[left] at (0, 1.5) {\small $V_{in}$};
+
+% Realimentação negativa
+\draw (opamp.-) to[short] (0, 0.8)
+      to[R, l=$R_i$] (-0.5, 0.8)
+      to[short] (-0.5, 0)
+      to[R, l=$R_f$] (opamp.out |- 0, 0)
+      to[short] (opamp.out);
+
+% GND
+\draw (-0.5, 0) node[ground, scale=1] {};
+
+% Output
+\draw (opamp.out) -- (2.5, 1);
+\node[right] at (2.5, 1) {\small $V_{out}$};
+
+% Fórmula
+\node[below] at (1, -0.7) {\small $A_v = 1 + \frac{R_f}{R_i}$};

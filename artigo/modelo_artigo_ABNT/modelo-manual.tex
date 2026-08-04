@@ -1,0 +1,122 @@
+% ============================
+% Modelo (inclusão manual)
+% ============================
+% Este arquivo é uma alternativa ao `modelo.tex` sem uso de \IfStrEq.
+% Para incluir/remover partes do documento, comente/descomente manualmente
+% as linhas de \include e \includepdf abaixo.
+
+\pagenumbering{arabic}
+\pagestyle{empty}
+\hypersetup{pageanchor=false}
+
+\edef\caminhopretex{pretextuais}
+\edef\caminhotex{textuais}
+\edef\caminhopostex{postextuais}
+
+% Pré-textuais não devem forçar página em branco
+\newcommand{\startpretextual}{\clearpage}
+
+% ====================================================
+% PRÉ-TEXTUAIS
+% ====================================================
+
+% Capa e lombada
+\startpretextual
+\include{\caminhopretex/01-capa}
+
+\startpretextual
+\include{\caminhopretex/01-lombada}
+
+% A contagem principal inicia aqui
+\setcounter{page}{1}
+
+% Folha de rosto
+\startpretextual
+\include{\caminhopretex/02-folharosto}
+
+% Ficha catalográfica (verso da folha de rosto)
+\includepdf[
+  pages=-,
+  pagecommand={\thispagestyle{empty}\addtocounter{page}{-1}},
+  fitpaper=true
+]{\caminhopretex/fichaCatalografica.pdf}
+
+% Demais pré-textuais
+\startpretextual
+\include{\caminhopretex/07-errata}
+
+\startpretextual
+\include{\caminhopretex/08-folha-aprovacao}
+
+\startpretextual
+\include{\caminhopretex/09-dedicatoria}
+
+\startpretextual
+\include{\caminhopretex/10-agradecimentos}
+
+\startpretextual
+\include{\caminhopretex/11-epigrafe}
+
+\startpretextual
+\include{\caminhopretex/12-resumo}
+
+\startpretextual
+\include{\caminhopretex/13-abstract}
+
+\startpretextual
+\include{\caminhopretex/03-ilustracoes}
+
+\startpretextual
+\include{\caminhopretex/14-lista-siglas}
+
+\startpretextual
+\include{\caminhopretex/15-lista-simbolos}
+
+\startpretextual
+\include{\caminhopretex/05-sumario}
+
+% ====================================================
+% TRANSIÇÃO PARA TEXTUAIS
+% ====================================================
+
+% Opção padrão (frente única)
+\clearpage
+
+% Se quiser frente/verso e início de seção no recto, use no lugar de \clearpage:
+% \cleardoublepage
+
+\applyTextualMargins
+% \enableRectoSections % habilite se estiver usando frente/verso
+
+\hypersetup{pageanchor=true}
+\pagestyle{textualbar}
+
+% ====================================================
+% TEXTUAIS
+% ====================================================
+
+\include{\caminhotex/01-introducao}
+\include{\caminhotex/02-metodologia}
+\include{\caminhotex/03-resultados}
+\include{\caminhotex/04-conclusoes}
+\include{\caminhotex/05-manual-modelo}
+
+\clearpage
+\resetMargins
+% \disableRectoSections % desabilite se tiver habilitado acima
+
+% ====================================================
+% PÓS-TEXTUAIS
+% ====================================================
+
+\pagestyle{posttextual}
+\makeatletter
+\let\ps@plain\ps@posttextual
+\makeatother
+\newpage
+
+\include{\caminhopostex/01-referencias}
+\include{\caminhopostex/02-glossario}
+\include{\caminhopostex/03-apendice}
+\include{\caminhopostex/04-anexos}
+\include{\caminhopostex/05-indices}

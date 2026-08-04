@@ -1,0 +1,367 @@
+% ============================
+% LEIAUTE DE EXIBIÇÃO
+% ============================
+\RequirePackage{pdfpages}
+
+\newcounter{anexo}
+\newcounter{apendice}
+\newcounter{zero}
+\newcounter{zerosection}
+\newcounter{zerosubsection}[zerosection]
+\newcounter{zerossubsubsection}[zerosubsection]
+\newcounter{zerossubsubsubsection}[zerossubsubsection]
+\newcounter{zerossubsubsubsubsection}[zerossubsubsubsection]
+\newif\ifincapzero
+\incapzerofalse
+\newcounter{capzerosection}
+\newcounter{capzerosubsection}[capzerosection]
+\newcounter{capzerossubsubsection}[capzerosubsection]
+\newcounter{capzerossubsubsubsection}[capzerossubsubsection]
+\newcounter{capzerossubsubsubsubsection}[capzerossubsubsubsection]
+
+\newcounter{respsection}
+\newenvironment{capitulozero}[1]{%
+  \phantomsection
+  \incapzerotrue
+  \makeatletter
+  \setcounter{zerosection}{0}%
+  \setcounter{zerosubsection}{0}%
+  \setcounter{zerossubsubsection}{0}%
+  \setcounter{zerossubsubsubsection}{0}%
+  \setcounter{zerossubsubsubsubsection}{0}%
+  \let\origsection\section
+  \let\origthesection\thesection
+  \let\origsubsection\subsection
+  \let\origthesubsection\thesubsection
+  \let\origsubsubsection\subsubsection
+  \let\origthesubsubsection\thesubsubsection
+  \let\origsubsubsubsection\subsubsubsection
+  \let\origthesubsubsubsection\thesubsubsubsection
+  \let\origsubsubsubsubsection\subsubsubsubsection
+  \let\origthesubsubsubsubsection\thesubsubsubsubsection
+  \renewcommand{\thesection}{\Alph{zerosection}\ifnum\value{section}>0.\arabic{section}\fi}%
+    \newcommand{\presection}[1]{%%
+      \refstepcounter{zerosection}%%
+      \setcounter{capzerosection}{0}%%
+      \setcounter{capzerosubsection}{0}%%
+      \setcounter{capzerossubsubsection}{0}%%
+      \setcounter{capzerossubsubsubsection}{0}%%
+      \setcounter{capzerossubsubsubsubsection}{0}%%
+      \origsection*{\Alph{zerosection}\quad ##1}%%
+      \pagestyle{textualbar}\thispagestyle{textualbar}%%
+    }
+    \renewcommand{\section}[1]{%%
+      \refstepcounter{capzerosection}%%
+      \setcounter{capzerosubsection}{0}%%
+      \origsection*{\Alph{zerosection}.\arabic{capzerosection}\quad ##1}%%
+      \pagestyle{textualbar}\thispagestyle{textualbar}%%
+    }
+  \renewcommand{\thesubsection}{\Alph{zerosection}.\arabic{capzerosection}.\arabic{capzerosubsection}}%
+  \renewcommand{\thesubsubsection}{\Alph{zerosection}.\arabic{capzerosection}.\arabic{capzerosubsection}.\arabic{capzerossubsubsection}}%
+  \renewcommand{\thesubsubsubsection}{\Alph{zerosection}.\arabic{capzerosection}.\arabic{capzerosubsection}.\arabic{capzerossubsubsection}.\arabic{capzerossubsubsubsection}}%
+  \renewcommand{\thesubsubsubsubsection}{\Alph{zerosection}.\arabic{capzerosection}.\arabic{capzerosubsection}.\arabic{capzerossubsubsection}.\arabic{capzerossubsubsubsection}.\arabic{capzerossubsubsubsubsection}}%
+  \renewcommand{\subsection}[1]{\refstepcounter{capzerosubsection}\origsubsection*{\thesubsection\quad ##1}}%
+  \renewcommand{\subsubsection}[1]{\refstepcounter{capzerossubsubsection}\origsubsubsection*{\thesubsubsection\quad ##1}}%
+  \renewcommand{\subsubsubsection}[1]{\refstepcounter{capzerossubsubsubsection}\origsubsubsubsection*{\thesubsubsubsection\quad ##1}}%
+  \renewcommand{\subsubsubsubsection}[1]{\refstepcounter{capzerossubsubsubsubsection}\origsubsubsubsubsection*{\thesubsubsubsubsection\quad ##1}}%
+  \begin{center}\textbf{\MakeUppercase{#1}}\vspace{\baselineskip}\end{center}
+  \addtocontents{toc}{\protect\addvspace{1em}}%
+  \addcontentsline{toc}{section}{\protect\textcolor{chapterhead}{#1}}%
+  \markright{#1}%
+  \pagestyle{textualbar}\thispagestyle{textualbar}
+  \makeatother
+}{%
+  \makeatletter
+  \incapzerofalse
+  \let\section\origsection
+  \let\thesection\origthesection
+  \let\subsection\origsubsection
+  \let\thesubsection\origthesubsection
+  \let\subsubsection\origsubsubsection
+  \let\thesubsubsection\origthesubsubsection
+  \let\subsubsubsection\origsubsubsubsection
+  \let\thesubsubsubsection\origthesubsubsubsection
+  \let\subsubsubsubsection\origsubsubsubsubsection
+  \let\thesubsubsubsubsection\origthesubsubsubsubsection
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
+  \setcounter{subsubsubsection}{0}%
+  \makeatother
+}
+
+% -------------------------
+% Capítulo de Respostas
+% -------------------------
+\newenvironment{capitulorespostas}[1]{%
+  \makeatletter
+  \setcounter{respsection}{0}%%
+  \let\origrsection\section
+  \let\origrthesection\thesection
+  \let\origrsubsection\subsection
+  \let\origrthesubsection\thesubsection
+  \let\origrsubsubsection\subsubsection
+  \let\origrthesubsubsection\thesubsubsection
+  \begin{center}\textbf{\MakeUppercase{#1}}\vspace{\baselineskip}\end{center}
+  \phantomsection
+  \addtocontents{toc}{\protect\addvspace{1em}}%
+  \addcontentsline{toc}{section}{\protect\textcolor{chapterhead}{#1}}%
+  \markright{#1}%
+  \pagestyle{textualbar}\thispagestyle{textualbar}
+  \renewcommand{\thesection}{\arabic{respsection}\ifnum\value{section}>0.\arabic{section}\fi}%
+  \renewcommand{\thesubsection}{\arabic{respsection}\ifnum\value{section}>0.\arabic{section}\fi.\arabic{subsection}}%
+  \renewcommand{\thesubsubsection}{\arabic{respsection}\ifnum\value{section}>0.\arabic{section}\fi.\arabic{subsection}.\arabic{subsubsection}}%
+  \renewcommand{\section}[1]{%
+    \refstepcounter{respsection}%
+    \setcounter{section}{0}% 
+    \setcounter{subsection}{0}% 
+    \origrsection*{\arabic{respsection}\quad ##1}%
+  }%
+  \renewcommand{\subsection}[1]{\refstepcounter{subsection}\origrsubsection*{\thesubsection\quad ##1}}%
+  \renewcommand{\subsubsection}[1]{\refstepcounter{subsubsection}\origrsubsubsection*{\thesubsubsection\quad ##1}}%
+}{%
+  \makeatletter
+  \let\section\origrsection
+  \let\thesection\origrthesection
+  \let\subsection\origrsubsection
+  \let\thesubsection\origrthesubsection
+  \let\subsubsection\origrsubsubsection
+  \let\thesubsubsection\origrthesubsubsection
+  \setcounter{section}{0}%%
+  \setcounter{subsection}{0}%%
+  \makeatother
+}
+
+\newcommand{\capitulo}[1]{%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{#1}}%
+    \vspace{\baselineskip}
+  \end{center}
+}
+
+\newcommand{\capitulolista}[1]{%
+  \phantomsection
+  \begin{flushleft}
+    \textbf{\MakeUppercase{#1}}%
+    \vspace{\baselineskip}
+  \end{flushleft}
+}
+
+\newcommand{\capitulosumario}[1]{%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{#1}}%
+    \vspace{\baselineskip}
+  \end{center}
+  \addtocontents{toc}{\protect\addvspace{1em}}%
+  \addcontentsline{toc}{section}{\protect\textcolor{chapterhead}{#1}}
+}
+
+\newcommand{\capituloanexo}[1]{%
+  \refstepcounter{anexo}%
+  \setcounter{lstlisting}{0}% 
+  \renewcommand{\thelstlisting}{\Alph{anexo}.\arabic{lstlisting}}%
+  \setcounter{algoritmo}{0}%
+  \renewcommand{\thealgoritmo}{\Alph{anexo}.\arabic{algoritmo}}%
+  \setcounter{figure}{0}%
+  \renewcommand{\thefigure}{\Alph{anexo}.\arabic{figure}}%
+  \setcounter{table}{0}% 
+  \renewcommand{\thetable}{\Alph{anexo}.\arabic{table}}%
+  \setcounter{equation}{0}%
+  \renewcommand{\theequation}{\Alph{anexo}.\arabic{equation}}%
+  \renewcommand{\thedefinitionT}{\Alph{anexo}.\arabic{definitionT}}%
+  \renewcommand{\thetheoremeT}{\Alph{anexo}.\arabic{theoremeT}}%
+  \renewcommand{\thecorollaryT}{\Alph{anexo}.\arabic{corollaryT}}%
+  \renewcommand{\theexampleT}{\Alph{anexo}.\arabic{exampleT}}%
+  \renewcommand{\theexerciseT}{\Alph{anexo}.\arabic{exerciseT}}%
+  \renewcommand{\theproposition}{\Alph{anexo}.\arabic{proposition}}%
+  \renewcommand{\theaxiomT}{\Alph{anexo}.\arabic{axiomT}}%
+  \renewcommand{\thelemmaT}{\Alph{anexo}.\arabic{lemmaT}}%
+  \renewcommand{\theconjectureT}{\Alph{anexo}.\arabic{conjectureT}}%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesection}{\Alph{anexo}.\arabic{section}}%
+  \renewcommand{\thesubsection}{\Alph{anexo}.\arabic{section}.\arabic{subsection}}%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{Anexo \Alph{anexo} - #1}}%
+    \vspace{\baselineskip}
+  \end{center}
+    \addtocontents{toc}{\protect\addvspace{1em}}%
+    \addcontentsline{toc}{section}{\protect\textcolor{chapterhead}{\protect{Anexo \Alph{anexo} - #1}}}
+    \markright{Anexo~\Alph{anexo} --- #1}%
+    \pagestyle{textualbar}\thispagestyle{textualbar}
+}
+
+\newcommand{\capituloapendice}[1]{%
+  \refstepcounter{apendice}%
+  \setcounter{lstlisting}{0}%
+  \renewcommand{\thelstlisting}{\Alph{apendice}.\arabic{lstlisting}}%
+  \setcounter{algoritmo}{0}%
+  \renewcommand{\thealgoritmo}{\Alph{apendice}.\arabic{algoritmo}}%
+  \setcounter{figure}{0}%
+  \renewcommand{\thefigure}{\Alph{apendice}.\arabic{figure}}%
+  \setcounter{table}{0}%
+  \renewcommand{\thetable}{\Alph{apendice}.\arabic{table}}%
+  \setcounter{equation}{0}%
+  \renewcommand{\theequation}{\Alph{apendice}.\arabic{equation}}%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesection}{\Alph{apendice}.\arabic{section}}%
+  \renewcommand{\thesubsection}{\Alph{apendice}.\arabic{section}.\arabic{subsection}}%
+  \phantomsection
+  \renewcommand{\thedefinitionT}{\Alph{apendice}.\arabic{definitionT}}%
+  \renewcommand{\thetheoremeT}{\Alph{apendice}.\arabic{theoremeT}}%
+  \renewcommand{\thecorollaryT}{\Alph{apendice}.\arabic{corollaryT}}%
+  \renewcommand{\theexampleT}{\Alph{apendice}.\arabic{exampleT}}%
+  \renewcommand{\theexerciseT}{\Alph{apendice}.\arabic{exerciseT}}%
+  \renewcommand{\theproposition}{\Alph{apendice}.\arabic{proposition}}%
+  \renewcommand{\theaxiomT}{\Alph{apendice}.\arabic{axiomT}}%
+  \renewcommand{\thelemmaT}{\Alph{apendice}.\arabic{lemmaT}}%
+  \renewcommand{\theconjectureT}{\Alph{apendice}.\arabic{conjectureT}}%
+  \begin{center}
+    \textbf{\MakeUppercase{Apêndice \Alph{apendice} - #1}}%
+    \vspace{\baselineskip}
+  \end{center}
+    \addtocontents{toc}{\protect\addvspace{1em}}%
+    \addcontentsline{toc}{section}{\protect\textcolor{chapterhead}{\protect{Apêndice \Alph{apendice} - #1}}}%
+    \markright{Apêndice~\Alph{apendice} --- #1}%
+    \pagestyle{textualbar}\thispagestyle{textualbar}
+}
+
+% --- Partes (ex: I Parte Um) ---
+\newcounter{parte}
+\newcommand{\currentparttocname}{}
+\newcommand{\parte}[1]{%
+  \cleardoublepage
+  \refstepcounter{parte}%
+  \edef\currentparttocname{ptc\Roman{parte}}%
+  \begingroup\edef\ptcname{\currentparttocname}\expandafter\addtocontents\expandafter{\ptcname}{}\endgroup%
+  \addtocontents{toc}{\protect\addvspace{8pt}}%
+  \phantomsection
+  \addcontentsline{toc}{part}{\protect\MakeUppercase{Volume~\Roman{parte}~--~#1}}%
+  \vspace*{\fill}
+  \begin{center}
+    {\large\bfseries\MakeUppercase{Volume \Roman{parte}:} \\}%
+    \vspace{1.5\baselineskip}%
+    {\fontsize{18}{20}\selectfont\bfseries\MakeUppercase{#1}}%
+  \end{center}
+  \vspace*{\fill}
+  \thispagestyle{empty}
+  \clearpage
+}
+
+\renewcommand{\sectionmark}[1]{%
+  \markright{Capítulo~\thesection\ --- #1}%
+  \makeatletter
+  \ifx\currentparttocname\@empty\else
+    \begingroup\edef\ptcname{\currentparttocname}\expandafter\addtocontents\expandafter{\ptcname}{\protect\contentsline{section}{\protect\numberline{\thesection}#1}{\thepage}}\endgroup%
+  \fi
+  \makeatother
+}
+
+\let\defaultsectionmark\sectionmark
+\renewcommand{\subsectionmark}[1]{}%
+\renewcommand{\subsubsectionmark}[1]{}%
+
+\addto\captionsbrazil{%
+  \renewcommand{\listfigurename}{\bfseries\MakeUppercase{Figuras}}%
+  \renewcommand{\listtablename}{}%
+}
+
+% Default geometry (pretextual / default pages)
+\geometry{a4paper,left=2cm,right=2cm,top=2cm,bottom=2cm}
+
+% Macros to switch margins only for textual material
+\makeatletter
+% Apply textual margins: if \frenteVerso==sim use inner/outer, else symmetric
+\newcommand{\applyTextualMargins}{%
+  \ifdefstring{\frenteVerso}{sim}{%
+    \newgeometry{inner=3cm,outer=2cm,top=2cm,bottom=2cm,twoside}%
+  }{%
+    \newgeometry{left=2cm,right=2cm,top=2cm,bottom=2cm}%
+  }%
+}
+
+% Restore previously saved geometry
+\newcommand{\resetMargins}{\restoregeometry}
+
+% Ensure \section starts on recto when enabled. Use \enableRectoSections before
+% textual material and \disableRectoSections after.
+\newcommand{\enableRectoSections}{%
+  % save original \section under a safe name
+  \let\origSectionForRecto\section
+  % define a wrapper that handles starred and optional forms robustly
+  \renewcommand{\section}{%%
+    \@ifstar{\Section@star}{\Section@nostar}}%
+  \newcommand{\Section@star}[1]{\cleardoublepage\origSectionForRecto*{##1}}%
+  \newcommand{\Section@nostar}{%%
+    \@ifnextchar[{\Section@withopt}{\Section@noopt}}%
+  \newcommand{\Section@withopt}[2]{\cleardoublepage\origSectionForRecto[##1]{##2}}%
+  \newcommand{\Section@noopt}[1]{\cleardoublepage\origSectionForRecto{##1}}%
+}
+
+\newcommand{\disableRectoSections}{%
+  \let\section\origSectionForRecto
+}
+\makeatother
+
+\setlength{\headheight}{16pt}
+
+\fancypagestyle{textualbar}{%
+  \fancyhf{}%
+  % header alternates only when frenteVerso==sim
+  \ifdefstring{\frenteVerso}{sim}{%
+    \fancyhead[RE,LO]{\small\thepage}%
+    \fancyhead[LE,RO]{\small\itshape\rightmark}%
+  }{%
+    % symmetric header (no alternation)
+    \fancyhead[R]{\small\thepage}%
+    \fancyhead[L]{\small\itshape\rightmark}%
+  }%
+  \fancyfoot[L]{\small\shortinstituicao}%
+  \fancyfoot[R]{\small\disciplinaFormatada}%
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\fancypagestyle{posttextual}{%
+  \fancyhf{}%
+  \fancyhead[R]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\makeatletter
+\renewcommand{\listoffigures}{%
+  % \clearpage
+  \capitulolista{Lista de Figuras}%
+  \@starttoc{lof}%
+}
+\renewcommand{\listoftables}{%
+  % \clearpage
+  \capitulolista{Lista de Tabelas}%
+  \@starttoc{lot}%
+}
+\renewcommand{\listofgraficos}{%
+  % \clearpage
+  \capitulolista{Lista de Gráficos}%
+  \@starttoc{lgr}%
+}
+\renewcommand{\listofquadros}{%
+  % \clearpage
+  \capitulolista{Lista de Quadros}%
+  \@starttoc{loq}%
+}
+\renewcommand{\listofalgoritmos}{%
+  % \clearpage
+  \capitulolista{Lista de Algoritmos}%
+  \@starttoc{loa}%
+}
+\renewcommand{\listofequationlist}{%
+  % \clearpage
+  \capitulolista{Lista de Equações}%
+  \@starttoc{loe}%
+}
+\makeatother

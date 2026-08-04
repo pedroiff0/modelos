@@ -1,0 +1,329 @@
+% Slide de Apresentação em Conferência CONFICT/CONPG
+% Padrão: XVIII CONFLICT / XI CONPG
+
+\documentclass[10pt, aspectratio=169]{beamer}
+
+% --- PACOTES BÁSICOS ---
+% \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+
+% Load user metadata and helper macros
+\input{metadados/config.sty}
+\input{metadados/variaveis.sty}
+
+% --- Informações do documento ---
+\title{Propriedades Estelares e Características Químicas do Gaia Nearby Stars Catalogue Observadas Pelo GALAH DR4}
+
+\author[de Andrade et al.]{\texorpdfstring{\underline{Pedro Henrique Rocha de Andrade}}{Pedro Henrique Rocha de Andrade}\inst{1}, \texorpdfstring{\underline{Ana Cecília Soja}}{Ana Cecília Soja}\inst{1}, Maria Luiza Linhares Dantas\inst{2}%
+}
+
+\institute[IFFluminense e PUC Chile]{%
+\inst{1} Instituto Federal Fluminense \textit{Campus} Bom Jesus do Itabapoana\\
+\inst{2} Instituto de Astrofísica, Pontificia Universidad Católica de Chile, Av. Vicuña Mackenna 4860, Santiago, Chile%
+}
+\date{}
+
+
+\logoEsqSup{capa/iffbomjesus.pdf}
+\logoEsqInf{capa/cnpq.eps}
+
+\setbeamerfont{title}{size=\normalsize}
+\setbeamerfont{author}{size=\scriptsize}
+\setbeamerfont{institute}{size=\scriptsize}
+
+
+\begin{document}
+
+% -------------------------------------------
+% ----------------- CAPA --------------------
+% -------------------------------------------
+
+\input{capa/capa.tex}
+
+% -------------------------------------------
+% ----------------- SUMÁRIO -----------------
+% -------------------------------------------
+
+\section*{Sumário}
+
+\begin{frame}[t]
+\frametitle{Sumário}
+\small
+\tableofcontents[hideallsubsections]
+\end{frame}
+
+% -------------------------------------------
+% ----------------- INTRODUÇÃO --------------
+% -------------------------------------------
+
+\section{Introdução}
+
+\subsection{Motivação}
+
+\begin{frame}[t]
+\frametitle{Motivação}
+
+\begin{itemize}
+  \item O \textit{Gaia Nearby Stars Catalogue} oferece uma amostra homogênea de estrelas próximas \parencite{gaiaedr3gcns}.
+  \item O GALAH DR4 acrescenta abundâncias químicas e parâmetros atmosféricos de alta resolução \parencite{buder2024galahdr4}.
+  \item A combinação dos catálogos permite investigar tendências químicas em função de propriedades estelares \parencite{gaiaedr3gcns,buder2024galahdr4}.
+\end{itemize}
+
+\end{frame}
+
+\subsection{Objetivos}
+
+\begin{frame}[t]
+\frametitle{Objetivos}
+
+\begin{block}{Objetivo geral}
+  Caracterizar propriedades estelares e padrões químicos de estrelas próximas observadas pelo GALAH DR4 \parencite{gaiaedr3gcns,buder2024galahdr4}.
+\end{block}
+
+\begin{enumerate}
+  \item Cruzar identificadores entre os catálogos Gaia e GALAH.
+  \item Selecionar estrelas com parâmetros físicos confiáveis.
+  \item Comparar abundâncias químicas com temperatura, gravidade e metalicidade.
+\end{enumerate}
+
+\end{frame}
+
+
+% -------------------------------------------
+% ----------------- METODOLOGIA -------------
+% -------------------------------------------
+
+\section{Metodologia}
+
+\subsection{Amostra}
+
+\begin{frame}[t]
+\frametitle{Seleção da amostra}
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.43\textwidth}
+    \begin{itemize}
+      \item Remoção de observações duplicadas.
+      \item Corte por incerteza em abundância química, seguindo a disponibilidade de parâmetros do GALAH DR4 \parencite{buder2024galahdr4}.
+      \item Seleção por qualidade dos parâmetros estelares.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.53\textwidth}
+    \inserirtabela{Exemplo de critérios de seleção}{tab:criterios}{%
+      {\scriptsize\begin{tabular}{lc}
+        \toprule
+        Critério & Valor \\
+        \midrule
+        Sinal-ruído mínimo & 30 \\
+        Erro em [Fe/H] & $<0{,}10$ dex \\
+        Paralaxe relativa & $<20\%$ \\
+        \bottomrule
+      \end{tabular}}%
+    }{Elaboração própria.}
+  \end{column}
+\end{columns}
+
+\end{frame}
+
+\subsection{Equações}
+
+\begin{frame}[t,shrink=21]
+\frametitle{Exemplo com equações}
+\small
+
+A distância pode ser estimada a partir da paralaxe por \parencite{gaiaedr3gcns}
+\[
+  d\,[\mathrm{pc}] = \frac{1000}{\varpi\,[\mathrm{mas}]}.
+\]
+
+A abundância relativa de um elemento X é escrita como
+\[
+  [\mathrm{X}/\mathrm{Fe}] =
+  \log_{10}\left(\frac{N_\mathrm{X}}{N_\mathrm{Fe}}\right)_\star -
+  \log_{10}\left(\frac{N_\mathrm{X}}{N_\mathrm{Fe}}\right)_\odot .
+\]
+
+\begin{observacao}[Interpretação]
+  Valores positivos de $[\mathrm{X}/\mathrm{Fe}]$ indicam enriquecimento relativo ao padrão solar.
+\end{observacao}
+
+\end{frame}
+
+% -------------------------------------------
+% ----------------- ELEMENTOS VISUAIS -------
+% -------------------------------------------
+
+\section{Elementos visuais}
+
+\subsection{Figuras e tabelas}
+
+\begin{frame}[t]
+\frametitle{Figura e tabela}
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.46\textwidth}
+    \inserirfigura[width=0.72\linewidth]{capa/iffbomjesus.pdf}{Logo institucional como exemplo de figura}{Arquivo local do projeto.}{fig:logo-exemplo}
+  \end{column}
+  \begin{column}{0.50\textwidth}
+    \inserirtabela{Variáveis estelares}{tab:variables}{%
+      {\scriptsize\begin{tabular}{lcc}
+        \toprule
+        Variável & Símbolo & Unidade \\
+        \midrule
+        Temperatura & $T_\mathrm{eff}$ & K \\
+        Gravidade & $\log g$ & dex \\
+        Metalicidade & $[\mathrm{Fe}/\mathrm{H}]$ & dex \\
+        \bottomrule
+      \end{tabular}}%
+    }{Elaboração própria.}
+  \end{column}
+\end{columns}
+
+\end{frame}
+
+\subsection{Quadro e gráfico}
+
+\begin{frame}[t,shrink=4]
+\frametitle{Quadro e gráfico}
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \inserirquadro{Resumo dos filtros aplicados}{quad:filtros}{%
+      {\scriptsize\begin{tabular}{ll}
+        \toprule
+        Etapa & Ação \\
+        \midrule
+        1 & Cruzamento Gaia--GALAH \\
+        2 & Corte por qualidade \\
+        3 & Seleção final da amostra \\
+        \bottomrule
+      \end{tabular}}%
+    }{Elaboração própria.}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \inserirelemento{grafico}{Relação esquemática entre metalicidade e abundância}{graf:abundancia}{%
+      \begin{tikzpicture}[x=0.42cm,y=0.42cm]
+        \draw[->] (0,0) -- (6.2,0) node[right] {\scriptsize [Fe/H]};
+        \draw[->] (0,0) -- (0,4.0) node[above] {\scriptsize [X/Fe]};
+        \draw[thick] (0.4,3.1) .. controls (2.2,2.5) and (4.0,1.5) .. (5.8,0.8);
+        \foreach \x/\y in {0.7/3.0,1.5/2.7,2.4/2.2,3.5/1.7,4.6/1.2,5.5/0.9}{\fill (\x,\y) circle (1.3pt);}
+      \end{tikzpicture}%
+    }{Elaboração própria.}
+  \end{column}
+\end{columns}
+
+\end{frame}
+
+\subsection{Fluxograma e código}
+
+\begin{frame}[t,shrink=6]
+\frametitle{Fluxograma, algoritmo e saída}
+\scriptsize
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.34\textwidth}
+    \inserirelemento{fluxograma}{Fluxo simplificado da análise}{flux:analise}{%
+      \begin{tikzpicture}[node distance=0.42cm, every node/.style={draw, rounded corners, align=center, font=\tiny, inner sep=2pt}]
+        \node (a) {Catálogos};
+        \node[below=of a] (b) {Cruzamento};
+        \node[below=of b] (c) {Filtros};
+        \node[below=of c] (d) {Amostra final};
+        \draw[->] (a) -- (b);
+        \draw[->] (b) -- (c);
+        \draw[->] (c) -- (d);
+      \end{tikzpicture}%
+    }{Elaboração própria.}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    \begin{algoritmoenv}{Seleção resumida}{alg:selecao}
+      \scriptsize
+      Entrada: catálogo cruzado\\
+      Aplicar cortes de qualidade\\
+      Retornar amostra final
+    \end{algoritmoenv}
+  \end{column}
+  \begin{column}{0.30\textwidth}
+    \begin{saidaenv}{Resumo esperado}{out:resumo}
+      \scriptsize
+      $N_\mathrm{inicial}=1200$\\
+      $N_\mathrm{final}=850$\\
+      Critérios satisfeitos.
+    \end{saidaenv}
+  \end{column}
+\end{columns}
+
+\end{frame}
+
+\subsection{Pseudocódigo}
+
+\begin{frame}[t,shrink=18]
+\frametitle{Pseudocódigo}
+
+\begin{pseudocodenv}{Cálculo de abundância relativa}{pseudo:abundancia}
+\scriptsize
+Entrada: abundâncias $N_\mathrm{X}$ e $N_\mathrm{Fe}$ da estrela e do Sol\\
+Calcular a razão química da estrela\\
+Subtrair a razão química solar\\
+Retornar $[\mathrm{X}/\mathrm{Fe}]$
+\end{pseudocodenv}
+
+\begin{saibamais}[Padrão dos elementos]
+  O padrão adotado é: legenda acima, elemento no centro e fonte abaixo alinhada à largura do elemento.
+\end{saibamais}
+
+\end{frame}
+
+% -------------------------------------------
+% ----------------- CONCLUSÕES --------------
+% -------------------------------------------
+
+\section{Conclusões}
+
+\subsection{Síntese}
+
+\begin{frame}[t]
+\frametitle{Síntese dos resultados}
+
+\begin{exemplo}[Mensagem principal]
+  As estrelas próximas permitem conectar propriedades atmosféricas, evolução estelar e composição química.
+\end{exemplo}
+
+\begin{itemize}
+  \item Slides organizados com seções e subseções.
+  \item Equações, tabelas, figuras e ambientes especiais seguem o mesmo padrão visual.
+  \item O conteúdo permanece entre o cabeçalho e o rodapé reservados pelo tema.
+\end{itemize}
+
+\end{frame}
+
+\subsection{Próximos passos}
+
+\begin{frame}[t]
+\frametitle{Próximos passos}
+
+\begin{enumerate}
+  \item Inserir gráficos reais derivados da análise dos catálogos.
+  \item Trocar os valores de exemplo por resultados finais.
+  \item Adicionar referências e agradecimentos conforme necessário.
+\end{enumerate}
+
+\begin{saibamais}[Caminhos relativos]
+  Para novas figuras, salve os arquivos em uma pasta do projeto e use sempre caminhos relativos.
+\end{saibamais}
+
+\end{frame}
+
+% -------------------------------------------
+% ----------------- REFERÊNCIAS --------------
+% -------------------------------------------
+
+\section*{Referências}
+
+\begin{frame}[t]
+\frametitle{Referências}
+\footnotesize
+\printbibliography[heading=none]
+\end{frame}
+
+\end{document}

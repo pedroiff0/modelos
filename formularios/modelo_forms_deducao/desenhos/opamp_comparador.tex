@@ -1,0 +1,20 @@
+% Comparador - Op-Amp sem realimentação
+% Código circuitikz puro (sem ambientes wrapper)
+
+% Op-Amp
+\draw (1, 1) node[op amp, xscale=-1] (opamp) {};
+
+% Entradas
+\draw (0, 1.5) to[short] (opamp.+);
+\node[left] at (0, 1.5) {\small $V_{+}$};
+
+\draw (0, 0.5) to[short] (opamp.-);
+\node[left] at (0, 0.5) {\small $V_{-}$};
+
+% Output (sem realimentação)
+\draw (opamp.out) -- (2.5, 1);
+\node[right] at (2.5, 1) {\small $V_{out}$};
+
+% Fórmula
+\node[below] at (1, -0.7) {\small Se $V_+ > V_- \rightarrow V_{out} = V_{cc}$};
+\node[below] at (1, -1.1) {\small Se $V_+ < V_- \rightarrow V_{out} = -V_{ee}$};

@@ -1,0 +1,32 @@
+%% Folha de Rosto %%
+
+%% Folha de rosto é o elemento obrigatório que apresenta as informações essenciais do trabalho, como título, nome do autor, instituição, curso, orientador, local e ano. Ela é a primeira página do trabalho e deve seguir as normas da ABNT NBR 6028.
+
+%% Para editar as variáveis utilizadas na folha de rosto, consulte metadados/03-variaveis.sty e ajuste as definições das variáveis como \aluno, \titulo, \subtitulo, \instituicao, \campus, \disciplinaFormatada, \curso, \naturezatrabalho, \orientador, \coorientador, \coorientadorsegundo, \local e \estado conforme necessário.
+
+\begin{center}
+    
+{\normalsize\MakeUppercase{\aluno}}
+
+\vspace{8\baselineskip} % espaço proporcional (aprox. 3 linhas)
+
+{\normalsize\bfseries\MakeUppercase{\titulo}}\ifx\subtitulo\empty\else: {\normalsize\normalfont\subtitulo}\fi\\
+
+\vspace{6\baselineskip} % um espaçamento menor que o original de 5cm
+
+% Texto ocupando metade direita da folha: 50%% width, fonte 10pt, espaçamento simples
+\hspace*{\fill}\begin{minipage}{0.5\textwidth}
+{\fontsize{10pt}{12pt}\selectfont\singlespacing\naturezatrabalho}
+\end{minipage}
+
+\vspace{4\baselineskip} % um espaçamento menor que o original de 5cm
+
+Orientadora: \orientador \\ 
+Coorientador: \coorientador \\
+Coorientadora: \coorientadorsegundo \\
+
+\vfill % ocupa o espaço vertical sobrando, empurrando o local/ano para o rodapé
+
+{\normalsize \local \,-- \estado \\ \ano}
+
+\end{center}

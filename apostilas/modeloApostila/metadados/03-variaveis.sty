@@ -1,0 +1,112 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                  VARIÁVEIS (DADOS ESPECÍFICOS DO DOCUMENTO)                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% ---------------------------------------------------------------------------
+% Instruções de uso
+% - Este arquivo contém definições de variáveis textuais (metadados) usadas
+%   em todo o documento: capa, folha de rosto, cabeçalhos, rodapés, citações
+%   automáticas e entradas de sumário.
+% - Edite as definições abaixo substituindo os valores de exemplo pelos seus
+%   dados (sem incluir comandos de formatação complexos). Use LaTeX básico
+%   quando necessário (por exemplo, \textit{Campus} ou \href{...}{link}).
+% ---------------------------------------------------------------------------
+
+% Configurações técnicas
+% - \subnivel: profundidade de divisão usada internamente (não altere sem razão)
+% Para utilizar até o 5 subnivel, coloque 5 + 1 = 6
+\def\subnivel{6}
+% - \figuracaminho: pasta padrão para inserir imagens (relativa à raiz do projeto)
+\def\figuracaminho{img/}
+
+% Título e subtítulo (português e inglês)
+% - \titulo: título principal exibido na capa e metadados do PDF.
+% - \subtitulo: subtítulo secundário (opcional).
+% - Versões em inglês são opcionais e usadas quando gerando versão bilíngue.
+\def\titulo{Apostilas}
+\def\subtitulo{}
+% \def\tituloingles{}
+% \def\subtituloingles{}
+
+% Dados institucionais e de orientação
+\def\disciplinaFormatada{Disciplina Tal}
+
+% Flags para inclusão de seções/elementos
+% Defina como `sim` ou deixe vazio para omitir determinados elementos do documento.
+\def\capa{sim}
+\def\fichacatalografica{}
+\def\errata{}
+\def\prefacio{sim}
+\def\agradecimentos{sim}
+\def\sumario{sim}
+
+% Controla estilo do sumário: 'sim' mantém a formatação em escada (padrão),
+% 'nao' força identação uniforme entre níveis (section..subsubsubsubsection).
+\def\sumarioescada{sim}
+
+% Controle de inclusão dos capítulos/textuais (controle por variável)
+% Defina como `sim` para incluir o respectivo arquivo em `textuais/`.
+\def\capzero{sim}
+\def\capum{sim}
+\def\capdois{sim}
+\def\captres{sim}
+\def\capquatro{sim}
+\def\capcinco{sim}
+\def\capseis{sim}
+\def\capsete{sim}
+\def\capoito{sim}
+
+% Pós-textuais
+\def\referencias{sim}
+\def\glossariosec{sim}
+\def\apendices{sim}
+\def\anexos{sim}
+\def\respostas{sim}
+\def\indice{sim}
+
+% Controle de formatação frente/verso (sim/nao)
+% Quando \frenteVerso for 'sim', o leiaute usa margens alternadas
+% (inner=3cm, outer=2cm). Caso contrário, usa margens simétricas
+% (left=2cm, right=2cm).
+\def\frenteVerso{nao}
+
+% Informações institucionais e autorais
+\def\instituicao{Instituto Federal de Educação, Ciência e Tecnologia Fluminense}
+\def\shortinstituicao{Instituto Federal Fluminense}
+\def\siglainstituicao{IFF}
+\def\campus{\textit{Campus} Bom Jesus do Itabapoana}
+\def\curso{Bacharelado em Engenharia de Computação}
+\def\csecbji{CSECBJI}
+\def\aluno{Aluno Exemplo Fulano de Tal}
+\def\abrev{Tal, A. E. F.}
+\def\professor{Professor}
+\def\local{Bom Jesus do Itabapoana}
+\def\estado{RJ}
+\def\ano{2026}
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+% File      : dados_ccsec.sty
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+% Sobre o CPAI
+\def\CCSEC{Coordenação do Curso Superior de Engenharia de Computação}
+\def\siglaccsec{{\small CCSEC}}
+\def\ccsec{\small CCSEC}
+\def\filiacaoccsec{{\small CCSEC/DEC/DGCBJESUS/REIT/IFFLU}}
+\def\ccsecend{Av. Dário Vieira Borges, n.º 235, Parque Trevo, Bom Jesus do Itabapoana, RJ}
+\def\cepunb{28360-000}
+\def\ccsectelefone{+55 22 3833 9850}
+\def\ccsecurl{\href{https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/cursos/cursos-superiores/bacharelado-em-engenharia-da-computacao}{CCSEC}}
+\def\ccsecemail{\href{mailto:ccseccbji@iff.edu.br}{ccseccbji@iff.edu.br}}
+
+% Sobre o Coordenador de Curso   
+\def\coordccsec{Luiz Carlos Ferreira Garcez, M. Sc.}
+
+% Sobre a FUB/UnB
+\def\IFFBJI{Instituto Federal de Educação, Ciência e Tecnologia Fluminense Campus Bom Jesus do Itabapoana}
+\def\iffbji{{\small IFFluminense Campus Bom Jesus do Itabapoana}}
+
+% Sobre a Direção do Campus Bom Jesus do Itabapoana 
+\def\diretorgeral{Leandro Pereira Costa, D. Sc.}
+\def\diretorensino{Rafael Artur de Paiva Gardoni, M. Sc.}
+\def\diretorpesquisa{Katia Yuri Fausta Kawase, D. Sc.}

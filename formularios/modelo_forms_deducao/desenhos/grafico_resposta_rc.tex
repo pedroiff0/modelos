@@ -1,0 +1,21 @@
+% Gráfico de Resposta ao Degrau - Circuito RC
+% Código pgfplots puro (sem ambientes wrapper)
+
+\begin{axis}[
+    xlabel={Tempo (s)},
+    ylabel={Tensão (V)},
+    width=8cm, height=5cm,
+    grid=none,
+    xmin=0, xmax=5,
+    ymin=0, ymax=1.1,
+    domain=0:5,
+]
+% Resposta ao degrau de RC: V(t) = 1 - exp(-t/RC) com RC=1
+\addplot[blue, line width=2pt, samples=100] {1 - exp(-x)};
+\addlegendentry{Resposta RC};
+
+% Linha de 63.2% (uma constante de tempo)
+\draw[red, dashed] (0, 0.632) -- (1, 0.632);
+\draw[red, dashed] (1, 0) -- (1, 0.632);
+\node[red] at (1.2, 0.6) {\small $\tau$};
+\end{axis}

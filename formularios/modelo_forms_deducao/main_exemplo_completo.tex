@@ -1,0 +1,283 @@
+\documentclass[10pt, a4paper]{article}
+
+% Carrega pacote customizado com todas as configurações
+\usepackage{forms}
+
+\begin{document}
+
+% ============================================================================
+% SEÇÃO 1: EXEMPLO DE FÓRMULAS E CÁLCULOS
+% ============================================================================
+
+\section*{1. Fórmulas e Cálculos}
+
+\formulabox[blue][Senoide Geral]{$\upsilon(t) = V_m \cos(\omega t + \phi)$}{%
+Onde:
+\begin{itemize}
+    \item $V_m$ = amplitude máxima (V)
+    \item $\omega = 2\pi f$ = frequência angular (rad/s)
+    \item $\phi$ = fase inicial (rad)
+\end{itemize}
+}
+
+\vspace{1em}
+
+\subformulabox[purple][Identidade Trigonométrica]{
+$\sin(\omega t \pm 90°) = \pm\cos(\omega t)$
+}
+
+\vspace{1em}
+
+\formulabox[red][Potência Elétrica]{$P = V \cdot I \cdot \cos(\phi)$}{%
+Potência ativa em circuitos CA, onde $\phi$ é o ângulo de defasagem entre V e I.
+}
+
+% ============================================================================
+% SEÇÃO 2: DIAGRAMAS E DESENHOS COM TikZ
+% ============================================================================
+
+\section*{2. Diagramas Vetoriais}
+
+\noindent\textbf{Diagrama Fasorial - Análise de Impedância:}
+
+\begin{TikZDraw}[main phasor diagram]
+  % Eixos
+  \draw[phasor axis] (-1,0) -- (3.5,0) node[right] {Re};
+  \draw[phasor axis] (0,-1) -- (0,3.5) node[above] {Im};
+
+  % Vetor de Impedância Z
+  \draw[phasor voltage] (0,0) -- (35:\VectorMainLength) node[above right] {$\mathbf{Z}$};
+  
+  % Decomposição: R e jX (usando coordenadas cartesianas)
+  \draw[phasor guide, dashed] (2.0, 1.2) -- (2.0, 0) node[below] {$\phi$};
+  \draw[phasor guide, dashed] (0, 0) -- (2.0, 0);
+  
+  % Ângulo φ
+  \draw[angle arc] (0.8, 0) arc (0:35:0.8);
+  
+  % Labels
+  \node[below] at (1.0, -0.3) {$R$ (Real)};
+  \node[right] at (2.1, 0.6) {$X$ (Imag)};
+\end{TikZDraw}
+
+% ============================================================================
+% SEÇÃO 3: CIRCUITOS COM circuitikz
+% ============================================================================
+
+\section*{3. Circuitos Elétricos}
+
+\noindent\textbf{Circuito RLC Série - Domínio do Tempo:}
+
+\begin{CircuitDraw}[circuit, scale=0.9]
+  % Componentes em série
+  \draw (0, 0) to[V=$v(t)$] (0, 2.5);
+  \draw (0, 2.5) to[R=$R$] (2, 2.5);
+  \draw (2, 2.5) to[L=$L$] (4, 2.5);
+  \draw (4, 2.5) to[C=$C$] (6, 2.5);
+  \draw (6, 2.5) -- (6, 0);
+  \draw (6, 0) -- (0, 0);
+  
+  % Corrente
+  \draw[->] (3, 3.2) -- (3.5, 3.2) node[right] {$i(t)$};
+\end{CircuitDraw}
+
+\vspace{1em}
+
+\noindent\textbf{Circuito RLC Paralelo:}
+
+\begin{CircuitDraw}[circuit, scale=0.85]
+  % Fonte de tensão
+  \draw (0, 0) to[V=$\mathbf{V}$] (0, 3);
+  
+  % Ramo R
+  \draw (0, 3) to[short, i=$\mathbf{I}_R$] (1.5, 3) to[R=$R$] (1.5, 0);
+  
+  % Ramo L
+  \draw (1.5, 3) to[short] (3, 3) to[L=$L$, i=$\mathbf{I}_L$] (3, 0);
+  
+  % Ramo C
+  \draw (3, 3) to[short] (4.5, 3) to[C=$C$, i=$\mathbf{I}_C$] (4.5, 0);
+  
+  % Fechamento
+  \draw (0, 0) -- (4.5, 0);
+\end{CircuitDraw}
+
+% ============================================================================
+% SEÇÃO 4: GRÁFICOS COM pgfplots
+% ============================================================================
+
+\section*{4. Gráficos de Funções}
+
+\noindent\textbf{Funções Trigonométricas - Comparação:}
+
+\begin{PlotDraw}[
+  width=10cm, height=6cm,
+  xlabel=Tempo (s), ylabel=Amplitude,
+  legend pos=north east,
+  xtick distance=2, ytick distance=0.5
+]
+  \addplot[blue, thick, domain=0:4*pi, samples=200] {sin(deg(x))};
+  \addlegendentry{$\sin(x)$}
+  
+  \addplot[red, thick, domain=0:4*pi, samples=200] {cos(deg(x))};
+  \addlegendentry{$\cos(x)$}
+\end{PlotDraw}
+
+% ============================================================================
+% SEÇÃO 5: USANDO \inserirdesenho
+% ============================================================================
+
+\section*{5. Sistema Modular de Desenhos}
+
+\noindent O comando \texttt{\textbackslash inserirdesenho} permite carregar desenhos de arquivos 
+modulados na pasta \texttt{desenhos/}.
+
+\vspace{1em}
+
+\noindent\textbf{Exemplo 1: Desenho TikZ Básico}
+
+\inserirdesenho[escala=0.8, titulo=Representação Vetorial]{exemplo_tikz_basico}
+
+\vspace{2em}
+
+\noindent\textbf{Exemplo 2: Circuito RLC}
+
+\inserirdesenho[escala=0.85, titulo=Série RLC com Componentes]{exemplo_circuito_rlc}
+
+\vspace{2em}
+
+\noindent\textbf{Exemplo 3: Gráfico de Ondas}
+
+\inserirdesenho[escala=0.95, titulo=Ondas Senoidais e Cosseno]{exemplo_grafico_onda}
+
+% ============================================================================
+% SEÇÃO 6: RECURSOS ADICIONAIS
+% ============================================================================
+
+\section*{6. Macros Utilitárias}
+
+\noindent\textbf{Operadores e Transformadas:}
+
+Transformada de Laplace: $\Laplace{f(t)}$ ou $\Laplace{e^{-t}}$
+
+Transformada Inversa: $\InvLaplace{F(s)}$
+
+Transformada de Fourier: $\Fourier{f(t)}$
+
+Resíduo: $\Res_{z=z_0} \frac{1}{z-a}$
+
+\vspace{1em}
+
+\noindent\textbf{Constantes com destaque:}
+
+\constbox[red]{$\pi$}{3.14159...}
+\constbox[blue]{$e$}{2.71828...}
+\constbox[green]{$\phi$ (Razão Áurea)}{1.61803...}
+
+% ============================================================================
+% SEÇÃO 7: AMBIENTES PREDITÍNIDOS
+% ============================================================================
+
+\section*{7. Ambientes Predefinidos}
+
+\noindent\textbf{Ambiente para Deduções:}
+
+\begin{deducao}[Demonstração de Identidade Trigonométrica]
+  A identidade $\sin^2(\theta) + \cos^2(\theta) = 1$ é fundamental.
+\end{deducao}
+
+\deducaostep[blue]{Passo 1 - Definição}{
+Para qualquer ângulo $\theta$, temos:
+\[ \sin(\theta) = \frac{\text{oposto}}{\text{hipotenusa}}, \quad \cos(\theta) = \frac{\text{adjacente}}{\text{hipotenusa}} \]
+}
+
+\deducaostep[purple]{Passo 2 - Teorema de Pitágoras}{
+\[ \text{oposto}^2 + \text{adjacente}^2 = \text{hipotenusa}^2 \]
+}
+
+\deducaostep[orange]{Passo 3 - Conclusão}{
+Dividindo por $\text{hipotenusa}^2$:
+\[ \sin^2(\theta) + \cos^2(\theta) = 1 \]
+}
+
+% ============================================================================
+% SEÇÃO 8: TABELAS COM SIUNITX
+% ============================================================================
+
+\section*{8. Tabelas e Dados}
+
+\noindent\textbf{Comparação de Componentes no Domínio CA:}
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+  \toprule
+  \textbf{Elemento} & \textbf{Tempo} & \textbf{Frequência} & \textbf{Defasagem} \\
+  \midrule
+  Resistor & $v = Ri$ & $\mathbf{V} = R\mathbf{I}$ & Em fase \\
+  Indutor & $v = L\frac{di}{dt}$ & $\mathbf{V} = j\omega L \mathbf{I}$ & Atraso \\
+  Capacitor & $i = C\frac{dv}{dt}$ & $\mathbf{V} = \frac{\mathbf{I}}{j\omega C}$ & Avanço \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================================
+% SEÇÃO 9: EQUAÇÕES NUMERADAS
+% ============================================================================
+
+\section*{9. Equações Numeradas}
+
+Frequência angular:
+\begin{equation}
+  \omega = 2\pi f
+\end{equation}
+
+Período:
+\begin{equation}
+  T = \frac{1}{f} = \frac{2\pi}{\omega}
+\end{equation}
+
+Impedância complexa:
+\begin{equation}
+  Z = R + j(X_L - X_C) = |Z|e^{j\phi}
+\end{equation}
+
+% ============================================================================
+% REFERÊNCIA RÁPIDA
+% ============================================================================
+
+\newpage
+
+\section*{Referência Rápida - Comandos Principais}
+
+\noindent\textbf{1. Fórmulas e Cálculos:}
+\begin{verbatim}
+  \formulabox[cor][titulo]{fórmula}{descrição}
+  \subformulabox[cor][titulo]{fórmula}
+  \calcbox[cor][titulo]{fórmula}{descrição}
+\end{verbatim}
+
+\noindent\textbf{2. Desenhos Internos:}
+\begin{verbatim}
+  \begin{TikZDraw}[opções] ... \end{TikZDraw}
+  \begin{CircuitDraw}[opções] ... \end{CircuitDraw}
+  \begin{PlotDraw}[opções] ... \end{PlotDraw}
+\end{verbatim}
+
+\noindent\textbf{3. Desenhos Modulados (pasta desenhos/):}
+\begin{verbatim}
+  \inserirdesenho{nome_arquivo}
+  \inserirdesenho[escala=0.8, titulo=Título]{nome_arquivo}
+  \inserirTikZ{nome}    % atalho
+  \inserirCircuito{nome}  % atalho
+  \inserirGrafico{nome}   % atalho
+\end{verbatim}
+
+\noindent\textbf{4. Operadores e Transformadas:}
+\begin{verbatim}
+  \Laplace{f(t)}, \InvLaplace{F(s)}
+  \Fourier{f(t)}
+  \Res (resíduo)
+  \pv (valor principal)
+\end{verbatim}
+
+\end{document}

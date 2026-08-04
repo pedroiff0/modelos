@@ -1,0 +1,215 @@
+% ============================
+% LEIAUTE DE EXIBIÇÃO
+% ============================
+% Require pdfpages for including PDFs
+\RequirePackage{pdfpages}
+
+\newcommand{\capitulo}[1]{
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{#1}}
+    \vspace{\baselineskip}
+  \end{center}
+}
+
+\newcommand{\capitulolista}[1]{
+  \phantomsection
+  \begin{flushleft}
+    \textbf{\MakeUppercase{#1}}
+    \vspace{\baselineskip}
+  \end{flushleft}
+}
+
+\newcommand{\capitulosumario}[1]{
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{#1}}
+    \vspace{\baselineskip}
+  \end{center}
+  % Add small vertical gap and write plain titled section into the TOC so
+  % the entry aligns with the section number column on the left.
+  \addtocontents{toc}{\protect\addvspace{1em}}%
+  \addcontentsline{toc}{section}{\protect\textcolor{chapterhead}{#1}}
+}
+
+% Comandos para Anexos e Apêndices: exibem "Anexo A - Título" / "Apêndice A - Título"
+\newcounter{anexo}
+\newcounter{apendice}
+
+\newcommand{\capituloanexo}[1]{%
+  \refstepcounter{anexo}%
+  % Reinicia contadores de floats/equações para o anexo e ajusta o estilo de numeração
+  \setcounter{lstlisting}{0}% reset listing number
+  \renewcommand{\thelstlisting}{\Alph{anexo}.\arabic{lstlisting}}%
+  % Ajustar contador de 'algoritmo' (used by \algoritmocaption)
+  \setcounter{algoritmo}{0}%
+  \renewcommand{\thealgoritmo}{\Alph{anexo}.\arabic{algoritmo}}%
+  \setcounter{figure}{0}% reset figures
+  \renewcommand{\thefigure}{\Alph{anexo}.\arabic{figure}}%
+  \setcounter{table}{0}% reset tables
+  \renewcommand{\thetable}{\Alph{anexo}.\arabic{table}}%
+  \setcounter{equation}{0}% reset equations
+  \renewcommand{\theequation}{\Alph{anexo}.\arabic{equation}}%
+  % Reinicia e configura numeração de seções dentro do anexo: A.1, A.1.1
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesection}{\Alph{anexo}.\arabic{section}}%
+  \renewcommand{\thesubsection}{\Alph{anexo}.\arabic{section}.\arabic{subsection}}%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{Anexo \Alph{anexo} - #1}}
+    \vspace{\baselineskip}
+  \end{center}
+    \addtocontents{toc}{\protect\addvspace{1em}}%
+    \addcontentsline{toc}{section}{\protect\textcolor{chapterhead}{\protect{Anexo \Alph{anexo} - #1}}}
+}
+
+\newcommand{\capituloapendice}[1]{%
+  \refstepcounter{apendice}%
+  % Reinicia contadores e usa letra do apêndice na numeração
+  \setcounter{lstlisting}{0}%
+  \renewcommand{\thelstlisting}{\Alph{apendice}.\arabic{lstlisting}}%
+  \setcounter{algoritmo}{0}%
+  \renewcommand{\thealgoritmo}{\Alph{apendice}.\arabic{algoritmo}}%
+  \setcounter{figure}{0}%
+  \renewcommand{\thefigure}{\Alph{apendice}.\arabic{figure}}%
+  \setcounter{table}{0}%
+  \renewcommand{\thetable}{\Alph{apendice}.\arabic{table}}%
+  \setcounter{equation}{0}%
+  \renewcommand{\theequation}{\Alph{apendice}.\arabic{equation}}%
+  % Reinicia e configura numeração de seções dentro do apêndice: A.1, A.1.1
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesection}{\Alph{apendice}.\arabic{section}}%
+  \renewcommand{\thesubsection}{\Alph{apendice}.\arabic{section}.\arabic{subsection}}%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{Apêndice \Alph{apendice} - #1}}
+    \vspace{\baselineskip}
+  \end{center}
+    \addtocontents{toc}{\protect\addvspace{1em}}%
+    \addcontentsline{toc}{section}{\protect\textcolor{chapterhead}{\protect{Apêndice \Alph{apendice} - #1}}}%
+}
+
+% --- Partes (ex: I Parte Um) ---
+\newcounter{parte}
+% nome do arquivo .toc específico para a parte atual (ex: ptcI)
+\newcommand{\currentparttocname}{}
+\newcommand{\parte}[1]{%
+  \cleardoublepage
+  \refstepcounter{parte}%
+  % define nome do arquivo de mini-toc para esta parte
+  \edef\currentparttocname{ptc\Roman{parte}}%
+  % garante criação do arquivo de mini-toc (vazio inicialmente)
+  % Expand the macro before calling \addtocontents so the real filename is used.
+  \begingroup\edef\ptcname{\currentparttocname}\expandafter\addtocontents\expandafter{\ptcname}{}\endgroup%
+  \addtocontents{toc}{\protect\addvspace{8pt}}%
+  \phantomsection
+  % Write a single, uppercased part label into the TOC so it appears as
+  % "I PARTE A1" centered in the toc renderer.
+  \addcontentsline{toc}{part}{\protect\MakeUppercase{\Roman{parte}~Parte~#1}}%
+  % Apresenta a parte centralizada verticalmente, com rótulo "PARTE I" acima do título
+  \vspace*{\fill}
+  \begin{center}
+    {\large\bfseries\MakeUppercase{PARTE \Roman{parte}} \\}%
+    \vspace{1.5\baselineskip}%
+    {\fontsize{18}{20}\selectfont\bfseries\MakeUppercase{#1}}%
+  \end{center}
+  \vspace*{\fill}
+  % Página de parte sem cabeçalho/rodapé
+  \thispagestyle{empty}
+  \clearpage
+}
+
+% Control header marks: sections set the right mark; subsections/subsubsections should not
+% override it so the header stays at "Capítulo N - Título" (section-level).
+\renewcommand{\sectionmark}[1]{%
+  \markright{Capítulo~\thesection\ --- #1}%
+  % se estivermos dentro de uma parte, registre esta seção no mini-toc da parte
+  \makeatletter
+  \ifx\currentparttocname\@empty\else
+    % Expand the current part toc filename, then write the contentsline into it
+    \begingroup\edef\ptcname{\currentparttocname}\expandafter\addtocontents\expandafter{\ptcname}{\protect\contentsline{section}{\protect\numberline{\thesection}#1}{\thepage}}\endgroup%
+  \fi
+  \makeatother
+}
+\renewcommand{\subsectionmark}[1]{}%
+\renewcommand{\subsubsectionmark}[1]{}%
+
+\addto\captionsbrazilian{%
+  \renewcommand{\listfigurename}{\bfseries\MakeUppercase{Figuras}}%
+  \renewcommand{\listtablename}{}%
+}
+
+% Ajusta margens para 2cm conforme solicitado
+\geometry{a4paper,left=2cm,right=2cm,top=2cm,bottom=2cm}
+
+% Garantir headheight suficiente para fancyhdr
+\setlength{\headheight}{16pt}
+
+% Cabeçalho: página à esquerda; capítulo.seção alinhado à direita
+\fancypagestyle{textualbar}{%
+  % Cabeçalho/rodapé para páginas textuais apenas
+  \fancyhf{}%
+  % Número de página à esquerda no header
+  \fancyhead[L]{\small\thepage}%
+  \fancyhead[R]{\small\itshape\rightmark}%
+  \fancyfoot[L]{\small\shortinstituicao}%
+  \fancyfoot[R]{\small\disciplinaFormatada}%
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\fancypagestyle{posttextual}{%
+  \fancyhf{}
+  \fancyhead[R]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[R]{\thepage}
+  \fancyfoot[L]{\local}
+  \fancyfoot[C]{\ano}
+  \fancyfoot[R]{\estado}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.5pt}
+}
+
+% Redefine native list commands to use \capitulo{Lista de ...} then input .loX
+\makeatletter
+\renewcommand{\listoffigures}{%
+  % \clearpage
+  \capitulolista{Lista de Figuras}%
+  \@starttoc{lof}%
+}
+\renewcommand{\listoftables}{%
+  % \clearpage
+  \capitulolista{Lista de Tabelas}%
+  \@starttoc{lot}%
+}
+\renewcommand{\listofgraficos}{%
+  % \clearpage
+  \capitulolista{Lista de Gráficos}%
+  \@starttoc{lgr}%
+}
+\renewcommand{\listofquadros}{%
+  % \clearpage
+  \capitulolista{Lista de Quadros}%
+  \@starttoc{loq}%
+}
+\renewcommand{\listofalgoritmos}{%
+  % \clearpage
+  \capitulolista{Lista de Algoritmos}%
+  \@starttoc{loa}%
+}
+\renewcommand{\listofequationlist}{%
+  % \clearpage
+  \capitulolista{Lista de Equações}%
+  \@starttoc{loe}%
+}
+\makeatother
+
+% Garantir que equações usem numeração por seção (ex.: 1.2)
+\numberwithin{equation}{section}

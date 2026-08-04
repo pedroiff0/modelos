@@ -1,0 +1,11 @@
+% Circuito com Capacitor Simples - Fonte AC e Capacitor
+% Código circuitikz puro (sem ambientes wrapper)
+
+\draw (0, 0) to[sV, l^=$V_m\sin(\omega t)$] (0, 3)
+      to[short] (2, 3)
+      to[C, l_=$C$] (2, 0)
+      to[short] (0, 0);
+
+% Etiqueta tensão/corrente
+\node[right] at (3, 1.5) {\small $Z_C = -j\frac{1}{\omega C}$};
+\node[right] at (3, 1) {\small I adianta $90^\circ$};

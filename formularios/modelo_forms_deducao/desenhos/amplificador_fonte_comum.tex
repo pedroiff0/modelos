@@ -1,0 +1,29 @@
+% Amplificador Fonte Comum - Configuração com MOSFET N
+% Código circuitikz puro (sem ambientes wrapper)
+
+% Fonte de alimentação
+\draw (0, 4) to[sI, l=$V_{DD}$] (0, 3)
+      to[short] (1.5, 3);
+
+% Drain resistor
+\draw (1.5, 3) to[R, l=$R_d$] (1.5, 2)
+      to[short] (0, 2);
+
+% MOSFET (FET com 3 terminais)
+\draw (1.5, 2) -- (2, 2);  % Saída drain
+\draw (2.2, 2) circle (0.3);  % Símbolo FET
+\draw (2.5, 2.3) to[short] (3, 2.3);  % Gate
+\draw (2.5, 1.7) to[short] (3, 1.7);  % Source
+
+% Gate input
+\draw (2.5, 2.3) to[short] (1.2, 2.3)
+      to[R, l=$R_g$] (0.5, 2.3)
+      to[sV, l=$V_{in}$] (0.5, 1);
+
+% Source to ground
+\draw (2.5, 1.7) -- (2.5, 1)
+      to[short] (0.5, 1);
+
+% Output
+\draw (1.5, 2) to[open] (3.5, 2);
+\node[right] at (3.5, 2) {\small $V_{out}$};

@@ -1,0 +1,281 @@
+\documentclass[10pt, a4paper]{article}
+
+% Carrega pacote customizado com todas as configurações
+\usepackage{forms}
+
+\begin{document}
+
+\begin{multicols*}{3}
+
+% ============================================================================
+% SEÇÃO 1: FÓRMULAS FUNDAMENTAIS
+% ============================================================================
+
+\section*{1. Eletricidade Fundamental}
+
+\formulabox[blue][Senoide Geral]{$\upsilon(t) = V_m \cos(\omega t + \phi)$}{%
+\begin{itemize}
+    \item $V_m$ = amplitude máxima
+    \item $\omega = 2\pi f$ = frequência angular (rad/s)
+    \item $\phi$ = fase inicial (rad)
+    \item $T = 1/f$ = período (s)
+\end{itemize}
+}
+
+\subformulabox[purple][\small Relação Trigonométrica]{
+\sin(\omega t \pm 90°) = \pm\cos(\omega t)
+}
+
+\formulabox[red][Lei de Ohm]{$V = I \cdot R$}{%
+\begin{itemize}
+    \item $V$ = tensão (volts)
+    \item $I$ = corrente (amperes)
+    \item $R$ = resistência (ohms)
+\end{itemize}
+}
+
+\subformulabox[green][\small Potência]{$P = V \cdot I = I^2 R = \frac{V^2}{R}$}
+
+\formulabox[orange][Transformação Fasorial]{$\upsilon(t) = V_m\cos(\omega t + \phi) \leftrightarrow \mathbf{V} = V_m\angle\phi$}{%
+Equivalência entre domínio do tempo e domínio fasorial
+}
+
+% ============================================================================
+% SEÇÃO 2: DIAGRAMAS FASORIAIS E VETORIAIS
+% ============================================================================
+
+\section*{2. Representação Fasorial}
+
+\noindent\textbf{Fasor Simples - Tensão e Corrente:}
+
+\inserirdesenho[escala=0.75, titulo=Diagrama Fasorial]{diagrama_fasorial_simples}
+
+\vspace{0.8em}
+
+\noindent\textbf{Impedância Complexa:}
+
+\inserirdesenho[escala=0.7, titulo=Impedância RLC]{diagrama_impedancia_rlc}
+
+\vspace{0.8em}
+
+\noindent\textbf{Triângulo de Potência:}
+
+\inserirdesenho[escala=0.7, titulo=Potência CA]{diagrama_triangulo_potencia}
+
+% ============================================================================
+% SEÇÃO 3: CIRCUITOS PASSIVOS - DOMÍNIO DO TEMPO
+% ============================================================================
+
+\section*{3. Componentes Básicos}
+
+\formulabox[blue][Resistor]{$v(t) = R \cdot i(t)$}{
+Relação direta tensão-corrente
+}
+
+\inserirdesenho[escala=0.8, titulo=Resistor]{circuito_resistor}
+
+\vspace{0.6em}
+
+\formulabox[blue][Indutor]{$v(t) = L \frac{di}{dt}$}{
+Armazena energia em campo magnético
+}
+
+\inserirdesenho[escala=0.8, titulo=Indutor]{circuito_indutor}
+
+\vspace{0.6em}
+
+\formulabox[blue][Capacitor]{$i(t) = C \frac{dv}{dt}$}{
+Armazena energia em campo elétrico
+}
+
+\inserirdesenho[escala=0.8, titulo=Capacitor]{circuito_capacitor}
+
+% ============================================================================
+% SEÇÃO 4: IMPEDÂNCIAS NO DOMÍNIO FASORIAL
+% ============================================================================
+
+\section*{4. Domínio da Frequência}
+
+\formulabox[green][Impedância Resistiva]{$\mathbf{Z}_R = R$}{
+Mesma em CA e CC
+}
+
+\formulabox[green][Reatância Indutiva]{$\mathbf{Z}_L = j\omega L$}{
+Corrente atrasa 90°
+}
+
+\formulabox[green][Reatância Capacitiva]{$\mathbf{Z}_C = -j\frac{1}{\omega C}$}{
+Corrente adianta 90°
+}
+
+% ============================================================================
+% SEÇÃO 5: CIRCUITOS RLC
+% ============================================================================
+
+\section*{5. Circuitos RLC}
+
+\formulabox[red][Impedância RLC Série]{$\mathbf{Z} = R + j(\omega L - \frac{1}{\omega C})$}{%
+Ressonância: $\omega_0 = \frac{1}{\sqrt{LC}}$
+}
+
+\inserirdesenho[escala=0.75, titulo=RLC Série]{circuito_rlc_serie}
+
+\vspace{0.6em}
+
+\inserirdesenho[escala=0.7, titulo=RLC Paralelo]{circuito_rlc_paralelo}
+
+\vspace{0.6em}
+
+\inserirdesenho[escala=0.8, titulo=Ganho RLC]{grafico_resposta_frequencia}
+
+% ============================================================================
+% SEÇÃO 6: RETIFICADORES
+% ============================================================================
+
+\section*{6. Retificação}
+
+\formulabox[orange][Meia-Onda]{$V_{avg} = \frac{V_m}{\pi}$}{
+Eficiência: 40.6\%
+}
+
+\inserirdesenho[escala=0.8, titulo=Meia-Onda]{circuito_retificador_meia_onda}
+
+\vspace{0.6em}
+
+\formulabox[orange][Onda Completa]{$V_{avg} = \frac{2V_m}{\pi}$}{
+Eficiência: 81.2\%
+}
+
+\inserirdesenho[escala=0.75, titulo=Ponte Completa]{retificador_onda_completa}
+
+% ============================================================================
+% SEÇÃO 7: FILTROS
+% ============================================================================
+
+\section*{7. Filtragem}
+
+\formulabox[purple][Passa-Baixas]{$f_c = \frac{1}{2\pi RC}$}{
+Atenua altas frequências
+}
+
+\inserirdesenho[escala=0.8, titulo=Passa-Baixas]{circuito_filtro_passa_baixas}
+
+\vspace{0.6em}
+
+\formulabox[purple][Passa-Altas]{$f_c = \frac{1}{2\pi RC}$}{
+Bloqueia baixas frequências
+}
+
+\inserirdesenho[escala=0.8, titulo=Passa-Altas]{circuito_filtro_passa_altas}
+
+\vspace{0.6em}
+
+\inserirdesenho[escala=0.85, titulo=Resposta Filtro]{grafico_filtro_resposta}
+
+% ============================================================================
+% SEÇÃO 8: AMPLIFICADORES COM TRANSISTOR
+% ============================================================================
+
+\section*{8. Amplificadores BJT}
+
+\formulabox[blue][Emissor Comum]{$A_v = -\frac{R_c}{r_e}$}{
+Transistor NPN
+}
+
+\inserirdesenho[escala=0.75, titulo=Emissor Comum]{amplificador_emissor_comum}
+
+\vspace{0.6em}
+
+\formulabox[blue][Fonte Comum]{$A_v = -g_m(R_d \parallel R_L)$}{
+MOSFET canal N
+}
+
+\inserirdesenho[escala=0.75, titulo=Fonte Comum]{amplificador_fonte_comum}
+
+% ============================================================================
+% SEÇÃO 9: AMPLIFICADORES OPERACIONAIS
+% ============================================================================
+
+\section*{9. Op-Amps}
+
+\formulabox[green][Amplificador Inversor]{$A_v = -\frac{R_f}{R_i}$}{
+Sinal invertido
+}
+
+\inserirdesenho[escala=0.75, titulo=Inversor]{opamp_amplificador_inversor}
+
+\vspace{0.6em}
+
+\formulabox[green][Não-Inversor]{$A_v = 1 + \frac{R_f}{R_i}$}{
+Sinal não-invertido
+}
+
+\inserirdesenho[escala=0.75, titulo=Não-Inversor]{opamp_amplificador_nao_inversor}
+
+\vspace{0.6em}
+
+\formulabox[green][Comparador]{Saída: alto/baixo}{
+Sem realimentação
+}
+
+\inserirdesenho[escala=0.75, titulo=Comparador]{opamp_comparador}
+
+\vspace{0.6em}
+
+\inserirdesenho[escala=0.7, titulo=Filtro Ativo]{circuito_filtro_ativo}
+
+% ============================================================================
+% SEÇÃO 10: GRÁFICOS DE RESPOSTA
+% ============================================================================
+
+\section*{10. Análise de Sinais}
+
+\inserirdesenho[escala=0.85, titulo=Ondas Trigonométricas]{grafico_trigonometrico}
+
+\vspace{0.6em}
+
+\inserirdesenho[escala=0.85, titulo=Resposta RC]{grafico_resposta_rc}
+
+\vspace{0.6em}
+
+\inserirdesenho[escala=0.85, titulo=Magnitude Bode]{grafico_bode_magnitude}
+
+\vspace{0.6em}
+
+\inserirdesenho[escala=0.85, titulo=Fase Bode]{grafico_bode_fase}
+
+% ============================================================================
+% SEÇÃO 11: TRANSFORMADORES
+% ============================================================================
+ 
+\section*{11. Magnéticos}
+
+\formulabox[orange][Transformador]{$\frac{V_p}{V_s} = \frac{N_p}{N_s}$}{
+Transferência de energia AC
+}
+
+\inserirdesenho[escala=0.8, titulo=Transformador]{circuito_transformador}
+
+\vspace{0.6em}
+
+\inserirdesenho[escala=0.8, titulo=Bobina]{circuito_bobina}
+
+% ============================================================================
+% SEÇÃO 12: TRANSFORMADAS
+% ============================================================================
+
+\section*{12. Transformadas}
+
+\formulabox[purple][Laplace]{$\Laplace{f(t)} = \int_0^\infty e^{-st}f(t)dt$}{
+Domínio $s$
+}
+
+\formulabox[purple][Fourier]{$\Fourier{f(t)} = F(j\omega)$}{
+Domínio frequência
+}
+
+% ============================================================================
+
+\end{multicols*}
+
+\end{document}

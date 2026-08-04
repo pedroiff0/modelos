@@ -5,37 +5,126 @@
 \pagestyle{empty}
 \hypersetup{pageanchor=false}
 
-\edef\caminhopretex{./relatorio_2/pretextuais}
-\edef\caminhotex{./relatorio_2/textuais}
-\edef\caminhopostex{./relatorio_2/postextuais}
+\edef\caminhopretex{pretextuais}
+\edef\caminhotex{textuais}
+\edef\caminhopostex{postextuais}
 
-\incluircapa{\capa}
+% Helper: pretextual elements should not force blank pages; always use \clearpage
+% (textual area will later switch to two-sided margins and optionally force
+% start on recto).
+\newcommand{\startpretextual}{\clearpage}
+
+\IfStrEq{\capa}{sim}{%
+	\IfFileExists{\caminhopretex/01-capa}{%
+		\startpretextual
+		\include{\caminhopretex/01-capa}%
+	}{\textbf{Erro: Arquivo de capa.tex não encontrado.}}%
+}{}
+\IfStrEq{\mostrarlombada}{sim}{%
+	\IfFileExists{\caminhopretex/01-lombada}{%
+		\startpretextual
+		\include{\caminhopretex/01-lombada}%
+	}{\textbf{Erro: Arquivo de lombada.tex não encontrado.}}%
+}{}
 
 \setcounter{page}{1}
 
-\incluirfolhaderosto{\folhaderosto}
-\incluirfichacatalografica{\fichacatalografica}
-\incluirerrata{\errata}
-\incluirfolhaaprovacao{\folhaaprovacao}
-\includedicatoria{\dedicatoria}
-\incluiragradecimentos{\agradecimentos}
-\incluirepigrafe{\epigrafe}
-\incluirresumo{\resumo}
-\incluirabstract{\abstract}
-\incluirlistailustracoes{\figuras}
-\incluirlistatabelas{\tabelas}
-\incluirlistasiglas{\listasiglas}
-\incluirlistasimbolos{\listasimbolos}
-\incluirsumario{\sumario}
+\IfStrEq{\folhaderosto}{sim}{%
+	\IfFileExists{\caminhopretex/02-folharosto}{%
+		\startpretextual
+		\include{\caminhopretex/02-folharosto}%
+	}{\textbf{Erro: Arquivo de folharosto.tex não encontrado.}}%
+}{}
+% ficha catalografica must be printed on verso of folha de rosto: include immediately
+\IfStrEq{\fichacatalografica}{sim}{%
+	\IfFileExists{\caminhopretex/fichaCatalografica.pdf}{%
+		% include on the following page (verso) without advancing to next recto
+		\includepdf[pages=-,pagecommand={\thispagestyle{empty}\addtocounter{page}{-1}},fitpaper=true]{\caminhopretex/fichaCatalografica.pdf}%
+	}{\textbf{Erro: Arquivo de ficha-catalografica.pdf não encontrado.}}%
+}{}
+\IfStrEq{\errata}{sim}{%
+	\IfFileExists{\caminhopretex/07-errata}{%
+		\startpretextual
+		\include{\caminhopretex/07-errata}%
+	}{\textbf{Erro: Arquivo de errata.tex não encontrado.}}%
+}{}
+\IfStrEq{\folhaaprovacao}{sim}{%
+	\IfFileExists{\caminhopretex/08-folha-aprovacao}{%
+		\startpretextual
+		\include{\caminhopretex/08-folha-aprovacao}%
+	}{\textbf{Erro: Arquivo de folha-aprovacao.tex não encontrado.}}%
+}{}
+\IfStrEq{\dedicatoria}{sim}{%
+	\IfFileExists{\caminhopretex/09-dedicatoria}{%
+		\startpretextual
+		\include{\caminhopretex/09-dedicatoria}%
+	}{\textbf{Erro: Arquivo de dedicatoria.tex não encontrado.}}%
+}{}
+\IfStrEq{\agradecimentos}{sim}{%
+	\IfFileExists{\caminhopretex/10-agradecimentos}{%
+		\startpretextual
+		\include{\caminhopretex/10-agradecimentos}%
+	}{\textbf{Erro: Arquivo de agradecimentos.tex não encontrado.}}%
+}{}
+\IfStrEq{\epigrafe}{sim}{%
+	\IfFileExists{\caminhopretex/11-epigrafe}{%
+		\startpretextual
+		\include{\caminhopretex/11-epigrafe}%
+	}{\textbf{Erro: Arquivo de epigrafe.tex não encontrado.}}%
+}{}
+\IfStrEq{\resumo}{sim}{%
+	\IfFileExists{\caminhopretex/12-resumo}{%
+		\startpretextual
+		\include{\caminhopretex/12-resumo}%
+	}{\textbf{Erro: Arquivo de resumo.tex não encontrado.}}%
+}{}
+\IfStrEq{\abstract}{sim}{%
+	\IfFileExists{\caminhopretex/13-abstract}{%
+		\startpretextual
+		\include{\caminhopretex/13-abstract}%
+	}{\textbf{Erro: Arquivo de abstract.tex não encontrado.}}%
+}{}
+\IfStrEq{\figuras}{sim}{%
+	\IfFileExists{\caminhopretex/03-ilustracoes}{%
+		\startpretextual
+		\include{\caminhopretex/03-ilustracoes}%
+	}{\textbf{Erro: Arquivo de ilustracoes.tex não encontrado.}}%
+}{}
+\IfStrEq{\listasiglas}{sim}{%
+	\IfFileExists{\caminhopretex/14-lista-siglas}{%
+		\startpretextual
+		\include{\caminhopretex/14-lista-siglas}%
+	}{\textbf{Erro: Arquivo de lista-siglas.tex não encontrado.}}%
+}{}
+\IfStrEq{\listasimbolos}{sim}{%
+	\IfFileExists{\caminhopretex/15-lista-simbolos}{%
+		\startpretextual
+		\include{\caminhopretex/15-lista-simbolos}%
+	}{\textbf{Erro: Arquivo de lista-simbolos.tex não encontrado.}}%
+}{}
+\IfStrEq{\sumario}{sim}{%
+	\IfFileExists{\caminhopretex/05-sumario}{%
+		\startpretextual
+		\include{\caminhopretex/05-sumario}%
+	}{\textbf{Erro: Arquivo de 05-sumario.tex não encontrado.}}%
+}{}
 
-\clearpage
+% Before starting textual material: if two-sided, start on recto (odd page),
+% then apply textual (mirror) margins and enable recto-only sections.
+\IfStrEq{\frenteVerso}{sim}{\cleardoublepage}{\clearpage}
+\applyTextualMargins
+% enable recto-only sections only when frenteVerso==sim
+\IfStrEq{\frenteVerso}{sim}{\enableRectoSections}{}
 \hypersetup{pageanchor=true}
 \pagestyle{textualbar}
-\IfStrEq{\introducao}{sim}{\IfFileExists{\caminhotex/01-introducao.tex}{\input{\caminhotex/01-introducao}}{\textbf{Erro: Arquivo de introducao.tex não encontrado.}}}{}
-\IfStrEq{\metodologia}{sim}{\IfFileExists{\caminhotex/02-metodologia.tex}{\input{\caminhotex/02-metodologia}}{\textbf{Erro: Arquivo de metodologia.tex não encontrado.}}}{}
-\IfStrEq{\resultados}{sim}{\IfFileExists{\caminhotex/03-resultados.tex}{\input{\caminhotex/03-resultados}}{\textbf{Erro: Arquivo de resultados.tex não encontrado.}}}{}
-\IfStrEq{\conclusao}{sim}{\IfFileExists{\caminhotex/04-conclusoes.tex}{\input{\caminhotex/04-conclusoes}}{\textbf{Erro: Arquivo de conclusoes.tex não encontrado.}}}{}
+\IfStrEq{\introducao}{sim}{\IfFileExists{\caminhotex/01-introducao.tex}{\include{\caminhotex/01-introducao}}{\textbf{Erro: Arquivo de introducao.tex não encontrado.}}}{}
+\IfStrEq{\metodologia}{sim}{\IfFileExists{\caminhotex/02-metodologia.tex}{\include{\caminhotex/02-metodologia}}{\textbf{Erro: Arquivo de metodologia.tex não encontrado.}}}{}
+\IfStrEq{\resultados}{sim}{\IfFileExists{\caminhotex/03-resultados.tex}{\include{\caminhotex/03-resultados}}{\textbf{Erro: Arquivo de resultados.tex não encontrado.}}}{}
+\IfStrEq{\conclusao}{sim}{\IfFileExists{\caminhotex/04-conclusoes.tex}{\include{\caminhotex/04-conclusoes}}{\textbf{Erro: Arquivo de conclusoes.tex não encontrado.}}}{}
 \clearpage
+\resetMargins
+\IfStrEq{\frenteVerso}{sim}{\disableRectoSections}{}
+
 
 \pagestyle{posttextual}
 \makeatletter
@@ -43,8 +132,8 @@
 \makeatother
 \newpage
 
-\incluirreferencias{\referencias}
-\incluirglossario{\glossariosec}
-\incluirapendices{\apendices}
-\incluiranexos{\anexos}
-\incluirindice{\indice}
+\IfStrEq{\referencias}{sim}{\IfFileExists{\caminhopostex/01-referencias}{\include{\caminhopostex/01-referencias}}{\textbf{Erro: Arquivo de referencias.tex não encontrado.}}}{}
+\IfStrEq{\glossariosec}{sim}{\IfFileExists{\caminhopostex/02-glossario}{\include{\caminhopostex/02-glossario}}{\textbf{Erro: Arquivo de glossario.tex não encontrado.}}}{}
+\IfStrEq{\apendices}{sim}{\IfFileExists{\caminhopostex/03-apendice}{\include{\caminhopostex/03-apendice}}{\textbf{Erro: Arquivo de apendice.tex não encontrado.}}}{}
+\IfStrEq{\anexos}{sim}{\IfFileExists{\caminhopostex/04-anexos}{\include{\caminhopostex/04-anexos}}{\textbf{Erro: Arquivo de anexos.tex não encontrado.}}}{}
+\IfStrEq{\indice}{sim}{\IfFileExists{\caminhopostex/05-indices}{\include{\caminhopostex/05-indices}}{\textbf{Erro: Arquivo de indices.tex não encontrado.}}}{}

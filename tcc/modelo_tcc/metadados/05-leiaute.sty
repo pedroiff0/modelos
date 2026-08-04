@@ -1,82 +1,278 @@
 % ============================
 % LEIAUTE DE EXIBIÇÃO
 % ============================
+\RequirePackage{pdfpages}
 
-\newcommand{\capitulo}[1]{
+\newcounter{anexo}
+\newcounter{apendice}
+
+\newcommand{\capitulo}[1]{%
   \phantomsection
   \begin{center}
-    \textbf{\MakeUppercase{#1}}
+    \textbf{\MakeUppercase{#1}}%
     \vspace{\baselineskip}
   \end{center}
 }
 
-\newcommand{\capitulosumario}[1]{
+\newcommand{\capitulolista}[1]{%
+  \phantomsection
+  \begin{flushleft}
+    \textbf{\MakeUppercase{#1}}%
+    \vspace{\baselineskip}
+  \end{flushleft}
+}
+
+\newcommand{\capitulosumario}[1]{%
   \phantomsection
   \begin{center}
-    \textbf{\MakeUppercase{#1}}
+    \textbf{\MakeUppercase{#1}}%
     \vspace{\baselineskip}
   \end{center}
-  \addcontentsline{toc}{section}{\protect\numberline{}\textbf{\MakeUppercase{#1}}}
+  %\addtocontents{toc}{\protect\addvspace{1em}}%
+  % Add an empty \numberline so the title aligns where section titles begin
+  \addcontentsline{toc}{section}{\protect\numberline{}\protect{#1}}%
 }
 
-\newcommand{\incluirarquivo}[3]{%
-  \IfStrEq{#1}{sim}{%
-    \IfFileExists{#2}{\include{#2}}{\textbf{Erro: #3 não encontrado.}}%
-  }{}%
+\newcommand{\capituloanexo}[1]{%
+  \refstepcounter{anexo}%
+  \setcounter{lstlisting}{0}% 
+  \renewcommand{\thelstlisting}{\Alph{anexo}.\arabic{lstlisting}}%
+  \setcounter{algoritmo}{0}%
+  \renewcommand{\thealgoritmo}{\Alph{anexo}.\arabic{algoritmo}}%
+  \setcounter{figure}{0}%
+  \renewcommand{\thefigure}{\Alph{anexo}.\arabic{figure}}%
+  \setcounter{table}{0}% 
+  \renewcommand{\thetable}{\Alph{anexo}.\arabic{table}}%
+  \setcounter{equation}{0}%
+  \renewcommand{\theequation}{\Alph{anexo}.\arabic{equation}}%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesection}{\Alph{anexo}.\arabic{section}}%
+  \renewcommand{\thesubsection}{\Alph{anexo}.\arabic{section}.\arabic{subsection}}%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{Anexo \Alph{anexo} - #1}}%
+    \vspace{\baselineskip}
+  \end{center}
+  % Measure width of the prefix 'Anexo X - ' and write it into the .toc so
+  % the TOC printing can reserve exactly that space for the numberline.
+  % Shift the visible prefix 4.5em to the right in the TOC while preserving
+  % the existing wrap alignment. We measure the prefix including a
+  % left \hspace*{4.5em} and store that as the numeric width so the
+  % \numberline box is wide enough to contain the added space.
+  \settowidth{\cftcalcnumwidth}{\cftsecfont\hspace*{\cftsecnumwidth}\MakeTextUppercase{Anexo \Alph{anexo} - }}%
+  \addtocontents{toc}{\protect\setlength{\protect\cftanexonumwidth}{\the\cftcalcnumwidth}}%
+  % Write the TOC entry with an explicit horizontal offset inside the
+  % \numberline so the prefix appears shifted while wrapped lines still
+  % align under the main title text.
+  \addcontentsline{toc}{anexo}{\protect\numberline{\protect\hspace*{\cftsecnumwidth}\MakeTextUppercase{Anexo \Alph{anexo} - }}{\MakeTextUppercase{#1}}}%
+  \markright{Anexo~\Alph{anexo} --- #1}%
 }
 
-\newcommand{\incluircapa}[1]{\incluirarquivo{#1}{\caminhopretex/01-capa}{Arquivo de capa.tex}}
-\newcommand{\incluirfolhaderosto}[1]{\incluirarquivo{#1}{\caminhopretex/02-folharosto}{Arquivo de folharosto.tex}}
-\newcommand{\incluirfichacatalografica}[1]{\incluirarquivo{#1}{\caminhopretex/06-ficha-catalografica}{Arquivo de ficha-catalografica.tex}}
-\newcommand{\incluirerrata}[1]{\incluirarquivo{#1}{\caminhopretex/07-errata}{Arquivo de errata.tex}}
-\newcommand{\incluirfolhaaprovacao}[1]{\incluirarquivo{#1}{\caminhopretex/08-folha-aprovacao}{Arquivo de folha-aprovacao.tex}}
-\newcommand{\includedicatoria}[1]{\incluirarquivo{#1}{\caminhopretex/09-dedicatoria}{Arquivo de dedicatoria.tex}}
-\newcommand{\incluiragradecimentos}[1]{\incluirarquivo{#1}{\caminhopretex/10-agradecimentos}{Arquivo de agradecimentos.tex}}
-\newcommand{\incluirepigrafe}[1]{\incluirarquivo{#1}{\caminhopretex/11-epigrafe}{Arquivo de epigrafe.tex}}
-\newcommand{\incluirresumo}[1]{\incluirarquivo{#1}{\caminhopretex/12-resumo}{Arquivo de resumo.tex}}
-\newcommand{\incluirabstract}[1]{\incluirarquivo{#1}{\caminhopretex/13-abstract}{Arquivo de abstract.tex}}
-\newcommand{\incluirlistailustracoes}[1]{\incluirarquivo{#1}{\caminhopretex/03-ilustracoes}{Arquivo de ilustracoes.tex}}
-\newcommand{\incluirlistatabelas}[1]{\incluirarquivo{#1}{\caminhopretex/04-tabelas}{Arquivo de tabelas.tex}}
-\newcommand{\incluirlistasiglas}[1]{\incluirarquivo{#1}{\caminhopretex/14-lista-siglas}{Arquivo de lista-siglas.tex}}
-\newcommand{\incluirlistasimbolos}[1]{\incluirarquivo{#1}{\caminhopretex/15-lista-simbolos}{Arquivo de lista-simbolos.tex}}
-\newcommand{\incluirsumario}[1]{\incluirarquivo{#1}{\caminhopretex/05-sumario}{Arquivo de 05-sumario.tex}}
-\newcommand{\incluirreferencias}[1]{\incluirarquivo{#1}{\caminhopostex/01-referencias}{Arquivo de referencias.tex}}
-\newcommand{\incluirglossario}[1]{\incluirarquivo{#1}{\caminhopostex/02-glossario}{Arquivo de glossario.tex}}
-\newcommand{\incluirapendices}[1]{\incluirarquivo{#1}{\caminhopostex/03-apendice}{Arquivo de apendices.tex}}
-\newcommand{\incluiranexos}[1]{\incluirarquivo{#1}{\caminhopostex/04-anexos}{Arquivo de anexos.tex}}
-\newcommand{\incluirindice}[1]{\incluirarquivo{#1}{\caminhopostex/05-indices}{Arquivo de indice.tex}}
-
-\addto\captionsbrazilian{%
-  \renewcommand{\listfigurename}{\bfseries\MakeUppercase{Lista de Figuras}}%
-  \renewcommand{\listtablename}{\bfseries\MakeUppercase{Lista de Tabelas}}%
+\newcommand{\capituloapendice}[1]{%
+  \refstepcounter{apendice}%
+  \setcounter{lstlisting}{0}%
+  \renewcommand{\thelstlisting}{\Alph{apendice}.\arabic{lstlisting}}%
+  \setcounter{algoritmo}{0}%
+  \renewcommand{\thealgoritmo}{\Alph{apendice}.\arabic{algoritmo}}%
+  \setcounter{figure}{0}%
+  \renewcommand{\thefigure}{\Alph{apendice}.\arabic{figure}}%
+  \setcounter{table}{0}%
+  \renewcommand{\thetable}{\Alph{apendice}.\arabic{table}}%
+  \setcounter{equation}{0}%
+  \renewcommand{\theequation}{\Alph{apendice}.\arabic{equation}}%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesection}{\Alph{apendice}.\arabic{section}}%
+  \renewcommand{\thesubsection}{\Alph{apendice}.\arabic{section}.\arabic{subsection}}%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{Apêndice \Alph{apendice} - #1}}%
+    \vspace{\baselineskip}
+  \end{center}
+  \settowidth{\cftcalcnumwidth}{\cftsecfont\hspace*{\cftsecnumwidth}\MakeTextUppercase{Apêndice \Alph{apendice} - }}%
+  \addtocontents{toc}{\protect\setlength{\protect\cftapendicenumwidth}{\the\cftcalcnumwidth}}%
+  \addcontentsline{toc}{apendice}{\protect\numberline{\protect\hspace*{\cftsecnumwidth}\MakeTextUppercase{Apêndice \Alph{apendice} - }}{\MakeTextUppercase{#1}}}%
+  \markright{Apêndice~\Alph{apendice} --- #1}%
 }
 
-\geometry{a4paper,left=3cm,right=2cm,top=3cm,bottom=2cm}
+% Fallback: some document classes/packages may not define \currentparttocname
+% Provide an empty definition to avoid "Undefined control sequence" errors
+\providecommand{\currentparttocname}{}
 
-\setlength{\headheight}{15pt}
+\renewcommand{\sectionmark}[1]{%
+  \markright{#1}%
+  \makeatletter
+  \ifx\currentparttocname\@empty\else
+    \begingroup\edef\ptcname{\currentparttocname}\expandafter\addtocontents\expandafter{\ptcname}{\protect\contentsline{section}{\protect\numberline{\thesection}#1}{\thepage}}\endgroup%
+  \fi
+  \makeatother
+}
+
+\let\defaultsectionmark\sectionmark
+\renewcommand{\subsectionmark}[1]{}%
+\renewcommand{\subsubsectionmark}[1]{}%
+
+\addto\captionsbrazil{%
+  \renewcommand{\listfigurename}{\bfseries\MakeUppercase{Figuras}}%
+  \renewcommand{\listtablename}{}%
+}
+
+% Default geometry (pretextual / default pages) - force one-sided layout
+\geometry{a4paper,left=3cm,right=2cm,top=3cm,bottom=2cm,twoside=false}
+
+% Macros to switch margins only for textual material
+\makeatletter
+% Apply textual margins: if \frenteVerso==sim use inner/outer, else symmetric
+\newcommand{\applyTextualMargins}{%
+  \ifdefstring{\frenteVerso}{sim}{%
+    \newgeometry{inner=3cm,outer=2cm,top=3cm,bottom=2cm,twoside}%
+  }{%
+    \newgeometry{left=3cm,right=2cm,top=3cm,bottom=2cm}%
+  }%
+}
+
+% Restore previously saved geometry
+\newcommand{\resetMargins}{\restoregeometry}
+
+% Ensure \section starts on recto when enabled. Use \enableRectoSections before
+% textual material and \disableRectoSections after.
+\newcommand{\enableRectoSections}{%
+  % save original \section under a safe name
+  \let\origSectionForRecto\section
+  % define a wrapper that handles starred and optional forms robustly
+  \renewcommand{\section}{%%
+    \@ifstar{\Section@star}{\Section@nostar}}%
+  \newcommand{\Section@star}[1]{\cleardoublepage\origSectionForRecto*{##1}}%
+  \newcommand{\Section@nostar}{%%
+    \@ifnextchar[{\Section@withopt}{\Section@noopt}}%
+  \newcommand{\Section@withopt}[2]{\cleardoublepage\origSectionForRecto[##1]{##2}}%
+  \newcommand{\Section@noopt}[1]{\cleardoublepage\origSectionForRecto{##1}}%
+}
+
+\newcommand{\disableRectoSections}{%
+  \let\section\origSectionForRecto
+}
+\makeatother
+
+\setlength{\headheight}{16pt}
+
 \fancypagestyle{textualbar}{%
-  \fancyhf{}
-  \fancyhead[L]{\shortinstituicao}
-  \fancyhead[R]{\thepage}
-  \fancyfoot[L]{\curso}
-  \fancyfoot[R]{\ano}
+  \fancyhf{}%
+  % header alternates only when frenteVerso==sim
+  \ifdefstring{\frenteVerso}{sim}{%
+    % Two-sided (recto/verso): page number on recto->right, verso->left
+    \fancyhead[RO,LE]{\small\thepage}%
+    % Running header: recto (odd) left shows section (\rightmark),
+    % verso (even) right shows the discipline name (\disciplinaFormatada).
+    \fancyhead[LO]{\small\itshape\rightmark}%
+    \fancyhead[RE]{\small\disciplinaFormatada}%
+  }{%
+    % symmetric header (no alternation)
+    \fancyhead[R]{\small\thepage}%
+    \fancyhead[L]{\small\itshape\rightmark}%
+  }%
+  % custom footer disabled per request (kept here commented)
+  % \fancyfoot[L]{\small\shortinstituicao}%
+  % \fancyfoot[R]{\small\disciplinaFormatada}%
   \renewcommand{\headrulewidth}{0.4pt}
-  \renewcommand{\footrulewidth}{0.5pt}
+  % \renewcommand{\footrulewidth}{0.4pt}
 }
 
 \fancypagestyle{posttextual}{%
-  \fancyhf{}
-  \fancyhead[R]{\thepage}
-  \renewcommand{\headrulewidth}{0pt}
-  \renewcommand{\footrulewidth}{0pt}
+  \makeatletter
+  \fancyhf{}%
+  % If the document class actually uses two-sided layout and the template
+  % requested frenteVerso, use even/odd positions; otherwise use left/right
+  % to avoid fancyhdr warnings when \@twoside is false.
+  \if@twoside
+    \ifdefstring{\frenteVerso}{sim}{%
+      % Two-sided posttextual pages: recto->right, verso->left
+      \fancyhead[RO,LE]{\small\thepage}%
+    }{%
+      \fancyhead[R]{\small\thepage}%
+    }%
+  \else
+    \fancyhead[R]{\small\thepage}%
+  \fi
+  \renewcommand{\headrulewidth}{0pt}%
+ % \renewcommand{\footrulewidth}{0pt}%
+  \makeatother
 }
 
-\fancypagestyle{plain}{%
-  \fancyhf{}
-  \fancyhead[R]{\thepage}
-  \fancyfoot[L]{\local}
-  \fancyfoot[C]{\ano}
-  \fancyfoot[R]{\estado}
-  \renewcommand{\headrulewidth}{0.4pt}
-  \renewcommand{\footrulewidth}{0.5pt}
+\makeatletter
+\renewcommand{\listoffigures}{%
+  \ifhasfiguras
+    \clearpage % (Use somente se for mais que 10 ilustações)
+    \capitulo{Lista de Figuras}%
+    \renewcommand{\cftfigpresnum}{Figura~}%
+    \@starttoc{lof}%
+  \fi
 }
+\renewcommand{\listoftables}{%
+  \ifhastabelas
+    \clearpage % (Use somente se for mais que 10 ilustações)
+    \capitulo{Lista de Tabelas}%
+    \renewcommand{\cfttabpresnum}{Tabela~}%
+    \@starttoc{lot}%
+  \fi
+}
+\renewcommand{\listofgraficos}{%
+  \ifhasgraficos
+    \clearpage % (Use somente se for mais que 10 ilustações)
+    \capitulo{Lista de Gráficos}%
+    \renewcommand{\cftgraficopresnum}{Gráfico~}%
+    \@starttoc{lgr}%
+  \fi
+}
+\renewcommand{\listofquadros}{%
+  \ifhasquadros
+    \clearpage % (Use somente se for mais que 10 ilustações)  
+    \capitulo{Lista de Quadros}%
+    \renewcommand{\cftquadropresnum}{Quadro~}%
+    \@starttoc{loq}%
+  \fi
+}
+\renewcommand{\listofalgoritmos}{%
+  \ifhasalgoritmos
+    \clearpage % (Use somente se for mais que 10 ilustações)    
+    \capitulo{Lista de Algoritmos}%
+    \renewcommand{\cftalgoritmopresnum}{Algoritmo~}%
+    \@starttoc{loa}%
+  \fi
+}
+\renewcommand{\listofequationlist}{%
+  % Imprime apenas se alguma entrada tiver sido registrada (persistido no .aux)
+  \ifhasequationlist
+    \clearpage % (Use somente se for mais que 10 ilustações)
+    \capitulo{Lista de Equações}%
+    \renewcommand{\cftequationlistpresnum}{Equação~}
+    \@starttoc{loe}%
+  \fi
+}
+\renewcommand{\listoffluxogramas}{%
+  \ifhasfluxogramas
+    \clearpage % (Use somente se for mais que 10 ilustações)  
+    \capitulo{Lista de Fluxogramas}%
+    \renewcommand{\cftfluxogramapresnum}{Fluxograma~}%
+    \@starttoc{lfl}%
+  \fi
+}
+\renewcommand{\listofsaidas}{%
+  \ifhassaidas
+    \clearpage % (Use somente se for mais que 10 ilustações)  
+    \capitulo{Lista de Saídas}%
+    \renewcommand{\cftsaidapresnum}{Saída~}%
+    \@starttoc{loo}%
+  \fi
+}
+\renewcommand{\listofpseudocodigos}{%
+  \ifhaspseudocodigos
+    \clearpage % (Use somente se for mais que 10 ilustações)  
+    \capitulo{Lista de Pseudocódigos}%
+    \renewcommand{\cftpseudocodigopresnum}{Pseudocódigo~}%
+    \@starttoc{lop}%
+  \fi
+}
+
+\makeatother

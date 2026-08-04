@@ -1,47 +1,152 @@
 % PREÂMBULO - CONFIGURAÇÕES ABNT (CLASSE ARTICLE)
 % ====================================================
-% \usepackage{abntex2}
 % \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[brazilian]{babel}
-\usepackage{lipsum}
-% \usepackage{times}
-\usepackage{geometry}
-\usepackage{setspace}
-\usepackage{titlesec}
-\usepackage{titletoc}
-\usepackage{etoolbox}
-\usepackage{amsmath}
-\usepackage{tabularx}
-\usepackage{changepage}
-\usepackage{ragged2e}
-\usepackage{siunitx}
-% \usepackage{luacode} % Comando para usar o LuaLaTeX
-\usepackage{xstring} % Manipulação de strings
-\usepackage{pgffor} % Laços de repetição em LaTeX
-\usepackage{textcase} % Comando para letras maiúsculas
-\usepackage{environ}
-\usepackage{enumitem}
+\usepackage[brazil]{babel}
+\usepackage{lipsum} % Para texto de exemplo (pode ser removido)
+\usepackage{times} % Fonte Times New Roman
+\usepackage{geometry} % Configurações de margens
+\usepackage{setspace} % Configurações de espaçamento
+\usepackage{titlesec} % Configurações de títulos
+\usepackage{titletoc} % Configurações de sumário
+\usepackage{etoolbox} % Para personalizar comandos
+\usepackage{tabularx} % Para tabelas com largura ajustável
+\usepackage{changepage} % Para ajustar margens em partes específicas
+\usepackage{ragged2e} % Para alinhamento justificado
+\usepackage{siunitx} % Para formatação de unidades e números
+\usepackage{xstring} % Para manipulação de strings (útil para formatação de títulos)
+\usepackage{textcase} % Para controle de caixa em títulos
+\usepackage{environ} % Para criar ambientes personalizados
+\usepackage{enumitem} % Para personalizar listas
+\usepackage{xcolor} % Para cores personalizadas (opcional, para destaques)
+\definecolor{ocre}{RGB}{29,152,66} 
+\definecolor{chapterhead}{RGB}{14,69,31}
+\colorlet{CHAPTERHEAD}{chapterhead}
 \usepackage[titles]{tocloft}
 \usepackage{graphicx} % Figuras básicas
-\usepackage{float}    % Posicionamento preciso
+\usepackage{eso-pic} % Para inserir imagens de fundo nas páginas
+\usepackage{float} % Posicionamento preciso
+\usepackage{listings} % Inserção de código e algoritmos
 \usepackage{booktabs} % Tabelas profissionais
 \usepackage{subcaption} % Subfiguras
 \usepackage{tikz}      % Diagramas vetoriais
 \usepackage{multicol}
+% Suppress tracklang warnings before packages that may load it
+\PassOptionsToPackage{nowarn}{tracklang}
+% usado para acumular e agrupar entradas do índice manual
+\usepackage{datatool}
+% permite obter número de página de um rótulo como string (para deduplicação)
+\usepackage{refcount}
 \usepackage{fancyhdr}
 \usepackage{indentfirst} % Garante recuo mesmo no primeiro parágrafo
-% \usepackage{fontspec}
-\usepackage{lmodern}
-\usepackage[scaled=1]{helvet}
-\usepackage[none]{hyphenat}
-\usepackage[hidelinks,colorlinks=false,linkcolor=false,citecolor=black,urlcolor=blue]{hyperref}
-% \usepackage[citecolor=black, urlcolor=blue]{hyperref}
-\usepackage[alf, abnt-emphasize=bf, abnt-etal-list=1, abnt-etal-cite=1]{abntex2cite}
-\usepackage{caption}
-\usepackage{hypcap}
-\usepackage{bookmark}
-\usepackage{url}
+\usepackage[none]{hyphenat} % Evita hifenização
+\usepackage[hidelinks,unicode=true,hyperindex=true]{hyperref}
+\usepackage{hyperref}
+\pdfstringdefDisableCommands{%
+  \let\MakeTextUppercase\relax
+  \let\MakeUppercase\relax
+}
+
+\usepackage[backend=biber, 
+            natbib=true, 
+            sortcites, 
+            sorting=nyt, 
+            doi=true, 
+            url=true, 
+            eprint=true, 
+            style=abnt
+            ]{biblatex}
+\usepackage{csquotes}
+\addbibresource{bib/referencias.bib}
+% \usepackage[alf,abnt-emphasize=bf,abnt-etal-list=1,abnt-etal-cite=1]{abntex2cite}
+\usepackage{caption} % Configurações de legendas
+\usepackage{hypcap} % Para corrigir links de figuras e tabelas
+\usepackage{bookmark} % Para melhorar a navegação no PDF
+\usepackage{url} % Para formatação de URLs
+\hypersetup{hidelinks,colorlinks=false,breaklinks=true,urlcolor=ocre,bookmarksopen=false,pdftitle={ApostilaCalc},pdfauthor={IFF-BJI}}
+\usepackage{listingsutf8}
+% Listings configuration: UTF-8, Portuguese accents, non-italic comments
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  showstringspaces=false,
+  % inputencoding=utf8,
+  extendedchars=true,
+  commentstyle=\ttfamily\color{gray},
+  keywordstyle=\color{blue}\bfseries,    % keywords bold blue
+  stringstyle=\color{orange},
+  captionpos=t,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=6pt,
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{black!60},
+  backgroundcolor=\color{gray!2},
+  tabsize=2,
+  morecomment=[l][\color{gray}]{\#},
+  literate={á}{{\'a}}1 {Á}{{\'A}}1
+           {é}{{\'e}}1 {É}{{\'E}}1
+           {í}{{\'i}}1 {Í}{{\'I}}1
+           {ó}{{\'o}}1 {Ó}{{\'O}}1
+           {ú}{{\'u}}1 {Ú}{{\'U}}1
+           {ã}{{\~a}}1 {Ã}{{\~A}}1
+           {õ}{{\~o}}1 {Õ}{{\~O}}1
+           {â}{{\^a}}1 {Â}{{\^A}}1
+           {ê}{{\^e}}1 {Ê}{{\^E}}1
+           {ô}{{\^o}}1 {Ô}{{\^O}}1
+           {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+\renewcommand{\lstlistingname}{Algoritmo}
+\renewcommand{\lstlistlistingname}{Lista de Algoritmos}
+
+% Simpler index: use the standard indexing machinery via imakeidx.
+% This avoids a custom DB and relies on makeindex/xindy to aggregate pages.
+\usepackage{imakeidx}
+% two columns when printing; we'll print a custom centered heading
+\makeindex[columns=2]
+
+% wrapper used throughout the text — keeps the existing \addindice calls
+% store entries with encap so makeindex will output \hyperpage{<n>} via the .ist
+\newcommand{\addindice}[1]{\index{#1|hyperpage}}
+
+% Use multicols* (unbalanced) so columns are filled sequentially (one-by-one)
+\makeatletter
+\renewenvironment{theindex}{%
+  \imki@maybeaddtotoc
+  \imki@indexlevel{\indexname}\imki@indexheaders
+  \thispagestyle{\imki@firstpagestyle}%
+  \ifnum\imki@columns>\@ne
+    \columnsep \imki@columnsep
+    \ifx\imki@idxprologue\relax
+      \begin{multicols*}{\imki@columns}
+    \else
+      \begin{multicols*}{\imki@columns}[\imki@idxprologue]
+    \fi
+  \else
+    \imki@idxprologue
+  \fi
+  \global\let\imki@idxprologue\relax
+  \parindent\z@
+  \parskip\z@ \@plus .3\p@\relax
+  \columnseprule \ifKV@imki@columnseprule.4\p@\else\z@\fi
+  \raggedright
+  \let\item\@idxitem
+  \imki@othercode}{%
+  \ifnum\imki@columns>\@ne\end{multicols*}\fi}
+\makeatother
+
+% Print a centered title (added to TOC) and then the index itself
+\newcommand{\imprimirIndice}{%
+  \capitulosumario{Índice Remissivo}%
+  \vspace*{-3\baselineskip}%
+  \begingroup
+    \renewcommand{\indexname}{}%
+    \let\clearpage\relax
+    \printindex
+  \endgroup
+}
 
 \tolerance=1
 \emergencystretch=\maxdimen
@@ -53,11 +158,25 @@
   range-phrase          = { a }   % Define ' a ' como o texto para faixas (ranges).
 }
 
-\renewcommand{\sin}{\,\text{sen} }
+\renewcommand{\sin}{\,\textrm{sen} }
 
 \newcommand{\phra}[1]{{\textcolor{teal}{[PHRA: #1]}}}
+
 \hfuzz=1000pt
 \vfuzz=1000pt
 
 % Fonte global sem serifa (estilo Arial/Helvetica)
-\renewcommand{\familydefault}{\sfdefault}
+% \renewcommand{\familydefault}{\sfdefault}
+
+\bookmarksetup{
+open,
+numbered,
+addtohook={%
+\ifnum\bookmarkget{level}=0 % chapter
+\bookmarksetup{bold}%
+\fi
+\ifnum\bookmarkget{level}=-1 % part
+\bookmarksetup{color=ocre,bold}%
+\fi
+}
+}

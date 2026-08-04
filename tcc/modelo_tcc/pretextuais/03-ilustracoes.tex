@@ -1,31 +1,52 @@
-\capitulo{LISTA DE ILUSTRAÇÕES}
+%% Lista de Ilustrações, Gráficos, Quadros, Equações, Algoritmos e Tabelas %%
+
+%% As listas de ilustrações, gráficos, quadros, equações, algoritmos e tabelas são elementos opcionais que apresentam as figuras, gráficos, quadros, equações, algoritmos e tabelas utilizados no trabalho, organizados em ordem de aparição no texto, com a indicação das páginas onde cada elemento está localizado. Elas são úteis para facilitar a localização desses elementos no texto.
+
+%% Para editar a formatação dessas listas, consulte metadados/04-listas.sty e ajuste as opções dos pacotes tocloft e nomencl conforme necessário. Os comandos \listoffigures, \listofgraficos, \listofquadros, \listofequationlist, \listofalgoritmos e \listoftables são utilizados para gerar as respectivas listas no local desejado do documento.
+
+%% Para personalizar os títulos e a formatação dos números nas listas, utilize os comandos \renewcommand{\cftfigpresnum}, \renewcommand{\cftfigaftersnum}, \renewcommand{\cfttabpresnum}, \renewcommand{\cfttabaftersnum}, \renewcommand{\cftequationlistpresnum}, \renewcommand{\cftequationlistaftersnum}, \renewcommand{\cftalgoritmopresnum} e \renewcommand{\cftalgoritmoaftersnum} conforme necessário, como mostrado nos exemplos abaixo.
+
+%% Se o numero de ilustrações for menor que 10, admite-se comprimir em uma única página, com todas as listas, caso contrário, a formatação padrão será aplicada para garantir a consistência visual do documento.
+
+%% Exemplo de uso dos comandos para personalizar os títulos e a formatação dos números nas listas:
+
+% \capitulo{Lista de Ilustrações}
 
 {%
-\renewcommand{\cftfigpresnum}{Figura~}
-\renewcommand{\cftfigaftersnum}{\hfill-\hspace{0.4em}}
 \listoffigures
 }
 
 {%
-\renewcommand{\cftfigpresnum}{Gráfico~}
-\renewcommand{\cftfigaftersnum}{\hfill-\hspace{0.4em}}
 \listofgraficos
 }
 
+% Tabelas
 {%
-\renewcommand{\cfttabpresnum}{Quadro~}
-\renewcommand{\cfttabaftersnum}{\hfill-\hspace{0.4em}}
-\listofquadros
+\listoffluxogramas
 }
 
 {%
-\renewcommand{\cftequationlistpresnum}{Equação~}
-\renewcommand{\cftequationlistaftersnum}{\hfill-\hspace{0.4em}}
 \listofequationlist
 }
 
-% {%
-% \renewcommand{\cfttabpresnum}{Tabela~}
-% \renewcommand{\cfttabaftersnum}{\hfill-\hspace{0.4em}}
-% \listoftables
-% }
+{%
+\listofalgoritmos
+}
+
+{%
+\listofpseudocodigos
+}
+
+% Tabelas
+{%
+\listofsaidas
+}
+
+{%
+\listofquadros
+}
+
+% Tabelas
+{%
+\listoftables
+}

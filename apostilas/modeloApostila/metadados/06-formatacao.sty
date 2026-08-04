@@ -1,0 +1,91 @@
+% ============================
+% FORMATAÇÃO ABNT
+% ============================
+
+\onehalfspacing
+% Espaço entre parágrafos: equivalente a um 'enter' (uma linha)
+\setlength{\parskip}{0cm}
+% Garantir que footnotesize seja 10pt (e usaremos espaçamento simples quando
+% necessário nos textos de rodapé)
+\makeatletter
+\renewcommand\footnotesize{\@setfontsize\footnotesize{10}{12}\selectfont}
+\makeatother
+\setlength{\parindent}{1.25cm}
+\raggedbottom
+
+% Configurações específicas para BibLaTeX (lista de referências)
+% - remover indentação tipo "hanging" e garantir recuo/espacamentos consistentes
+\AtBeginBibliography{%
+  \setlength{\bibhang}{0pt}% primeiro e demais versos alinhados à esquerda
+  \setlength{\itemsep}{1.5\baselineskip}% espaço entre entradas (1,5 linhas)
+  \setlength{\parskip}{0pt}% sem espaço extra entre parágrafos dentro da mesma entrada
+  \setlength{\parindent}{1.25cm}% garantir recuo do parágrafo nas entradas
+}
+
+% Citação direta longa (3 linhas ou mais)
+\newenvironment{citacaolonga}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{4cm}%
+    \setlength{\rightmargin}{0cm}%
+  }%
+  \item\relax\setstretch{1}\fontsize{10}{12}\selectfont
+}{%
+  \end{list}
+}
+
+% Níveis 4 e 5
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\titleclass{\subsubsubsubsection}{straight}[\subsubsubsection]
+
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+
+\newcounter{subsubsubsubsection}[subsubsubsection]
+\renewcommand{\thesubsubsubsubsection}{\thesubsubsubsection.\arabic{subsubsubsubsection}}
+
+% Largura fixa onde o texto dos títulos começa (alinha com \parindent)
+\newlength{\titlelabelwidth}
+\setlength{\titlelabelwidth}{1em}
+
+% Formatação dos títulos por nível
+% Nível 1: negrito e caixa alta
+\titleformat{\section}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesection}{\titlelabelwidth}{\MakeUppercase}
+
+% Nível 2: caixa alta (sem negrito)
+\titleformat{\subsection}[hang]
+  {\normalfont\fontsize{12}{14}\selectfont}
+  {\thesubsection}{\titlelabelwidth}{\MakeUppercase}
+
+% Nível 3: negrito
+\titleformat{\subsubsection}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsubsection}{\titlelabelwidth}{}
+
+% Nível 4: normal
+\titleformat{\subsubsubsection}[hang]
+  {\normalfont\fontsize{12}{14}\selectfont}
+  {\thesubsubsubsection}{\titlelabelwidth}{}
+
+% Nível 5: itálico
+\titleformat{\subsubsubsubsection}[hang]
+  {\normalfont\itshape\fontsize{12}{14}\selectfont}
+  {\thesubsubsubsubsection}{\titlelabelwidth}{}
+
+% Espaçamento vertical entre títulos
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsubsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsubsubsection}{0pt}{\baselineskip}{\baselineskip}
+
+% Profundidade de numeração e sumário (controladas por \subnivel)
+\setcounter{secnumdepth}{\numexpr\subnivel-1\relax}
+\setcounter{tocdepth}{\numexpr\subnivel-1\relax}
+
+% Mapeamento de níveis de bookmark para títulos customizados
+\makeatletter
+\providecommand*{\toclevel@subsubsubsection}{4}
+\providecommand*{\toclevel@subsubsubsubsection}{5}
+\makeatother

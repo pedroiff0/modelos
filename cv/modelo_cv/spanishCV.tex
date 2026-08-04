@@ -1,0 +1,55 @@
+%%%%%%%%%%%%%%%%%
+% Spanish-only main file for building the Spanish CV
+%%%%%%%%%%%%%%%%%
+
+\PassOptionsToPackage{dvipsnames}{xcolor}
+
+\documentclass[10pt,a4paper,ragged2e,academicons]{altacv}
+
+% Layout
+\geometry{left=1cm,right=9cm,marginparwidth=6.8cm,marginparsep=1.2cm,top=1.25cm,bottom=1.25cm}
+
+% Fontes e idioma
+\ifxetexorluatex
+  \setmainfont{Carlito}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage[default]{lato}
+\fi
+
+% Idioma: carregar babel com opção spanish (e brazilian para o \selectlanguage)
+\usepackage[brazilian,spanish]{babel}
+\usepackage{csquotes}
+\usepackage{bookmark}
+\usepackage{multicol}
+
+\addbibresource{sample.bib}
+
+% Cores
+\definecolor{Roxo}{HTML}{6A0DAD}
+\definecolor{Azul}{HTML}{1E90FF}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{666666}
+\colorlet{heading}{Roxo}
+\colorlet{accent}{Azul}
+\colorlet{emphasis}{Roxo} % torna o nome e textos de destaque em roxo
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+% Configuração de hiperligações: links em roxo, citações em azul
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  urlcolor=Roxo,
+  linkcolor=Roxo,
+  citecolor=Azul
+}
+
+% Document
+\begin{document}
+
+\input{spanish.tex}
+
+\end{document}

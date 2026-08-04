@@ -1,0 +1,29 @@
+%% Não mexer no ambiente, apenas editar o conteúdo dentro dele. Para editar a formatação da capa, consulte metadados/05-leiaute.sty e ajuste os comandos relacionados à capa conforme necessário. As variáveis estão em metadados/03-variaveis.sty, onde você pode definir o título, subtítulo, nome do aluno, curso, local, estado e ano. O comando \AddToShipoutPictureBG* é utilizado para inserir o PDF de fundo apenas nesta página específica da capa. O comando \ClearShipoutPicture é utilizado para limpar o fundo após a capa, garantindo que as páginas seguintes não sejam afetadas pelo PDF de fundo.
+
+\begin{center}
+\thispagestyle{empty}
+
+% Insere o PDF de fundo (apenas nesta página)
+\AddToShipoutPictureBG*{%
+	\AtPageLowerLeft{%
+		\includegraphics[width=\paperwidth,height=\paperheight]{img/capa_iff.pdf}%
+	}%
+}
+
+\vspace*{2\baselineskip}
+{\normalsize\bfseries\MakeUppercase{\curso}} \\
+{\normalsize\MakeUppercase{\aluno}}
+
+\vspace{22\baselineskip} % 12 linhas entre aluno e título
+
+{\normalsize\bfseries\MakeUppercase{\titulo}\\}
+{\normalsize \subtitulo}
+
+\vfill % preenche o espaço restante, empurrando o que vem depois para o rodapé
+
+{\normalsize \local \,-- \estado \\
+\ano}
+
+\end{center}
+% Limpa o fundo para não afetar as páginas seguintes
+\ClearShipoutPicture

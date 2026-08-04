@@ -1,0 +1,51 @@
+\vspace{0.5cm}
+
+% EQUIPE TÉCNICA - TUDO CENTRALIZADO
+\begin{center}
+
+\ifx\equipe\empty\else{{\large\bfseries EQUIPE TÉCNICA} \\[0.8cm]}\fi     
+
+\ifx\coord\empty\else{
+
+{COORDENADOR} \\[0.1cm]
+\coord \\[0.1cm]
+\titulacaocoord \\[0.6cm]
+}\fi
+
+\ifx\pesquisadores\empty\else{{PESQUISADORES} \\[0.1cm]
+\pesquisadores \\[0.1cm]
+\titulacaopesq \\[0.6cm]
+}\fi
+
+\ifx\bolsistas\empty\else{{BOLSISTAS} \\[0.1cm]
+\bolsistas \\[0.1cm]
+\titulacaobolsista \\[1cm]
+}\fi
+\end{center}
+
+\vfill
+
+% Título 
+\begin{center}
+{\large\tccBiblioteca}\\
+{\large\tccBib}\\[0.5cm]
+
+% BOX MENOR com indentação interna (0.5cm)
+\fboxrule=0.5pt\fboxsep=6pt
+\fbox{\begin{minipage}{0.85\textwidth}	
+\vspace{1em}
+\begin{tabular}{@{}p{1.9cm}p{11.1cm}@{}}
+     & \tccAutora \\
+\hspace{0.4cm} \tccCodigo & \hspace{0.7cm}\tccTitulo \\[0.2cm]
+     & \hspace{0.7cm}\tccPaginas \\[0.3cm]
+     & \hspace{0.7cm}\tccOrientador \\
+     & \hspace{0.7cm}\tccCoorientadora \\[0.3cm]
+     & \hspace{0.7cm}\tccCurso \\[0.3cm]
+     & \hspace{0.7cm}\tccReferencia \\[0.3cm]
+     & \hspace{0.7cm}\tccDescritores
+\end{tabular}
+\vspace{2em}
+\end{minipage}}
+
+\vspace{1em}{\small\slshape \tccSistema}
+\end{center}

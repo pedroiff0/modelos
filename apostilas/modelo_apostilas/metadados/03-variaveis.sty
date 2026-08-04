@@ -1,0 +1,119 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                  VARIÁVEIS (DADOS ESPECÍFICOS DO DOCUMENTO)                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% ---------------------------------------------------------------------------
+% Instruções de uso
+% - Este arquivo contém definições de variáveis textuais (metadados) usadas
+%   em todo o documento: capa, folha de rosto, cabeçalhos, rodapés, citações
+%   automáticas e entradas de sumário.
+% - Edite as definições abaixo substituindo os valores de exemplo pelos seus
+%   dados (sem incluir comandos de formatação complexos). Use LaTeX básico
+%   quando necessário (por exemplo, \textit{Campus} ou \href{...}{link}).
+% - Para sobrepor localmente, redefina a variável antes de \begin{document}
+%   em um arquivo específico (por exemplo, em um arquivo de disciplina).
+% Exemplo rápido:
+%   \def\titulo{Meu Título}\def\aluno{Fulano de Tal}\input{metadados/03-variaveis.sty}
+% ---------------------------------------------------------------------------
+
+% Configurações técnicas
+% - \subnivel: profundidade de divisão usada internamente (não altere sem razão)
+\def\subnivel{7}
+% - \figuracaminho: pasta padrão para inserir imagens (relativa à raiz do projeto)
+\def\figuracaminho{img/}
+
+% Título e subtítulo (português e inglês)
+% - \titulo: título principal exibido na capa e metadados do PDF.
+% - \subtitulo: subtítulo secundário (opcional).
+% - Versões em inglês são opcionais e usadas quando gerando versão bilíngue.
+\def\titulo{Apostila Técnica de Cálculo Numérico}
+\def\subtitulo{Algoritmos e Implementações para Engenharia de Computação}
+% \def\tituloingles{Numerical Calculation Technical Manual}
+% \def\subtituloingles{Algorithms and Implementations for Computer Engineering}
+
+% Dados institucionais e de orientação
+% - \naturezatrabalho: texto que descreve o tipo de trabalho (TCC, relatório, apostila).
+% - \areaconcentracao: área ou curso (ex.: Engenharia de Computação).
+% - \orientador / \coorientador*: nomes e titulação dos orientadores.
+% - \membrobanca*: nomes dos avaliadores (opcional para trabalhos acadêmicos).
+% - \dataaprovacao: data formal de aprovação (use \today para valor automático).
+% \def\naturezatrabalho{Trabalho de Conclusão de Curso apresentado como parte das exigências para obtenção do título de Bacharel em Engenharia de Computação, do \instituicao \, \campus .}
+\def\areaconcentracao{Engenharia de Computação}
+\def\orientador{Prof. Rodrigo Lacerda da Silva, D. Sc.}
+\def\dataaprovacao{\today}
+\def\disciplinaFormatada{Cálculo Numérico}
+
+% Flags para inclusão de seções/elementos
+% Defina como `sim` ou deixe vazio para omitir determinados elementos do documento.
+\def\capa{sim}
+\def\fichacatalografica{}
+\def\errata{}
+\def\prefacio{sim}
+\def\agradecimentos{sim}
+\def\sumario{sim}
+
+% Controle de inclusão dos capítulos/textuais (controle por variável)
+% Defina como `sim` para incluir o respectivo arquivo em `textuais/`.
+\def\capzero{}
+\def\capum{sim}
+\def\capdois{sim}
+\def\captres{sim}
+\def\capquatro{sim}
+\def\capcinco{sim}
+\def\capseis{sim}
+\def\capsete{sim}
+\def\capoito{sim}
+
+% Pós-textuais
+\def\referencias{sim}
+\def\glossariosec{sim}
+\def\apendices{sim}
+\def\anexos{sim}
+\def\indice{sim}
+
+% Informações institucionais e autorais
+\def\instituicao{Instituto Federal de Educação, Ciência e Tecnologia Fluminense}
+\def\shortinstituicao{Instituto Federal Fluminense}
+\def\siglainstituicao{IFF}
+\def\campus{\textit{Campus} Bom Jesus do Itabapoana}
+\def\curso{Bacharelado em Engenharia de Computação}
+\def\csecbji{CSECBJI}
+\def\aluno{Pedro Henrique Rocha de Andrade \\ Igor Crisaff}
+\def\abrev{de Andrade, P. H. R., \& Crisaff, I.}
+\def\professor{Professor}
+\def\local{Bom Jesus do Itabapoana}
+\def\estado{RJ}
+\def\ano{2026}
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+% File      : dados_ccsec.sty
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+% Sobre o CPAI
+\def\CCSEC{Coordenação do Curso Superior de Engenharia de Computação}
+\def\siglaccsec{{\small CCSEC}}
+\def\ccsec{\small CCSEC}
+\def\filiacaoccsec{{\small CCSEC/DEC/DGCBJESUS/REIT/IFFLU}}
+\def\ccsecend{Av. Dário Vieira Borges, n.º 235, Parque Trevo, Bom Jesus do Itabapoana, RJ}
+\def\cepunb{28360-000}
+\def\ccsectelefone{+55 22 3833 9850}
+\def\ccsecurl{\href{https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/cursos/cursos-superiores/bacharelado-em-engenharia-da-computacao}{CCSEC}}
+\def\ccsecemail{\href{mailto:ccseccbji@iff.edu.br}{ccseccbji@iff.edu.br}}
+
+% Sobre o Coordenador de Curso   
+\def\coordccsec{Luiz Carlos Ferreira Garcez, M. Sc.}
+
+% Sobre a FUB/UnB
+\def\IFFBJI{Instituto Federal de Educação, Ciência e Tecnologia Fluminense Campus Bom Jesus do Itabapoana}
+\def\iffbji{{\small IFFluminense Campus Bom Jesus do Itabapoana}}
+
+% Sobre a Direção do Campus Bom Jesus do Itabapoana 
+\def\diretorgeral{Leandro Pereira Costa, D. Sc.}
+\def\diretorensino{Rafael Artur de Paiva Gardoni, M. Sc.}
+\def\diretorpesquisa{Katia Yuri Fausta Kawase, D. Sc.}
+
+
+% Citação por extenso para o TCC (estilo ABNT simplificado)
+\newcommand{\citacaoTCC}{%
+	{\abrev} \textbf{\titulo}\ifx\subtitulo\empty\else: \subtitulo\fi. Apostila Técnica de Cálculo Numérico -- \curso \instituicao \, \campus \, \ano.
+}

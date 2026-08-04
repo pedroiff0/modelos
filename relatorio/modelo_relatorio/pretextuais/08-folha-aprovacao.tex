@@ -1,0 +1,54 @@
+\begin{center}
+{\normalsize\MakeUppercase{\aluno}}
+
+\vspace{2\baselineskip}
+
+{\normalsize\bfseries\MakeUppercase{\titulo}}\ifx\subtitulo\empty\else: {\normalsize\normalfont\subtitulo}\fi\\
+
+\vspace{2\baselineskip}
+\end{center}
+
+% Texto ocupando metade direita da folha: 50%% width, fonte 10pt, espaçamento simples
+\hspace*{\fill}\begin{minipage}{0.5\textwidth}
+{\fontsize{10pt}{12pt}\selectfont\singlespacing\naturezatrabalho}
+\end{minipage}
+
+\vspace{\baselineskip}
+
+% Em seguida, a data de aprovação alinhada à esquerda (fora do ambiente center)
+\noindent Aprovado em: \dataaprovacao
+
+\vspace{\baselineskip}
+
+\begin{center}
+{BANCA EXAMINADORA}
+
+\vspace{1.5\baselineskip}
+
+\rule{0.7\textwidth}{0.4pt}\\
+\orientador \, -- \siglainstituicao
+
+\vspace{1.5\baselineskip}
+
+\rule{0.7\textwidth}{0.4pt}\\
+\coorientador \, -- \siglainstituicao
+
+% \vspace{1.5\baselineskip}
+
+% \rule{0.7\textwidth}{0.4pt}\\
+% \coorientadorsegundo \, -- \siglainstituicao
+
+\vspace{1.5\baselineskip}
+
+\rule{0.7\textwidth}{0.4pt}\\
+\membrobancaum \, -- \siglainstituicao
+
+\vspace{1.5\baselineskip}
+
+\rule{0.7\textwidth}{0.4pt}\\
+\membrobancadois \, -- \siglainstituicao
+
+\vfill
+{\local \,-- \estado \\ \ano}
+
+\end{center}

@@ -1,0 +1,250 @@
+%% Manual de Uso do Modelo LaTeX %%
+
+% Permite compilar este capítulo isoladamente (sem quebrar quando incluído no projeto)
+\newif\ifmanualmodelostandalone
+\ifx\section\undefined
+  \manualmodelostandalonetrue
+  \documentclass[12pt,a4paper]{article}
+  \IfFileExists{metadados/tudo.sty}{\input{metadados/tudo.sty}}{\input{../metadados/tudo.sty}}
+  \IfFileExists{img/montagem.png}{\def\figuracaminho{img/}}{\def\figuracaminho{../img/}}
+  \begin{document}
+\else
+  \manualmodelostandalonefalse
+\fi
+
+\section{Manual de Uso do Modelo \LaTeX}
+\label{sec:manual-modelo}
+
+Este capítulo reúne um guia prático de uso do modelo, com exemplos de comandos, ambientes e fluxos de edição definidos em \texttt{metadados/tudo.sty}. A proposta é servir como referência rápida para escrita do relatório completo.
+
+\subsection{Estrutura geral do projeto}
+
+O fluxo recomendado é manter os metadados centralizados e o conteúdo separado em pré-textuais, textuais e pós-textuais.
+
+\begin{lstlisting}[language=TeX,caption={Exemplo de estrutura mínima do arquivo principal},label={lst:manual-estrutura-principal}]
+\documentclass[12pt, a4paper]{article}
+\input{metadados/tudo.sty}
+
+\begin{document}
+\input{modelo-manual}
+\end{document}
+\end{lstlisting}
+
+\subsection{Comandos de organização de capítulos e sumário}
+
+Os comandos abaixo são usados para títulos de partes especiais e controle da navegação:
+\begin{lstlisting}[language=TeX,caption={Comandos de organização de seções especiais},label={lst:manual-comandos-capitulos}]
+\capitulo{Lista de Siglas}
+\capitulosumario{Referências}
+\capitulolista{Lista de Figuras}
+\capituloanexo{Especificações do equipamento}
+\capituloapendice{Roteiro de coleta}
+\end{lstlisting}
+
+\subsection{Variáveis de configuração em \texttt{tudo.sty}}
+
+Parâmetros como profundidade do sumário, comportamento frente/verso e chaves de exibição são definidos por macros.
+
+\begin{lstlisting}[language=TeX,caption={Variáveis comuns de personalização},label={lst:manual-variaveis}]
+\def\subnivel{5}
+\def\sumarioescada{sim}
+\def\frenteVerso{sim}
+\def\titulo{Título do Trabalho}
+\def\aluno{Nome do Aluno}
+\end{lstlisting}
+
+\subsection{Siglas, símbolos e glossário dinâmico}
+
+No corpo do texto, use os registradores para alimentar as listas pré-textuais automaticamente.
+
+\addtoSiglas{API}{API}{Application Programming Interface}
+\addtoSiglas{ML}{ML}{Machine Learning}
+\addtoSimbolos{rho}{$\rho$}{Densidade volumétrica de carga}
+\addtoSimbolos{omega}{$\omega$}{Frequência angular}
+\addtoGlossario{Pipeline}{Sequência de etapas de processamento de dados.}
+\addtoGlossario{Feature}{Atributo de entrada utilizado por um modelo.}
+
+\begin{lstlisting}[language=TeX,caption={Cadastro de siglas, símbolos e glossário},label={lst:manual-siglas-simbolos}]
+\addtoSiglas{API}{API}{Application Programming Interface}
+\addtoSimbolos{rho}{$\rho$}{Densidade volumétrica de carga}
+\addtoGlossario{Pipeline}{Sequência de etapas de processamento de dados.}
+
+% Impressão (normalmente em arquivos pré/pós-textuais):
+\imprimirSiglas
+\imprimirSimbolos
+\listaGlossario
+\end{lstlisting}
+
+\subsection{Ambientes de texto auxiliares}
+
+\subsubsection{Citação longa}
+
+\begin{citacaolonga}
+Modelos científicos bem documentados reduzem ambiguidade metodológica, aumentam reprodutibilidade e facilitam avaliação crítica por terceiros.
+\end{citacaolonga}
+
+\subsubsection{Alíneas, subalíneas e subsubalíneas}
+
+\begin{alineas}
+  \item Primeira alínea com orientação geral.
+  \item Segunda alínea com detalhamento.
+  \begin{subalineas}
+    \item Subalínea para complementar a segunda alínea.
+    \item Segunda subalínea com informação adicional.
+    \begin{subsubalineas}
+      \item Item de terceiro nível para granularidade fina.
+    \end{subsubalineas}
+  \end{subalineas}
+\end{alineas}
+
+Texto com nota de rodapé\notarodape{Exemplo de nota de rodapé no padrão configurado.} e marcação auxiliar \phra{Lembrete de revisão interna}.
+
+\subsection{Ambientes manuais de siglas e símbolos}
+
+\begin{siglas}
+  \item[CPU] Unidade Central de Processamento.
+  \item[GPU] Unidade de Processamento Gráfico.
+\end{siglas}
+
+\begin{simbolos}
+  \item[$\alpha$] Coeficiente angular.
+  \item[$\beta$] Coeficiente linear.
+\end{simbolos}
+
+\subsection{Inserção de figura, tabela, quadro, gráfico e fluxograma}
+
+\inserirfigura[width=0.42\textwidth]{montagem.png}{Figura de exemplo para o manual.}{Dados Experimentais IFF}{fig:manual-figura}
+
+\inserirtabela{Tabela de exemplo para o manual}{tab:manual-tabela}{%
+  \begin{tabular}{lcc}
+    \toprule
+    Método & Precisão & Revocação \\
+    \midrule
+    Baseline & 0,81 & 0,77 \\
+    Ajustado & 0,89 & 0,84 \\
+    \bottomrule
+  \end{tabular}
+}{Dados Experimentais IFF}
+
+\inserirquadro{Quadro de referência de parâmetros}{quad:manual-quadro}{%
+  \begin{tabular}{|l|l|}
+    \hline
+    Parâmetro & Valor \\
+    \hline
+    Tamanho do lote & 64 \\
+    Épocas & 50 \\
+    Otimizador & Adam \\
+    \hline
+  \end{tabular}
+}{Dados Experimentais IFF}
+
+\inserirgrafico[width=0.42\textwidth]{montagem.png}{Gráfico ilustrativo de exemplo.}{Dados Experimentais IFF}{graf:manual-grafico}
+
+\inserirfluxograma[width=0.42\textwidth]{montagem.png}{Fluxograma ilustrativo de exemplo.}{Dados Experimentais IFF}{flux:manual-fluxograma}
+
+\subsection{Algoritmos, pseudocódigo e saídas}
+
+\algoritmocaption{Exemplo de algoritmo usando comando direto}{alg:manual-direto}
+\begin{lstlisting}[language=Python]
+def normalizar(vetor):
+    s = sum(vetor)
+    return [x / s for x in vetor]
+\end{lstlisting}
+\fonte{Dados Experimentais IFF}
+
+\pseudocodocaption{Exemplo de pseudocódigo por comando direto}{pseudo:manual-direto}
+\begin{lstlisting}[language=Pseudo]
+Entrada: lista de valores
+Para cada valor na lista
+  acumular soma
+FimPara
+Retorna soma
+\end{lstlisting}
+\fonte{Dados Experimentais IFF}
+
+\saidacaption{Exemplo de saída por comando direto}{saida:manual-direto}
+\begin{lstlisting}[style=saidaoutput]
+Entrada: [2, 4, 8]
+Saída: [0.14, 0.29, 0.57]
+\end{lstlisting}
+\fonte{Dados Experimentais IFF}
+
+\begin{algoritmoenv}{Exemplo com ambiente de algoritmo}{alg:manual-env}
+\begin{lstlisting}[language=Python]
+def media(valores):
+    return sum(valores) / len(valores)
+\end{lstlisting}
+\fonte{Dados Experimentais IFF}
+\end{algoritmoenv}
+
+\begin{pseudocodenv}{Exemplo com ambiente de pseudocódigo}{pseudo:manual-env}
+\begin{lstlisting}[language=Pseudo]
+Entrada: n
+Enquanto n > 0 faça
+  n := n - 1
+FimEnquanto
+Retorna n
+\end{lstlisting}
+\fonte{Dados Experimentais IFF}
+\end{pseudocodenv}
+
+\begin{saidaenv}{Exemplo com ambiente de saída}{saida:manual-env}
+\begin{lstlisting}[style=saidaoutputsmall]
+Processo concluído.
+Iterações: 50
+Erro final: 0.0012
+\end{lstlisting}
+\fonte{Dados Experimentais IFF}
+\end{saidaenv}
+
+\subsection{Equações e lista de equações}
+
+\begin{equation}
+\label{eq:manual-energia}
+E = \frac{1}{2}mv^2
+\end{equation}
+\addtoequationlist{Energia cinética clássica.}
+
+\begin{align}
+\label{eq:manual-regressao}
+y &= a + bx \\
+\label{eq:manual-residuo}
+r &= y - \hat{y}
+\end{align}
+\addtoequationlist{Equações básicas de regressão linear.}
+
+\subsection{Comandos de pós-textual e utilitários}
+
+\begin{lstlisting}[language=TeX,caption={Comandos úteis para pós-textual},label={lst:manual-pos-textual}]
+% Glossário e índice remissivo:
+\listaGlossario
+\imprimirIndice
+
+% Lombada:
+\lombada[2.8cm]
+
+% Controle manual de margens no fluxo do documento:
+\applyTextualMargins
+\resetMargins
+\enableRectoSections
+\disableRectoSections
+\end{lstlisting}
+
+\subsection{Resumo de comandos do modelo}
+
+\begin{description}
+  \item[Elementos gráficos] \verb|\inserirfigura|, \verb|\inserirtabela|, \verb|\inserirquadro|, \verb|\inserirgrafico|, \verb|\inserirfluxograma|, \verb|\inserirelementografico|.
+  \item[Algoritmos e saídas] \verb|\algoritmocaption|, \verb|\pseudocodocaption|, \verb|\saidacaption|, ambientes \verb|algoritmoenv|, \verb|pseudocodenv| e \verb|saidaenv|.
+  \item[Listas dinâmicas] \verb|\addtoSiglas|, \verb|\addtoSimbolos|, \verb|\imprimirSiglas|, \verb|\imprimirSimbolos|, \verb|\addtoGlossario|, \verb|\listaGlossario|.
+  \item[Sumário e estrutura] \verb|\capitulo|, \verb|\capitulosumario|, \verb|\capitulolista|, \verb|\capituloanexo|, \verb|\capituloapendice|.
+  \item[Texto e revisão] \verb|\notarodape|, ambiente \verb|citacaolonga|, listas \verb|alineas|, \verb|subalineas|, \verb|subsubalineas|, e marcador \verb|\phra|.
+  \item[Índice] \verb|\addindice| e \verb|\imprimirIndice|.
+\end{description}
+
+\addindice{Manual do modelo LaTeX}
+\addindice{Comandos do modelo}
+\addindice{Ambientes customizados}
+
+\ifmanualmodelostandalone
+\end{document}
+\fi

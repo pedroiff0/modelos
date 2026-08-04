@@ -1,17 +1,14 @@
 \documentclass{if-beamer}
 
-% Garantir suporte a caracteres acentuados (UTF-8)
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-
 % Listings: ensure UTF-8 source code is handled correctly
 \lstset{inputencoding=utf8}
 
 % Improve line-breaking and reduce overfull boxes
 % \usepackage{microtype}
 
+
 \newcommand{\PHRA}{Pedro Henrique Rocha de Andrade}
-\newcommand{\phra}{P. H. R. Andrade}
+\newcommand{\phra}{\href{mailto:pedroiff0@gmail.com}{pedroiff0@gmail.com}}
 \newcommand{\ifflu}{Instituto Federal Fluminense}
 \newcommand{\iffsigla}{IFF}
 \newcommand{\cbji}{\textit{Campus} Bom Jesus do Itabapoana}
@@ -36,17 +33,17 @@
 }
 \edef\tmp{\today}
 \date{\tmp}
-% \logo{
-% \includegraphics[scale=0.03, trim=5cm 9cm 5cm 9cm, clip]{figuras/ifflogo.pdf}
-% }
+\logo{
+\includegraphics[scale=0.03]{figuras/ifflogo.png}
+}
 
 \subject{Tópico} % metadata
 
 % \graphicspath{{figuras/}}
 \tolerance=1
 \emergencystretch=\maxdimen
-\hyphenpenalty=10000
-\hbadness=10000
+\hyphenpenalty=1000
+\hbadness=1000
 \hfuzz=1000pt
 \vfuzz=1000pt
 
@@ -100,7 +97,12 @@
 
 \boxpurple{
 \centering
-A purple box
+
+\begin{align}
+  E=mc^2
+  T=\frac{1}{2}mv^2
+  Em=\frac{hc}{\lambda}
+\end{align}
 }
 
 \boxorange{
@@ -110,7 +112,21 @@ An orange box
 
 \boxgrey{
 \centering
-A gray box
+\begin{tikzpicture}[scale=1.2]
+
+    % Eixos
+    \draw[->, thick] (-0.5,0) -- (4.5,0) node[right] {$x$};
+    \draw[->, thick] (0,-1.5) -- (0,1.5) node[above] {$f(x)$};
+
+    % Plot da função seno
+    \draw[blue, thick, domain=0:4, samples=100] 
+        plot (\x, {sin(\x r)}) % 'r' indica radianos
+        node[right] {$\sin(x)$};
+
+    % Destacando um ponto (Didático)
+    \filldraw[red] (1.57, 1) circle (2pt) node[above right, black] {Pico};
+    \draw[dashed] (1.57, 0) -- (1.57, 1);
+\end{tikzpicture}
 }
 
 \begin{block}{Exemplo de tabela}
@@ -213,8 +229,196 @@ Alerta sobre erros comuns.}
 
 \section*{Referências}
 
+Textp fpda \citet[]{wired_ritchie}
+
 \begin{frame}[allowframebreaks]{Referências}
-\bibliography{referencias}
+\printbibliography[title={Referências}]
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Exemplos}
+\inserirfigura[width=0.5\textwidth]{ifflogo.png}{Exemplo de montagem de figura.}{Dados}{fig:cap1_montagem}
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Exemplos}
+\inserirtabela{Título da tabela}{tab:cap1_main}{%
+  \begin{tabular}{lcccc}
+    \toprule
+    Coluna 1 & Coluna 2 & Coluna 3 & Coluna 4 & Coluna 5 \\
+    \midrule
+    Dado 1 & Dado 2 & Dado 3 & Dado 4 & Dado 5 \\
+    \bottomrule
+  \end{tabular}
+}{Dados}
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Exemplos}
+\inserirquadro{Título do quadro}{quad:cap1_main}{%
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    Coluna 1 & Coluna 2 & Coluna 3 & Coluna 4 & Coluna 5 \\
+    \hline
+    Dado 1 & Dado 2 & Dado 3 & Dado 4 & Dado 5 \\
+    \hline
+  \end{tabular}
+}{Dados}
+\end{frame}
+
+\begin{frame}[fragile]{Exemplos}
+\inserirgrafico[width=0.2\textwidth]{ifflogo.png}{Exemplo de montagem de figura.}{Dados}{fig:cap1_grafico1}
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Exemplos}
+\inserirfluxograma[width=0.6\textwidth]{ifflogo.png}{Exemplo de fluxograma: algoritmo de decisão}{Dados}{fig:fluxo_exemplo}
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Exemplos}
+\begin{equation}
+\label{eq:cap:dois}
+    E = mc^2
+\end{equation}
+\end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Exemplos}
+
+  \begin{align*}
+f(x) &= ax^2 + bx + c \\
+&= a(x - r_1)(x - r_2)
+\end{align*}
+
+\end{frame}
+
+% Split long RK4 implementation into multiple frames so it fits slides
+\begin{frame}[fragile]{Implementação do método RK4 — parte 1}
+\algoritmocaption{Implementação do método RK4 para integração numérica de EDOs.}{lst:cap1_rk4}
+\begin{lstlisting}[language=Python]
+def rk4_step(f, t, y, h):
+  """Um passo do método RK4.
+  f: função f(t, y)
+  t: instante atual
+  y: valor atual de y(t)
+  h: passo de integração
+  retorna: y(t+h)
+  """
+  k1 = f(t, y)
+  k2 = f(t + h/2, y + h*k1/2)
+  k3 = f(t + h/2, y + h*k2/2)
+  k4 = f(t + h, y + h*k3)
+  return y + (h/6)*(k1 + 2*k2 + 2*k3 + k4)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Implementação do método RK4 — parte 2}
+\begin{lstlisting}[language=Python]
+def integrate_rk4(f, t0, y0, t1, n_steps):
+  h = (t1 - t0)/n_steps
+  t = t0
+  y = y0
+  traj = [(t, y)]
+  for _ in range(n_steps):
+    y = rk4_step(f, t, y, h)
+    t += h
+    traj.append((t, y))
+  return traj
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Implementação do método RK4 — parte 3}
+\begin{lstlisting}[language=Python]
+# Exemplo de uso: y' = -y  com y(0)=1 -> solução analítica y=exp(-t)
+if __name__ == '__main__':
+  import math
+  f = lambda t, y: -y
+  sol = integrate_rk4(f, 0.0, 1.0, 5.0, 100)
+  for t, y in sol[::10]:
+    print(f"t={t:.2f}, y={y:.6f}, exact={math.exp(-t):.6f}")
+\end{lstlisting}
+\fonte{Dados}
+\end{frame}
+
+% \begin{frame}[allowframebreaks,fragile]{Exemplos}
+% \begin{saidaenv}{Saída de exemplo para a entrada (48, 18)}{out:euclid}
+% \begin{lstlisting}[style=saidaoutputsmall]
+% Entrada: (48, 18)
+% Matriz U inicial:
+%  2.0                     -6.0                     -1.0 |                   -38.0
+% -3.0                     -1.0                      7.0 |                   -34.0
+% -8.0                      1.0                     -2.0 |                   -20.0
+
+
+% Matriz L inicial:
+% 1.0                      0.0                      0.0 |                   -38.0
+% 0.0                      1.0                      0.0 |                   -34.0
+% 0.0                      0.0                      1.0 |                   -20.0
+
+% Matriz L após etapa:
+%  1.0                      0.0                      0.0 |                   -38.0
+% -1.5                      1.0                      0.0 |                   -34.0
+% -4.0                      2.3                      1.0 |                   -20.0
+
+
+% Matriz U após etapa:
+% 2.0                     -6.0                     -1.0 |                   -38.0
+% 0.0                    -10.0                      5.5 |                   -34.0
+% 0.0                      0.0                   -18.65 |                   -20.0
+
+
+% Solução pela decomposição LU sem pivotamento:
+% x1 = 4.0
+% x2 = 8.0
+% x3 = -1.9999999999999993
+
+% Saida: 
+% Resíduo
+% r = b - A x:
+%                0.0
+% -7.105427357601002e-15
+%                0.0
+% \end{lstlisting}
+% \fonte{Dados}
+% \end{saidaenv}
+% \end{frame}
+
+\begin{frame}[allowframebreaks,fragile]{Exemplos}
+% \begin{frame}[allowframebreaks,fragile]{Exemplos}
+\begin{pseudocodenv}{Cálculo do máximo divisor comum (Euclides)}{lst:euclid22}
+\begin{lstlisting}[language=Pseudo]
+Entrada: a, b inteiros não-negativos
+Enquanto b != 0 faça
+	r := a mod b
+	a := b
+	b := r
+FimEnquanto
+Retorna a
+\end{lstlisting}
+\fonte{Dados}
+\end{pseudocodenv}
+% \end{frame}
+
+% Exemplo pseudocódigo  
+\begin{pseudocodenv}{Cálculo do máximo divisor comum (Euclides)}{lst:euclid}
+\begin{lstlisting}[language=Pseudo]
+Entrada: a, b inteiros não-negativos
+Enquanto b != 0 faça
+  r := a mod b
+  a := b
+  b := r
+FimEnquanto
+Retorna a
+\end{lstlisting}
+\fonte{Dados}
+\end{pseudocodenv}
+
+% Exemplo saída
+\begin{saidaenv}{Programa Principal}{saida:main}
+\begin{lstlisting}[language=output]
+Iniciando detecção de anomalias...
+Processando 1.000.000 estrelas Gaia
+Anomalias detectadas: 247
+\end{lstlisting}
+\fonte{Dados}
+\end{saidaenv}
+
+
 \end{frame}
 
 \end{document}

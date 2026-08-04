@@ -1,0 +1,171 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                  VARIÁVEIS (DADOS ESPECÍFICOS DO DOCUMENTO)                %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\subnivel{5}
+\def\figuracaminho{img/}
+
+\def\titulo{Detecção de Anomalia em Estrelas da Via Láctea usando Aprendizado de Máquina}
+\def\subtitulo{Um estudo de caso com dados do telescópio Gaia}
+\def\tituloingles{Anomaly Detection in Milky Way Stars using Machine Learning}
+\def\subtituloingles{A Case Study with Gaia Telescope Data}
+
+\def\areaconcentracao{Engenharia de Computação}
+\def\orientador{Prof. Ana Cecília Soja, D. Sc.}
+\def\coorientador{Prof. Fabricio Barros Gonçalves, D. Sc.}
+\def\coorientadorsegundo{Prof. Maria Luiza Linhares Dantas, D. Sc.}
+\def\membrobancaum{Prof. Avaliador 1, M. Sc.}
+\def\membrobancadois{Prof. Avaliador 2, D. Sc.}
+\def\dataaprovacao{\today}
+\def\naturezatrabalho{Trabalho de Conclusão de Curso apresentado ao \instituicao \, \campus como requisito parcial para obtenção do título de Bacharel em \areaconcentracao.}
+\def\numero{1}
+% ----------------------------------------
+% A.2 — Chaves de presença de seções (sim/nao)
+% ----------------------------------------
+
+\def\capa{sim}
+\def\mostrarlombada{sim}
+\def\folhaderosto{sim}
+\def\fichacatalografica{} % NAO TEM EM RELATORIO
+\def\errata{sim}
+\def\agradecimentos{sim}
+\def\resumo{sim}
+\def\figuras{sim} % AUTOMATICO, 1 PAG PRA CADA TIPO DE ELEMENTO
+\def\listasiglas{sim}
+\def\listasimbolos{sim}
+\def\sumario{sim}
+
+\def\introducao{sim}
+\def\desenvolvimento{sim}
+\def\consideracoes{sim}
+
+\def\referencias{sim}
+\def\glossariosec{sim}
+\def\apendices{sim}
+\def\anexos{sim}
+\def\indice{sim}
+\def\identificacao{} % RELATORIO TECNICO
+
+% ----------------------------------------
+% A.3 — Chaves de controle de leiaute
+% ----------------------------------------
+
+% Controla estilo do sumário: 'sim' mantém a formatação em escada (padrão),
+% 'nao' força identação uniforme entre níveis (section..subsubsubsubsection).
+\def\sumarioescada{}
+
+% Controle de formatação frente/verso (sim/nao)
+% Quando \frenteVerso for 'sim', o leiaute usa margens alternadas
+% (inner=3cm, outer=2cm). Caso contrário, usa margens simétricas
+% (left=2cm, right=2cm).
+\def\frenteVerso{}
+
+% ----------------------------------------
+% A.4 — Dados institucionais e do curso
+% ----------------------------------------
+
+\def\instituicao{Instituto Federal de Educação, Ciência e Tecnologia Fluminense}
+\def\shortinstituicao{Instituto Federal Fluminense}
+\def\siglainstituicao{IFF}
+\def\campus{\textit{Campus} Bom Jesus do Itabapoana}
+\def\curso{Bacharelado em Engenharia de Computação}
+\def\csecbji{CSECBJI}
+\def\disciplinaFormatada{Trabalho de Conclusão de Curso}
+\def\aluno{Pedro Henrique Rocha de Andrade}
+\def\abrev{de Andrade, P. H. R.}
+\def\professor{Professor}
+\def\local{Bom Jesus do Itabapoana}
+\def\estado{RJ}
+\def\ano{2026}
+
+% ----------------------------------------
+% A.5 — Dados da coordenação (CCSEC/IFF)
+% ----------------------------------------
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+% File      : dados_ccsec.sty
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+% Sobre o CPAI
+\def\CCSEC{Coordenação do Curso Superior de Engenharia de Computação}
+\def\siglaccsec{{\small CCSEC}}
+\def\ccsec{\small CCSEC}
+\def\filiacaoccsec{{\small CCSEC/DEC/DGCBJESUS/REIT/IFFLU}}
+\def\ccsecend{Av. Dário Vieira Borges, 235}
+\def\ccsecendd{Parque Trevo, Bom Jesus do Itabapoana, RJ}
+\def\cepunb{28360-000}
+\def\ccsectelefone{+55 22 3833 9850}
+\def\ccsecurl{\href{https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/cursos/cursos-superiores/bacharelado-em-engenharia-da-computacao}{CCSEC}}
+\def\ccsecemail{\href{mailto:ccseccbji@iff.edu.br}{ccseccbji@iff.edu.br}}
+
+% Sobre o Coordenador de Curso   
+\def\coordccsec{Luiz Carlos Ferreira Garcez, M. Sc.}
+
+% Sobre a FUB/UnB
+\def\IFFBJI{Instituto Federal de Educação, Ciência e Tecnologia Fluminense Campus Bom Jesus do Itabapoana}
+\def\iffbji{{\small IFFluminense Campus Bom Jesus do Itabapoana}}
+
+% Sobre a Direção do Campus Bom Jesus do Itabapoana 
+\def\diretorgeral{Leandro Pereira Costa, D. Sc.}
+\def\diretorensino{Rafael Artur de Paiva Gardoni, M. Sc.}
+\def\diretorpesquisa{Katia Yuri Fausta Kawase, D. Sc.}
+
+% ----------------------------------------
+% A.6 — Macro de citação do TCC
+% ----------------------------------------
+
+% Citação por extenso para o TCC (estilo ABNT simplificado)
+\newcommand{\citacaoTCC}{%
+	{\abrev} \textbf{\titulo}\ifx\subtitulo\empty\else: \subtitulo\fi. Trabalho de Conclusão de Curso -- \curso \instituicao \, \campus \, \ano.
+}
+
+% ----------------------------------------
+% IDENTIFICAÇÃO — variáveis para tabela de identificação
+% Use \providecommand para não sobrescrever definições já existentes
+% ----------------------------------------
+\def\dadosrelatorio{Dados do relatório técnico e/ou científico}
+\def\classificacaoseguranca{Pública}
+\def\tiporelatorio{Técnico}
+\def\datarelatorio{03/04/2026}
+\def\tituloprojeto{\titulo}
+\def\numeroprojeto{1}
+\def\autores{\aluno}
+\def\instituicaoexecutora{\instituicao}
+\def\enderecoexecutora{\ccsecend}
+\def\instituicaopatrocinadora{\instituicao}
+\def\enderecopatrocinadora{\ccsecend}
+\def\resumotexto{\lipsum[1]}
+\def\palavraschave{Dog, gato, lio}
+\def\edicao{1ª}
+\def\numpaginas{33}
+\def\numvolumeparte{1}
+\def\numclassificacao{1}
+\def\issn{1234-5678}
+\def\tiragem{-}
+\def\preco{R\$34,09}
+\def\distribuidor{\instituicao}
+\def\observacoes{Testando um textao legal}
+
+
+
+\def\tccCodigo{A553}
+\def\tccAutora{Andrade, Hevellyn Rocha de}
+\def\tccTitulo{Áreas verdes públicas: uma análise da distribuição geográfica pela malha urbana de Campos dos Goytacazes - RJ. / Hevellyn Rocha de Andrade - 2025.}
+\def\tccPaginas{71 f.: il. color.}
+\def\tccOrientador{Orientador: Filipe Garcia Teixeira}
+\def\tccCoorientadora{Coorientadora: Natalia Bousquet Batista}
+\def\tccCurso{Trabalho de conclusão de curso (graduação) -- Instituto Federal de Educação, Ciência e Tecnologia Fluminense, Campus Guarus, Curso de Bacharelado em Engenharia Ambiental, Campos dos Goytacazes, RJ, 2025.}
+\def\tccReferencia{Referências: f. 65 a 70.}
+\def\tccDescritores{1. Áreas verdes públicas. 2. Praças públicas. 3. Malha Urbana. 4. Campos dos Goytacazes. I. Teixeira, Filipe Garcia, orient. II. Batista, Natalia Bousquet, coorient. III. Título.}
+\def\tccBiblioteca{Biblioteca Anton Dakitsch}
+\def\tccBib{CIP -- Catalogação na Publicação}
+\def\tccSistema{Elaborada pelo Sistema de Geração Automática de Ficha Catalográfica da Biblioteca Anton Dakitsch do IFF com os dados fornecidos pelo(a) autor(a)}
+
+% Macros personalizáveis
+\def\equipe{}
+\def\coord{}
+\def\titulacaocoord{}
+\def\pesquisadores{}
+\def\titulacaopesq{}
+\def\bolsistas{}
+\def\titulacaobolsista{}

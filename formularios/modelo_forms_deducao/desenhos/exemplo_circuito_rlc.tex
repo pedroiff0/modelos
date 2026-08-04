@@ -1,0 +1,24 @@
+% Exemplo de circuito RLC com circuitikz
+% Uso: \inserirdesenho{exemplo_circuito_rlc}
+
+\begin{tikzpicture}[circuit, scale=1.0]
+  % Resistor
+  \draw (0, 0) to[R, l_=$R$] (2.5, 0);
+  
+  % Indutor
+  \draw (2.5, 0) to[L, l_=$L$] (5, 0);
+  
+  % Capacitor
+  \draw (5, 0) to[C, l_=$C$] (7.5, 0);
+  
+  % Fechando o circuito
+  \draw (7.5, 0) -- (7.5, -2);
+  \draw (7.5, -2) -- (0, -2);
+  \draw (0, -2) -- (0, 0);
+  
+  % Fonte de tensão
+  \draw (3.75, -2) to[V, l=$V(t)$] (3.75, 0);
+  
+  % Labels
+  \node[below] at (3.75, -2.3) {Série RLC};
+\end{tikzpicture}

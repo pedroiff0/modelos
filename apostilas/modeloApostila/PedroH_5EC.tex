@@ -1,0 +1,15 @@
+\documentclass[12pt,a4paper,twoside]{article} % twoside pra variar margens entre páginas pares e ímpares
+
+\input{metadados/01-preambulo.sty} % carregar pacotes, configs basicas
+\input{metadados/02-personalizados.sty} % comandos personalizados, como o comando de bibliografia
+\input{metadados/03-variaveis.sty} % variáveis para personalizar o documento, como título, nome do aluno, etc.
+\input{metadados/04-listas.sty} % configurações de listas, como listas de figuras, tabelas, etc.
+\input{metadados/05-leiaute.sty} % leiaute do documento, como formatação de capítulos, seções, sumário, etc.
+\input{metadados/06-formatacao.sty} % formatação de texto, como espaçamento, fonte, etc.
+\input{metadados/07-caixas.sty} % formatação de caixas de texto, como caixas de definição, teorema, etc.
+\input{metadados/08-design.sty} % Design personalizados
+\input{metadados/99-sobreposicao.sty} % Configurações para sobreposição de Configurações anteriores (carregar por ultimo)
+
+\begin{document}
+\input{modelo} %% onde carrega todo o documento, como pretextuais, textuais e postextuais. O modelo.tex é o arquivo principal que organiza a estrutura do documento, incluindo a capa, sumário, capítulos, referências, anexos, etc. Ele é responsável por chamar os arquivos de cada seção do documento na ordem correta, garantindo que o conteúdo seja apresentado de forma organizada e coerente. Para editar o conteúdo do documento, basta modificar os arquivos correspondentes às seções desejadas (por exemplo, pretextuais/01-capa.tex para a capa, textuais/01-introducao.tex para a introdução, etc.) e o modelo.tex irá compilar o documento completo com as alterações realizadas.
+\end{document}

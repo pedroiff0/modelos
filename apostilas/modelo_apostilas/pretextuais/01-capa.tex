@@ -1,0 +1,27 @@
+\begin{center}
+\thispagestyle{empty}
+
+% Insere o PDF de fundo (apenas nesta página)
+\AddToShipoutPictureBG*{%
+	\AtPageLowerLeft{%
+		\includegraphics[width=\paperwidth,height=\paperheight]{img/capa_iff.pdf}%
+	}%
+}
+
+\vspace*{2\baselineskip}
+{\normalsize\bfseries\MakeUppercase{\curso}} \\
+{\normalsize\MakeUppercase{\aluno}}
+
+\vspace{22\baselineskip} % 12 linhas entre aluno e título
+
+{\normalsize\bfseries\MakeUppercase{\titulo}\\}
+{\normalsize \subtitulo}
+
+\vfill % preenche o espaço restante, empurrando o que vem depois para o rodapé
+
+{\normalsize \local \,-- \estado \\
+\ano}
+
+\end{center}
+% Limpa o fundo para não afetar as páginas seguintes
+\ClearShipoutPicture

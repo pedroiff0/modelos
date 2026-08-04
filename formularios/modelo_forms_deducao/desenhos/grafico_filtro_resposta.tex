@@ -1,0 +1,19 @@
+% Gráfico de Resposta do Filtro Passa-Baixas
+% Código pgfplots puro (sem ambientes wrapper)
+
+\begin{axis}[
+    xlabel={Frequência (Hz)},
+    ylabel={Ganho (dB)},
+    width=8cm, height=5cm,
+    xmode=log, ymode=linear,
+    grid=none,
+    ymin=-60, ymax=5,
+    domain=0.01:100,
+]
+% Resposta de filtro passa-baixas 1ª ordem
+\addplot[blue, line width=2pt, samples=100] { -20*log10(sqrt(1 + (x/1)^2)) };
+\addlegendentry{Passa-Baixas};
+
+% Linha de corte (-3dB)
+\draw[red, dashed] (1, -3) -- (1, -60);
+\end{axis}

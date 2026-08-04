@@ -1,0 +1,92 @@
+\section{Citações}
+\label{cap2:sec:primeira}
+
+\subsection{Biblatex}
+\label{cap2:subsec:biblatex}
+
+O pacote \texttt{biblatex} é um pacote de gerenciamento de bibliografia para LaTeX que oferece uma maneira flexível e poderosa de lidar com referências bibliográficas. Ele é amplamente utilizado em documentos acadêmicos, como artigos, teses e livros, para organizar e formatar as citações e a bibliografia de acordo com as normas específicas, como as da ABNT. O \texttt{biblatex} permite que os autores personalizem o estilo de citação e a formatação da bibliografia, além de oferecer suporte para uma ampla variedade de tipos de referência, como livros, artigos, websites, entre outros. Ele também facilita a gestão de referências, permitindo que os autores mantenham um arquivo de bibliografia separado (geralmente com a extensão .bib), onde podem armazenar todas as suas referências e citá-las facilmente no texto usando comandos específicos.
+
+\subsection{Abntex2cite}
+\label{cap2:subsec:abntex2cite}
+
+O pacote \texttt{abntex2cite} é um pacote de gerenciamento de bibliografia para LaTeX que é especificamente projetado para atender às normas da ABNT (Associação Brasileira de Normas Técnicas). Ele é amplamente utilizado em documentos acadêmicos no Brasil, como artigos, teses e livros, para organizar e formatar as citações e a bibliografia de acordo com as normas da ABNT. O \texttt{abntex2cite} oferece uma maneira fácil de citar referências no texto e gerar uma bibliografia formatada corretamente, seguindo as regras estabelecidas pela ABNT. Ele também permite que os autores personalizem o estilo de citação e a formatação da bibliografia, garantindo que o documento esteja em conformidade com as normas acadêmicas brasileiras.
+
+\subsection{Os comandos de citação}
+\label{cap2:subsec:comandos}
+
+O comando cite[]{}
+
+O comando citep[]{}
+
+O comando citet[]{}
+
+O comando citeauthor[]{}
+
+O comando citeyear[]{}
+
+Primeiro vem o parâmetro [], onde podemos colocar um prefixo ou sufixo, como por exemplo: \textit{ver} \citep{zill2001} ou \citep[ver][]{zill2001}.
+
+Você deve inserir para utilização:
+\citep[aqui vai o prefixo][aqui vai o sufixo]{key}
+
+Exemplo de usos:
+\begin{itemize}
+    \item \textit{ver} \citep{zill2001}
+    \item \citep[ver][]{zill2001}
+    \item \citep[ver][p. 123]{zill2001}
+    \item \citep[ver][pp. 123-125]{zill2001}
+\end{itemize}
+
+Exemplo de uso do comando \texttt{citeauthor}:
+\begin{itemize}
+    \item \textit{ver} \citeauthor{zill2001}
+    \item \citeauthor[ver][]{zill2001}
+    \item \citeauthor[ver][p. 123]{zill2001}
+    \item \citeauthor[ver][pp. 123-125]{zill2001}
+\end{itemize}
+
+Exemplo de uso do comando \texttt{citeyear}:
+\begin{itemize}
+    \item \textit{ver} \citeyear{zill2001}
+    \item \citeyear[ver][]{zill2001}
+    \item \citeyear[ver][p. 123]{zill2001}
+    \item \citeyear[ver][pp. 123-125]{zill2001}
+\end{itemize}
+
+Exemplode uso do comando \texttt{citet}:
+\begin{itemize}
+    \item \textit{ver} \citet{zill2001}
+    \item \citet[][]{zill2001}
+    \item \citet[ver][p. 123]{zill2001}
+    \item \citet[][pp. 123-125]{zill2001}
+\end{itemize}
+
+Esse documento foi organizado como pacote \texttt{biblatex}, mas é possível utilizar o \texttt{abntex2cite} caso prefira. Para isso, basta revisar a configuração de bibliografia em metadados/02-personalizados.sty, e ajustar conforme necessário os comandos. O comando \texttt{printbibliography} é utilizado para gerar a lista de referências no local desejado do documento. Caso queira organizar as referências por tipo (livros, artigos, websites, etc.), você pode usar o comando \texttt{printbibliography} com a opção "type" para filtrar as referências por categoria. Caso queira só deixar tudo junto, basta usar \texttt{printbibliography} sem a opção "type".
+
+A Norma da ABNT para citações é a NBR 6023 de Maio de 2025, em sua 4ª edição. Ela traz alguns exemplos, que podem ser visualizados na seção de referências (ver seção \ref{cap2:subsec:abnt}).
+
+Os itens exemplificados foram adicionados no arquivo .bib, que é o arquivo de bibliografia utilizado para armazenar as referências. Para adicionar novas referências, basta seguir o formato dos itens já presentes no arquivo .bib, utilizando os campos apropriados para cada tipo de referência (livro, artigo, website, etc.). Depois de adicionar as novas referências no arquivo .bib, elas poderão ser citadas no texto usando os comandos de citação mencionados anteriormente.
+
+Abaixo, segue as citações para cada tipo de referência, utilizando o comando \texttt{citep} como exemplo:
+
+\begin{itemize}
+    \item Livro: \citep{gomes1992_estatica}
+    \item Artigo: \citep{luck2010_lideranca}
+    \item Website: \citep{koogan1998_enciclopedia}
+    \item Outros: \citep{godinho2014_vida}
+    \item Referência sem autor: \citep{loevinsohn2008_performance}
+\end{itemize}
+
+\subsection{O ambiente de citação longa}
+
+Esse ambiente está configurado com uma fonte tamanho 10 e com espaçamento simples. O recuo está 4cm da margem esquerda e 2cm da margem direita. Ele é ideal para destacar trechos significativos de um texto, como citações diretas extensas, trechos de obras literárias ou passagens importantes de um artigo científico. Ele ajuda a diferenciar visualmente a citação do restante do texto, facilitando a leitura e a compreensão do conteúdo citado. Para utilizar o ambiente de citação longa, basta envolver o trecho a ser citado com o comando \texttt{begin\{citacaolonga\}} e \texttt{end\{citacaolonga\}}.\citep[]{stewartv2}
+x'x
+\begin{citacaolonga}
+O ambiente de citação longa é utilizado para formatar citações que possuem mais de três linhas. Ele é caracterizado por recuos nas margens esquerda e direita, espaçamento simples e fonte menor do que a do texto principal. O ambiente de citação longa é ideal para destacar trechos significativos de um texto, como citações diretas extensas, trechos de obras literárias ou passagens importantes de um artigo científico. Ele ajuda a diferenciar visualmente a citação do restante do texto, facilitando a leitura e a compreensão do conteúdo citado. Para utilizar o ambiente de citação longa, basta envolver o trecho a ser citado com o comando \texttt{begin\{citacaolonga\}} e \texttt{end\{citacaolonga\}}.\citep[]{stewartv2}
+\end{citacaolonga}
+
+
+\subsection{O padrão ABNT da NBR 6023}
+\label{cap2:subsec:abnt}
+
+Para Livros 

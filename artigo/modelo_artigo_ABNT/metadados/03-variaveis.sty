@@ -1,57 +1,32 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%                  VARIÁVEIS (DADOS ESPECÍFICOS DO DOCUMENTO)      %
-%       Essas variáveis devem ser ajustadas para cada novo documento.        %
+%                  VARIÁVEIS (DADOS ESPECÍFICOS DO DOCUMENTO)                %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% n + 1 
-\def\subnivel{6}
+\def\subnivel{5}
+\def\figuracaminho{img/}
 
-\def\caminhofig{./img/}
-% --- Controle de exibição (use true/false)
-\newif\ifshowtitle
-\newif\ifshowabstract
-\newif\ifshowidentificacao
-\newif\ifshowdisponibilidade
+\def\titulo{Detecção de Anomalia em Estrelas da Via Láctea usando Aprendizado de Máquina}
+\def\subtitulo{Um estudo de caso com dados do telescópio Gaia}
+\def\tituloingles{Anomaly Detection in Milky Way Stars using Machine Learning}
+\def\subtituloingles{A Case Study with Gaia Telescope Data}
 
-% Valores padrão
-\showtitletrue
-\showabstracttrue
-\showidentificacaotrue
-\showdisponibilidadetrue
-% Título específico
-\def\titulo{Um Titulo}
-\def\tituloen{A Title}
-\def\subtitulo{Um subtitulo}
+\def\areaconcentracao{Engenharia de Computação}
+\def\orientador{Prof. Ana Cecília Soja, D. Sc.}
+\def\coorientador{Prof. Fabricio Barros Gonçalves, D. Sc.}
+\def\coorientadorsegundo{Prof. Maria Luiza Linhares Dantas, D. Sc.}
+\def\membrobancaum{Prof. Avaliador 1, M. Sc.}
+\def\membrobancadois{Prof. Avaliador 2, D. Sc.}
+\def\dataaprovacao{\today}
+\def\naturezatrabalho{Trabalho de Conclusão de Curso apresentado ao \instituicao \, \campus como requisito parcial para obtenção do título de Bacharel em \areaconcentracao.}
 
-% Título curto (para cabeçalho)
-\def\shorttitle{Titulo Curto}
-% Autores curtos (para cabeçalho, separados por vírgula)
-\def\shortauthors{de Andrade, P. H. R.}
+% ----------------------------------------
+% A.2 — Chaves de presença de seções (sim/nao)
+% ----------------------------------------
 
-% Datas importantes
-\def\datasubmissao{00 de mês de 2026}
-\def\dataaprovacao{00 de mês de 2026}
-
-% Identificação e disponibilidade (opcional - em uma linha)
-\def\identificacaoDisponibilidade{\textbf{Identificação e disponibilidade:} 12345/2026; disponível em https://example.com}
-
-% Resumo / Abstract (controle via arquivo "modelo.tex")
-\def\resumoTexto{Este trabalho apresenta um resumo técnico do conteúdo.}
-\def\resumoPalavrasChave{Cachorro; Gato; Xuxu}
-
-\def\abstractTexto{This work presents a technical summary of the content.}
-\def\abstractKeywords{Dog; Cat; Xuxu}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%                  VARIÁVEIS INTERNAS (NÃO MEXER!)                            %
-%         Usadas pela lógica do documento, não devem ser alteradas.          %
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\def\capa{sim} % "não conta"
-\def\folhaderosto{sim} % 2 | 1
-\def\figuras{sim} % 11 | 4 | 2
-\def\tabelas{} % 
-\def\sumario{sim} % 15 |8 | 6
+\def\capa{sim}
+\def\agradecimentos{sim}
+\def\resumo{sim}
+\def\abstract{sim}
 
 \def\introducao{sim}
 \def\metodologia{sim}
@@ -59,44 +34,79 @@
 \def\conclusao{sim}
 
 \def\referencias{sim}
+\def\glossariosec{sim}
 \def\apendices{sim}
 \def\anexos{sim}
+\def\indice{sim}
 
+% ----------------------------------------
+% A.3 — Chaves de controle de leiaute
+% ----------------------------------------
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%           VARIÁVEIS FIXAS (DADOS DO CABEÇALHO E INFORMAÇÕES GERAIS)        %
-%   Essas variáveis geralmente não mudam entre diferentes documentos.        %
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Controla estilo do sumário: 'sim' mantém a formatação em escada (padrão),
+% 'nao' força identação uniforme entre níveis (section..subsubsubsubsection).
+\def\sumarioescada{}
 
-% --- Seus Dados Pessoais ---
+% Controle de formatação frente/verso (sim/nao)
+% Quando \frenteVerso for 'sim', o leiaute usa margens alternadas
+% (inner=3cm, outer=2cm). Caso contrário, usa margens simétricas
+% (left=2cm, right=2cm).
+\def\frenteVerso{}
+
+% ----------------------------------------
+% A.4 — Dados institucionais e do curso
+% ----------------------------------------
+
 \def\instituicao{Instituto Federal de Educação, Ciência e Tecnologia Fluminense}
 \def\shortinstituicao{Instituto Federal Fluminense}
 \def\siglainstituicao{IFF}
-\def\campus{\textit{Campus} Bom Jesus do Itabapoana} 
+\def\campus{\textit{Campus} Bom Jesus do Itabapoana}
 \def\curso{Bacharelado em Engenharia de Computação}
 \def\csecbji{CSECBJI}
-
-\def\disciplinaFormatada{Disciplina}
-
-% Autores (formato ABNT: nomes completos em caixa alta, com notas de rodapé)
-\def\autorUm{Pedro Henrique Rocha de Andrade}
-\def\autorDois{Maria Luiza Linhares Dantas}
-\def\autorTres{Ana Cecília Soja}
-\def\autoresAbnt{\MakeUppercase{\autorUm}$^{1}$, \MakeUppercase{\autorDois}$^{2}$, \MakeUppercase{\autorTres}$^{1}$}
-
-% Afiliações para notas de rodapé
-\def\afilUm{Instituto Federal Fluminense, Campus Bom Jesus do Itabapoana, RJ, Brasil}
-\def\afilDois{Instituto de Astrofísica, Pontificia Universidad Católica de Chile, Santiago, Chile}
-
-% usado apenas para citações no texto
+\def\disciplinaFormatada{Trabalho de Conclusão de Curso}
+\def\aluno{Pedro Henrique Rocha de Andrade}
 \def\abrev{de Andrade, P. H. R.}
-
 \def\professor{Professor}
-% \def\orientador{Dra. Ana Cecília Soja}
-% \def\coorientador{Dr. Fabrício Barros Gonçalves}
-% \def\coorientadora{Dra. Maria Luiza Linhares Dantas}
-
-% --- Dados da Instituição/Curso ---
 \def\local{Bom Jesus do Itabapoana}
 \def\estado{RJ}
 \def\ano{2026}
+
+% ----------------------------------------
+% A.5 — Dados da coordenação (CCSEC/IFF)
+% ----------------------------------------
+
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+% File      : dados_ccsec.sty
+%~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+% Sobre o CPAI
+\def\CCSEC{Coordenação do Curso Superior de Engenharia de Computação}
+\def\siglaccsec{{\small CCSEC}}
+\def\ccsec{\small CCSEC}
+\def\filiacaoccsec{{\small CCSEC/DEC/DGCBJESUS/REIT/IFFLU}}
+\def\ccsecend{Av. Dário Vieira Borges, n.º 235, Parque Trevo, Bom Jesus do Itabapoana, RJ}
+\def\cepunb{28360-000}
+\def\ccsectelefone{+55 22 3833 9850}
+\def\ccsecurl{\href{https://portal1.iff.edu.br/nossos-campi/bom-jesus-do-itabapoana/cursos/cursos-superiores/bacharelado-em-engenharia-da-computacao}{CCSEC}}
+\def\ccsecemail{\href{mailto:ccseccbji@iff.edu.br}{ccseccbji@iff.edu.br}}
+
+% Sobre o Coordenador de Curso   
+\def\coordccsec{Luiz Carlos Ferreira Garcez, M. Sc.}
+
+% Sobre a FUB/UnB
+\def\IFFBJI{Instituto Federal de Educação, Ciência e Tecnologia Fluminense Campus Bom Jesus do Itabapoana}
+\def\iffbji{{\small IFFluminense Campus Bom Jesus do Itabapoana}}
+
+% Sobre a Direção do Campus Bom Jesus do Itabapoana 
+\def\diretorgeral{Leandro Pereira Costa, D. Sc.}
+\def\diretorensino{Rafael Artur de Paiva Gardoni, M. Sc.}
+\def\diretorpesquisa{Katia Yuri Fausta Kawase, D. Sc.}
+
+% ----------------------------------------
+% A.6 — Macro de citação do TCC
+% ----------------------------------------
+
+% Citação por extenso para o TCC (estilo ABNT simplificado)
+\newcommand{\citacaoTCC}{%
+	{\abrev} \textbf{\titulo}\ifx\subtitulo\empty\else: \subtitulo\fi. Trabalho de Conclusão de Curso -- \curso \instituicao \, \campus \, \ano.
+}

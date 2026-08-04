@@ -1,29 +1,41 @@
+%% Folha de Rosto %%
+
+%% Folha de rosto é o elemento obrigatório que apresenta as informações essenciais do trabalho, como título, nome do autor, instituição, curso, orientador, local e ano. Ela é a primeira página do trabalho e deve seguir as normas da ABNT NBR 6028.
+
+%% Para editar as variáveis utilizadas na folha de rosto, consulte metadados/03-variaveis.sty e ajuste as definições das variáveis como \aluno, \titulo, \subtitulo, \instituicao, \campus, \disciplinaFormatada, \curso, \naturezatrabalho, \orientador, \coorientador, \coorientadorsegundo, \local e \estado conforme necessário.
+
 \begin{center}
     
-{\normalsize\MakeUppercase{\aluno}}
+{\normalsize\MakeUppercase{\instituicao}}
 
-\vspace{5\baselineskip} % espaço proporcional (aprox. 3 linhas)
+\vspace{8\baselineskip} % espaço proporcional (aprox. 3 linhas)
 
-{\normalsize\bfseries\MakeUppercase{\titulo}\\}
-{\normalsize \subtitulo}
+{\normalsize\MakeUppercase{\tituloprojeto}}
 
-\vspace{8\baselineskip} % um espaçamento menor que o original de 5cm
+\vspace{8\baselineskip} % espaço proporcional (aprox. 3 linhas)
 
-\hspace*{7.5cm}
-% Recuo de 7.5cm na minipage da contracapa
-\begin{minipage}{0.5\textwidth}
-{\normalsize\singlespacing
-Relatório apresentado ao \instituicao \, \campus \, como requisito parcial para aprovação da disciplina de \disciplinaFormatada \, no curso de \curso. 
-\vspace{\baselineskip} \\
-Professor: \professor
-% Orientadora: \orientador \\
-% Coorientador: \coorientador \\
-% Coorientadora: \coorientadora \\
-}
+{\normalsize\bfseries\MakeUppercase{\titulo}}\ifx\subtitulo\empty\else: {\normalsize\normalfont\subtitulo}\fi\\
+
+\vspace{6\baselineskip} % um espaçamento menor que o original de 5cm
+
+\hspace*{\fill}\begin{minipage}{0.5\textwidth}
+{\normalsize\MakeUppercase{Volume}}\ifx\numvolumeparte\empty\else: {\normalsize\normalfont\numvolumeparte}\fi\\
+{\normalsize\MakeUppercase{Código de Identificação}}\ifx\issn\empty\else: {\normalsize\normalfont\issn}\fi\\
+{\normalsize\MakeUppercase{Classificação}}\ifx\classificacaoseguranca\empty\else: {\normalsize\normalfont\classificacaoseguranca}\fi\\
 \end{minipage}
+
+% % Texto ocupando metade direita da folha: 50%% width, fonte 10pt, espaçamento simples
+% \hspace*{\fill}\begin{minipage}{0.5\textwidth}
+% {\fontsize{10pt}{12pt}\selectfont\singlespacing\naturezatrabalho}
+% \end{minipage}
+
+
+\vspace{4\baselineskip} % um espaçamento menor que o original de 5cm
+
+{\normalsize\MakeUppercase{\aluno}}
 
 \vfill % ocupa o espaço vertical sobrando, empurrando o local/ano para o rodapé
 
-{\normalsize \local \,-- \estado \\ \ano}
+{\normalsize \local \\ \ano}
 
 \end{center}

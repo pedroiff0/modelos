@@ -1,0 +1,20 @@
+% Gráfico de Funções Trigonométricas - Seno e Cosseno
+% Código pgfplots puro (sem ambientes wrapper)
+
+\begin{axis}[
+    xlabel={Tempo (s)},
+    ylabel={Amplitude},
+    width=8cm, height=5cm,
+    grid=none,
+    xmin=0, xmax=4*pi,
+    ymin=-1.5, ymax=1.5,
+    domain=0:4*pi,
+    xtick={0, pi/2, pi, 3*pi/2, 2*pi},
+    xticklabels={0, $\pi/2$, $\pi$, $3\pi/2$, $2\pi$},
+]
+\addplot[red, line width=2pt, samples=200] {sin(x * 180/pi)};
+\addlegendentry{$\sin(t)$};
+
+\addplot[blue, line width=2pt, samples=200] {cos(x * 180/pi)};
+\addlegendentry{$\cos(t)$};
+\end{axis}

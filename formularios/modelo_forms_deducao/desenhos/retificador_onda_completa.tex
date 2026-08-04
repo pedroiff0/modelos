@@ -1,0 +1,27 @@
+% Retificador em Ponte - Onda Completa
+% Uso: \inserirdesenho{retificador_onda_completa}
+
+% Entrada AC
+\draw (1, 0.5) to[sV=$V_{AC}$] (1, 2.5);
+
+% Ponte de diodos (arrange em losango)
+% Diodo 1 (topo-direita)
+\draw (1, 2.5) -- (2.5, 3.2) to[D=$D_1$] (4, 2.5);
+
+% Diodo 2 (topo-esquerda)
+\draw (1, 2.5) -- (2.5, 3.2);
+\draw (2.5, 3.2) to[D=$D_2$] (1, 1.3);
+
+% Diodo 3 (baixo-direita)
+\draw (4, 2.5) to[D=$D_3$] (2.5, 1.3);
+
+% Diodo 4 (baixo-esquerda)
+\draw (1, 1.3) to[D=$D_4$] (2.5, 1.3);
+
+% Carga
+\draw (4, 2.5) to[R=$R_L$, *-*] (4, 1.3);
+\draw (2.5, 1.3) -- (4, 1.3);
+
+% Labels
+\node at (3.2, 3.7) {+};
+\node at (3.2, 0.5) {-};

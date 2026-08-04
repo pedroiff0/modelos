@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+
+% Importar configurações
+\usepackage{metadados/config}
+\usepackage{metadados/variaveis}
+
+% --- Informações do documento ---
+\title{Propriedades Estelares e Características Químicas do Gaia Nearby Stars Catalogue Observadas Pelo GALAH DR4}
+
+\author[1]{Pedro Henrique Rocha de Andrade{\orcidlink{0009-0003-6724-4640}}}
+\author[1]{Ana Cecília Soja{\orcidlink{0000-0003-0724-8191}}}
+\author[2]{Maria Luiza Linhares Dantas{\orcidlink{0000-0002-1178-8169}}}
+
+\affil[1]{Instituto Federal Fluminense \textit{Campus} Bom Jesus do Itabapoana \\ \email}
+\affil[2]{Instituto de Astrofísica, Pontificia Universidad Católica de Chile, Av. Vicuña Mackenna 4860, Santiago, Chile}
+
+\date{\today}
+
+
+\begin{document}
+
+{\small\maketitle}
+
+\begin{abstract}
+Contexto: Our study utilizes a sample of approximately 6 000 stars in the Solar vicinity, safely cross-matched by id between the Gaia Catalogue of Nearby Stars (GCNS; which comprises roughly 330k stars within 100 pc of the Sun) and followed-up by high resolution spectroscopic data from GALactic Archaeology with HERMES (GALAH) DR4 survey. 
+Objetivos: Given the significant challenges of interpreting non-linear relationships in high-dimensional datasets, our goal is to evaluate the effectiveness of t-distributed Stochastic Neighbor Embedding (t-SNE) in retrieving distinct stellar populations and detect outliers in an unsupervised manner. 
+Métodos: Our test and validation of the t-SNE projection, conducted through spectral parameter-based color mapping, demonstrates that the algorithm successfully preserves intrinsic physical correlations among important stellar parameters such as Teff, logg, and Fe/H, exhibiting a smooth gradient across the projected manifold. Furthermore, our analysis of the perplexity hyperparameter as a weighting factor shows that a value of 30 emphasizes local structures while a value of 50 better captures the global topology.
+Resultados: Our preliminary results highlight the detection of a potential small, detached sub-cluster with a unique internal gradient, distinguishing it as a separate population that requires further investigation.
+
+\end{abstract}
+
+\section{Objetivos}
+
+\subsection{Objetivo Geral}
+
+\begin{enumerate}
+\item Caracterizar a amostra das estrelas dentro de 100pc quanto às propriedades físicas;
+\item Identificar detecções espúrias e essenciais para garantir a qualidade da observação;
+\item Detectar anomalias estelares, como variáveis cataclísmicas, sistemas estelares atípicos ou objetos de natureza desconhecida. 
+\end{enumerate}
+
+\subsection{Objetivos Específicos}
+\begin{enumerate}
+\item Aquisição e Cruzamento de Dados (Integração Astrométrica e Espectroscópica) dos Catálogos GCNS e GALAH DR4;
+\item Perfilamento Astrofísico da Amostra (Teff, Logg, Fe/H, Disco espesso ou fino, Halo, tipo espectral);
+\item Obtenção e Pré-processamento dos Dados Espectroscópicos (com os dados cruzados);
+\item Limpeza dos dados espúrios (erros de medição; erros limites físicos);
+\item Redução de Dimensionalidade (t-SNE, UMAP) e Clusterização (DBSCAN, HDBSCAN) Não-Supervisionada;
+\item Caracterização de Subconjuntos e Detecção de Anomalias Físicas;
+\end{enumerate}
+
+\section{Metodologia}
+
+\section{Resultados e Discussão}
+
+\section{Conclusões}
+
+\section*{Referências}
+\nocite{Gaia2016, GaiaGCNS, Tinsley1979, Wallerstein1962,Randich2022,Marigo2017,Majewski2017,Gilmore2022,Cui2012,Buder2025,Bressan2012, Bovy2015, deAndrade2026, Xiang2019}
+\printbibliography[heading=none]
+
+
+\end{document}

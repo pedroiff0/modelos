@@ -1,0 +1,375 @@
+% =============================================================================
+% CATALOGO COMPLETO DE CIRCUITOS - Eletricidade e Eletrônica
+% =============================================================================
+% Arquivo: circuitos_completos.tex
+% Descrição: Exemplos de todos os tipos de componentes e circuitos
+% Uso: compile como documento independente ou inclua com \input
+
+\documentclass[10pt, a4paper]{article}
+\usepackage{forms}
+\usepackage[margin=1cm]{geometry}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{multicols*}{2}
+
+% =============================================================================
+% SEÇÃO 1: COMPONENTES BÁSICOS
+% =============================================================================
+
+\section*{1. Componentes Básicos}
+
+\noindent\textbf{Resistor}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[R=$R$] (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Indutor}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[L=$L$] (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Capacitor}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[C=$C$] (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Potenciômetro (Resistor Variável)}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[R=$R_{pot}$, arrow] (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Indutor com Núcleo de Ferro}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[L=$L$, core=iron] (2,0);
+\end{CircuitDraw}
+
+% =============================================================================
+% SEÇÃO 2: FONTES DE ENERGIA
+% =============================================================================
+
+\section*{2. Fontes de Energia}
+
+\noindent\textbf{Fonte de Tensão CC}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[V=$V_{CC}$] (0,2);
+  \draw (0,2) -- (2,2);
+  \draw (2,2) to[short] (2,0);
+  \draw (0,0) -- (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Fonte de Tensão CA}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[sV=$V_{AC}$] (0,2);
+  \draw (0,2) -- (2,2);
+  \draw (2,2) to[short] (2,0);
+  \draw (0,0) -- (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Fonte de Corrente CC}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[I=$I$] (0,2);
+  \draw (0,2) -- (2,2);
+  \draw (2,2) to[short] (2,0);
+  \draw (0,0) -- (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Bateria}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[battery=$E$] (0,2);
+  \draw (0,2) -- (2,2);
+  \draw (2,2) to[short] (2,0);
+  \draw (0,0) -- (2,0);
+\end{CircuitDraw}
+
+% =============================================================================
+% SEÇÃO 3: COMPONENTES DISCRETOS - SEMICONDUTORES
+% =============================================================================
+
+\section*{3. Semicondutores}
+
+\noindent\textbf{Diodo}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[D=$D$] (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Diodo Zener}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[Zd=$D_Z$] (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{LED (Diodo Emissor de Luz)}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[led=$LED$] (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Fotodiodo}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[pD=$D_{photo}$] (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Transistor NPN}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (1,0) node[npn] (Q1) {$Q$};
+  \draw (Q1.base) -- (0,0);
+  \draw (Q1.collector) -- (1,1.2);
+  \draw (Q1.emitter) -- (1,-1.2);
+\end{CircuitDraw}
+
+\noindent\textbf{Transistor PNP}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (1,0) node[pnp] (Q1) {$Q$};
+  \draw (Q1.base) -- (0,0);
+  \draw (Q1.collector) -- (1,-1.2);
+  \draw (Q1.emitter) -- (1,1.2);
+\end{CircuitDraw}
+
+\noindent\textbf{MOSFET Canal N}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (1,0) node[nmos] (Q1) {$M$};
+  \draw (Q1.gate) -- (0,0);
+  \draw (Q1.drain) -- (1,1.2);
+  \draw (Q1.source) -- (1,-1.2);
+\end{CircuitDraw}
+
+\noindent\textbf{MOSFET Canal P}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (1,0) node[pmos] (Q1) {$M$};
+  \draw (Q1.gate) -- (0,0);
+  \draw (Q1.drain) -- (1,-1.2);
+  \draw (Q1.source) -- (1,1.2);
+\end{CircuitDraw}
+
+% =============================================================================
+% SEÇÃO 4: AMPLIFICADORES OPERACIONAIS
+% =============================================================================
+
+\section*{4. Amplificadores Operacionais}
+
+\noindent\textbf{Op-Amp Amplificador Inversor}
+\begin{CircuitDraw}[circuit, scale=0.75]
+  % Op-Amp
+  \draw (2,2) node[op amp] (opamp) {};
+  
+  % Entrada + (terra)
+  \draw (opamp.+) -- (1.5, 2.5) node[ground] {};
+  
+  % Entrada -
+  \draw (opamp.-) -- (1.5, 1.5);
+  \draw (1.5, 1.5) -- (0.5, 1.5) to[R=$R_i$] (0.5, 0.5);
+  
+  % Realimentação
+  \draw (opamp.-) -- (1.5, 1.5) -- (1.5, 0.5) to[R=$R_f$] (3.5, 0.5) -- (3.5, 2) -- (opamp.out);
+  
+  % Entrada de sinal
+  \draw (0.5, 0.5) -- (0, 0.5) node[left] {$V_i$};
+  \draw (3.5, 0.5) node[ground] {};
+  
+  % Saída
+  \draw (opamp.out) -- (4.5, 2) node[right] {$V_o$};
+\end{CircuitDraw}
+
+\noindent\textbf{Op-Amp Amplificador Não-Inversor}
+\begin{CircuitDraw}[circuit, scale=0.75]
+  \draw (2,2) node[op amp] (opamp) {};
+  
+  % Entrada +
+  \draw (opamp.+) -- (1, 2.5) node[left] {$V_i$};
+  
+  % Entrada -
+  \draw (opamp.-) -- (1, 1.5) -- (0.5, 1.5) to[R=$R_f$] (0.5, 0.5) -- (3.5, 2) -- (opamp.out);
+  
+  % Terra na entrada -
+  \draw (0.5, 0.5) node[ground] {};
+  
+  % Saída
+  \draw (opamp.out) -- (4.5, 2) node[right] {$V_o$};
+\end{CircuitDraw}
+
+\noindent\textbf{Op-Amp Comparador}
+\begin{CircuitDraw}[circuit, scale=0.75]
+  \draw (2,2) node[op amp] (opamp) {};
+  
+  \draw (opamp.+) -- (1, 2.5) node[left] {$V_+$};
+  \draw (opamp.-) -- (1, 1.5) node[left] {$V_-$};
+  \draw (opamp.out) -- (4, 2) node[right] {$V_o$};
+\end{CircuitDraw}
+
+% =============================================================================
+% SEÇÃO 5: PROTEÇÃO E CONTROLE
+% =============================================================================
+
+\section*{5. Proteção e Controle}
+
+\noindent\textbf{Chave/Interruptor}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[short, *-o] (2,0) node[right] {SW};
+\end{CircuitDraw}
+
+\noindent\textbf{Fusível}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[fuse=$F$] (2,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Relé/Solenóide}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (1,0) node[coil] (L1) {Relé};
+  \draw (L1.north) -- (0.5, 1) to[R=$R$] (0.5, 2);
+\end{CircuitDraw}
+
+\noindent\textbf{Terra/Ground}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (1,0) -- (1, 0.5) node[ground] {};
+\end{CircuitDraw}
+
+% =============================================================================
+% SEÇÃO 6: TRANSFORMADORES E BOBINAS
+% =============================================================================
+
+\section*{6. Transformadores}
+
+\noindent\textbf{Transformador}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[L=$L_1$, core=iron] (0,2);
+  \draw (2,0) to[L=$L_2$, core=iron] (2,2);
+\end{CircuitDraw}
+
+\noindent\textbf{Transformador com Núcleo de Ar}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[L=$L_1$] (0,2);
+  \draw (2,0) to[L=$L_2$] (2,2);
+\end{CircuitDraw}
+
+\noindent\textbf{Bobina com Núcleo de Ferro}
+\begin{CircuitDraw}[circuit, scale=0.8]
+  \draw (0,0) to[L=$L$, core=iron] (2,0);
+\end{CircuitDraw}
+
+% =============================================================================
+% SEÇÃO 7: CIRCUITOS COMBINADOS
+% =============================================================================
+
+\section*{7. Circuitos Combinados}
+
+\noindent\textbf{Circuito RC}
+\begin{CircuitDraw}[circuit, scale=0.85]
+  \draw (0,0) to[V=$V$] (0,2.5) to[R=$R$] (2,2.5) to[C=$C$] (2,0) -- (0,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Circuito RL}
+\begin{CircuitDraw}[circuit, scale=0.85]
+  \draw (0,0) to[V=$V$] (0,2.5) to[R=$R$] (2,2.5) to[L=$L$] (2,0) -- (0,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Circuito RLC Série}
+\begin{CircuitDraw}[circuit, scale=0.75]
+  \draw (0,0) to[V=$V$] (0,3) to[R=$R$] (2,3) to[L=$L$] (4,3) to[C=$C$] (6,3) -- (6,0) -- (0,0);
+\end{CircuitDraw}
+
+\noindent\textbf{Circuito RLC Paralelo}
+\begin{CircuitDraw}[circuit, scale=0.7]
+  \draw (0,0) to[V=$V$] (0,3);
+  \draw (0,3) to[short] (1.5,3) to[R=$R$] (1.5,0);
+  \draw (1.5,3) to[short] (3,3) to[L=$L$] (3,0);
+  \draw (3,3) to[short] (4.5,3) to[C=$C$] (4.5,0);
+  \draw (0,0) -- (4.5,0);
+\end{CircuitDraw}
+
+% =============================================================================
+% SEÇÃO 8: CONVERSORES E RETIFICADORES
+% =============================================================================
+
+\section*{8. Retificadores e Conversores}
+
+\noindent\textbf{Retificador de Meia-Onda}
+\begin{CircuitDraw}[circuit, scale=0.85]
+  \draw (0,0) to[sV=$V_{AC}$] (0,2) to[R=$R$] (2,2);
+  \draw (0,0) to[D=$D$] (2,0) -- (2,2);
+\end{CircuitDraw}
+
+\noindent\textbf{Retificador em Ponte}
+\begin{CircuitDraw}[circuit, scale=0.7]
+  \draw (0,1) node[right] {AC};
+  \draw (0,0) to[sV=$V_{AC}$] (0,2);
+  \draw (1,0.5) to[D=$D_1$] (2,1.5);
+  \draw (1,1.5) to[D=$D_2$] (2,0.5);
+  \draw (2,1) -- (3,1) to[R=$R$] (3,0) -- (2,0);
+  \draw (0,0) -- (1,0.5);
+  \draw (0,0) -- (1,1.5);
+  \draw (0,2) -- (1,0.5);
+  \draw (0,2) -- (1,1.5);
+\end{CircuitDraw}
+
+% =============================================================================
+% SEÇÃO 9: FILTROS
+% =============================================================================
+
+\section*{9. Filtros}
+
+\noindent\textbf{Filtro Passa-Baixas RC}
+\begin{CircuitDraw}[circuit, scale=0.85]
+  \draw (0,1) to[R=$R$] (2,1) to[C=$C$, *-*] (2,0) -- (0,0) -- (0,1);
+  \draw (2,1) node[right] {$V_{out}$};
+\end{CircuitDraw}
+
+\noindent\textbf{Filtro Passa-Altas RC}
+\begin{CircuitDraw}[circuit, scale=0.85]
+  \draw (0,1) to[C=$C$] (2,1) to[R=$R$, *-*] (2,0) -- (0,0) -- (0,1);
+  \draw (2,1) node[right] {$V_{out}$};
+\end{CircuitDraw}
+
+\noindent\textbf{Filtro LC Passa-Baixas}
+\begin{CircuitDraw}[circuit, scale=0.85]
+  \draw (0,1) to[L=$L$] (2,1) to[C=$C$, *-*] (2,0) -- (0,0) -- (0,1);
+  \draw (2,1) node[right] {$V_{out}$};
+\end{CircuitDraw}
+
+% =============================================================================
+% SEÇÃO 10: AMPLIFICADORES COM TRANSISTOR
+% =============================================================================
+
+\section*{10. Amplificadores Discretos}
+
+\noindent\textbf{Amplificador em Emissor Comum (NPN)}
+\begin{CircuitDraw}[circuit, scale=0.75]
+  % Transistor
+  \draw (3,2) node[npn] (Q1) {};
+  
+  % Alimentação
+  \draw (3,3.5) to[short] (3,3) to[R=$R_c$] (3,3) -- (Q1.collector);
+  
+  % Entrada
+  \draw (1,2) to[R=$R_i$] (1.5,2) -- (Q1.base);
+  
+  % Saída
+  \draw (Q1.collector) -- (4,2) node[right] {$V_{out}$};
+  
+  % Emissor
+  \draw (Q1.emitter) -- (3,0.5) to[R=$R_e$] (3,0) node[ground] {};
+  
+  % Entrada de sinal
+  \draw (0.5,2) node[left] {$V_{in}$} -- (1,2);
+\end{CircuitDraw}
+
+\noindent\textbf{Amplificador Fonte Comum (MOSFET)}
+\begin{CircuitDraw}[circuit, scale=0.75]
+  % MOSFET
+  \draw (3,2) node[nmos] (M1) {};
+  
+  % Alimentação
+  \draw (3,3.5) to[short] (3,3) to[R=$R_d$] (3,3) -- (M1.drain);
+  
+  % Entrada
+  \draw (1,2) node[left] {$V_{in}$} -- (M1.gate);
+  
+  % Saída
+  \draw (M1.drain) -- (4,2) node[right] {$V_{out}$};
+  
+  % Fonte
+  \draw (M1.source) -- (3,0) node[ground] {};
+\end{CircuitDraw}
+
+\end{multicols*}
+
+\end{document}

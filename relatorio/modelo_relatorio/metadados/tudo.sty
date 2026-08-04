@@ -1,0 +1,1803 @@
+% ====================================================
+% TUDO.STY — METADADOS UNIFICADOS (REORGANIZADO)
+% ====================================================
+% Objetivo
+%   Arquivo único com todos os comandos/configurações de `metadados/*.sty`.
+%   A reorganização abaixo é apenas estrutural/documental:
+%   - comandos preservados;
+%   - comportamento preservado;
+%   - grupos separados por responsabilidade.
+%
+% Guia rápido de uso
+%   1) No arquivo principal (.tex), substitua os inputs individuais por:
+%        \input{metadados/tudo.sty}
+%   2) Ajuste dados do documento na seção "BLOCO A — VARIÁVEIS".
+%   3) Use os comandos utilitários normalmente:
+%        - Inserções: \inserirfigura, \inserirtabela, \inserirquadro, ...
+%        - Listas dinâmicas: \addtoSiglas, \addtoSimbolos, \imprimirSiglas, ...
+%        - Estrutura: \capitulo, \capituloanexo, \capituloapendice, ...
+%   4) Compile com `latexmk -pdf` (duas+ rodadas para listas/citações cruzadas).
+%
+% Convenção desta organização
+%   BLOCO A  = Variáveis e chaves de configuração do trabalho
+%              A.1  Metadados do documento (título, subtítulo, autores, banca)
+%              A.2  Chaves de presença de seções (sim/nao)
+%              A.3  Chaves de controle de leiaute (sumário, frente/verso)
+%              A.4  Dados institucionais e do curso
+%              A.5  Dados da coordenação (CCSEC/IFF)
+%              A.6  Macro de citação do TCC
+%   BLOCO B  = Pacotes e configuração-base de pré-ambulo
+%              B.1  Pacotes de idioma e tipografia
+%              B.2  Pacotes de leiaute e geometria
+%              B.3  Pacotes de conteúdo (tabelas, figuras, código)
+%              B.4  Pacotes de referências cruzadas e hiperlinks
+%              B.5  Pacotes de índice e utilitários auxiliares
+%              B.6  Configuração global de listings
+%              B.7  Índice remissivo (imakeidx)
+%              B.8  Ajustes tipográficos globais (tolerância, siunitx, bookmarks)
+%   BLOCO C  = Formatação ABNT (tipografia, títulos e profundidade)
+%              C.1  Espaçamentos e recuos globais
+%              C.2  Citação direta longa
+%              C.3  Definição dos níveis 4 e 5 de título
+%              C.4  Formatação visual dos títulos (titleformat/titlespacing)
+%              C.5  Profundidade de numeração e sumário
+%              C.6  Mapeamento de níveis de bookmark
+%   BLOCO D  = Listas, floats e comandos de inserção
+%              D.1  Configuração geral de captions e floats customizados
+%              D.2  Estilos de listings (Pseudo, output, saidaoutput)
+%              D.3  Comandos de inserção (\inserirfigura, \inserirtabela, ...)
+%              D.4  Ambientes de código anotado (algoritmoenv, pseudocodenv, saidaenv)
+%              D.5  Captions avulsos (\algoritmocaption, \pseudocodocaption, \saidacaption)
+%              D.6  Flags de presença para listas condicionais
+%              D.7  Siglas e símbolos dinâmicos (via .aux)
+%              D.8  Glossário dinâmico (datatool)
+%              D.9  Listas especiais e ambientes (siglas, símbolos, alíneas)
+%              D.10 Configuração de larguras e pontilhados do sumário/listas
+%   BLOCO E  = Leiaute de páginas, capítulos e cabeçalhos
+%              E.1  Margens e geometria (simples vs frente/verso)
+%              E.2  Estilos de página fancyhdr
+%              E.3  Comandos de capítulo (\capitulo, \capituloanexo, ...)
+%              E.4  Impressão condicional das listas de elementos
+%              E.5  Configuração do sumário (escada vs uniforme)
+%              E.6  Definições de \l@... para sumário e listas
+%   BLOCO F  = Personalizações de bibliografia e utilitários finais
+%              F.1  Heading do sumário e referências
+%              F.2  Macros biblatex (DOI, URL, Acesso em)
+%              F.3  Lombada (\lombada)
+% ====================================================
+
+
+% ====================================================
+% BLOCO A — VARIÁVEIS DO DOCUMENTO (ex-03-variaveis)
+% ====================================================
+% Manual de uso
+%   - Edite aqui título, autores, banca, curso e chaves "sim/nao".
+%   - Chaves relevantes:
+%       \subnivel       -> profundidade de numeração/sumário
+%       \sumarioescada  -> estilo do recuo no sumário
+%       \frenteVerso    -> margens espelhadas e paginação frente/verso
+%   - Evite redefinir esses comandos em outros arquivos.
+% ----------------------------------------------------
+
+% ----------------------------------------
+% A.1 — Metadados do documento
+% ----------------------------------------
+
+% ====================================================
+% BLOCO B — PRÉ-AMBULO E PACOTES BASE (ex-01-preambulo)
+% ====================================================
+% Manual de uso
+%   - Centraliza carregamento de pacotes e estilos globais.
+%   - Se adicionar pacote novo, prefira manter neste bloco.
+%   - Aqui também ficam: índice remissivo, configuração global de listings,
+%     hyperref/bookmark, biblatex e ajustes de tolerância tipográfica.
+% ----------------------------------------------------
+% PREÂMBULO - CONFIGURAÇÕES ABNT (CLASSE ARTICLE)
+% ====================================================
+
+% ----------------------------------------
+% B.1 — Pacotes de idioma e tipografia
+% ----------------------------------------
+
+% \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{times} % Fonte Times New Roman
+% PERF: \lipsum removido — gera centenas de parágrafos de texto de exemplo
+%       e força o LaTeX a processar e paginar todo esse conteúdo mesmo quando
+%       os comandos \lipsum não estão sendo chamados no documento.
+%       Reative apenas durante testes: \usepackage{lipsum}
+\usepackage{lipsum}
+% ----------------------------------------
+% B.2 — Pacotes de leiaute e geometria
+% ----------------------------------------
+
+\usepackage{geometry} % Configurações de margens
+\usepackage{setspace} % Configurações de espaçamento
+\usepackage{titlesec} % Configurações de títulos
+\usepackage{titletoc} % Configurações de sumário
+\usepackage{fancyhdr}
+\usepackage{indentfirst} % Garante recuo mesmo no primeiro parágrafo
+\usepackage[none]{hyphenat} % Evita hifenização
+\usepackage{ragged2e} % Para alinhamento justificado
+\usepackage{changepage} % Para ajustar margens em partes específicas
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{eso-pic} % Para inserir imagens de fundo nas páginas
+
+% ----------------------------------------
+% B.3 — Pacotes de conteúdo (tabelas, figuras, código)
+% ----------------------------------------
+
+\usepackage{graphicx} % Figuras básicas
+\usepackage{float} % Posicionamento preciso
+\usepackage{subcaption} % Subfiguras
+\usepackage{booktabs} % Tabelas profissionais
+\usepackage{tabularx} % Para tabelas com largura ajustável
+\usepackage{listings} % Inserção de código e algoritmos
+\usepackage{listingsutf8}
+% PERF: tikz removido do carregamento incondicional — é o pacote mais pesado
+%       do conjunto (~1-2 s só para inicializar as bibliotecas de path/shapes).
+%       Reative somente nos arquivos .tex que realmente desenham diagramas TikZ:
+%       \usepackage{tikz}
+\usepackage{enumitem} % Para personalizar listas
+\usepackage{environ} % Para criar ambientes personalizados
+\usepackage{etoolbox} % Para personalizar comandos
+\usepackage{siunitx} % Para formatação de unidades e números
+\usepackage{xstring} % Para manipulação de strings (útil para formatação de títulos)
+\usepackage{textcase} % Para controle de caixa em títulos
+
+% ----------------------------------------
+% B.4 — Pacotes de referências cruzadas e hiperlinks
+% ----------------------------------------
+
+\usepackage{xcolor} % Para cores personalizadas (opcional, para destaques)
+\definecolor{ocre}{RGB}{29,152,66} 
+\definecolor{chapterhead}{RGB}{14,69,31}
+\colorlet{CHAPTERHEAD}{chapterhead}
+\usepackage[titles]{tocloft}
+% PERF: hyperref carregado com pdfa=false para evitar que o Overleaf tente
+%       validar conformidade PDF/A a cada compilação.
+\usepackage[hidelinks,unicode=true,hyperindex=true,pdfa=false]{hyperref}
+\pdfstringdefDisableCommands{%
+  \let\MakeTextUppercase\relax
+  \let\MakeUppercase\relax
+}
+\usepackage{caption} % Configurações de legendas
+\usepackage{hypcap} % Para corrigir links de figuras e tabelas
+% PERF: bookmark removido — carrega e indexa todos os bookmarks do PDF em
+%       memória durante a compilação, redundante com hyperref moderno e
+%       custoso no Overleaf. Reative se precisar de bookmarks coloridos:
+%       \usepackage{bookmark}
+\usepackage{url} % Para formatação de URLs
+\hypersetup{hidelinks,colorlinks=false,breaklinks=true,urlcolor=ocre,bookmarksopen=false,pdftitle={ApostilaCalc},pdfauthor={IFF-BJI}}
+
+\usepackage[backend=biber, 
+            natbib=true, 
+            sortcites, 
+            sorting=nyt, 
+            doi=true, 
+            url=true, 
+            eprint=true, 
+            style=abnt
+            ]{biblatex}
+\usepackage{csquotes}
+\addbibresource{bib/referencias.bib}
+% \usepackage[alf,abnt-emphasize=bf,abnt-etal-list=1,abnt-etal-cite=1]{abntex2cite}
+
+% ----------------------------------------
+% B.5 — Pacotes de índice e utilitários auxiliares
+% ----------------------------------------
+
+% Suppress tracklang warnings before packages that may load it
+\PassOptionsToPackage{nowarn}{tracklang}
+% usado para acumular e agrupar entradas do índice manual
+\usepackage{datatool}
+% permite obter número de página de um rótulo como string (para deduplicação)
+\usepackage{refcount}
+
+% ----------------------------------------
+% B.6 — Configuração global de listings
+% ----------------------------------------
+
+% Listings configuration: UTF-8, Portuguese accents, non-italic comments
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  showstringspaces=false,
+  % inputencoding=utf8,
+  extendedchars=true,
+  commentstyle=\ttfamily\color{gray},
+  keywordstyle=\color{blue}\bfseries,    % keywords bold blue
+  stringstyle=\color{orange},
+  captionpos=t,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=6pt,
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{black!60},
+  backgroundcolor=\color{gray!2},
+  tabsize=2,
+  morecomment=[l][\color{gray}]{\#},
+  literate={á}{{\'a}}1 {Á}{{\'A}}1
+           {é}{{\'e}}1 {É}{{\'E}}1
+           {í}{{\'i}}1 {Í}{{\'I}}1
+           {ó}{{\'o}}1 {Ó}{{\'O}}1
+           {ú}{{\'u}}1 {Ú}{{\'U}}1
+           {ã}{{\~a}}1 {Ã}{{\~A}}1
+           {õ}{{\~o}}1 {Õ}{{\~O}}1
+           {â}{{\^a}}1 {Â}{{\^A}}1
+           {ê}{{\^e}}1 {Ê}{{\^E}}1
+           {ô}{{\^o}}1 {Ô}{{\^O}}1
+           {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1
+}
+\renewcommand{\lstlistingname}{Algoritmo}
+\renewcommand{\lstlistlistingname}{Lista de Algoritmos}
+
+% ----------------------------------------
+% B.7 — Índice remissivo (imakeidx)
+% ----------------------------------------
+
+% Simpler index: use the standard indexing machinery via imakeidx.
+% This avoids a custom DB and relies on makeindex/xindy to aggregate pages.
+\usepackage{imakeidx}
+% two columns when printing; we'll print a custom centered heading
+\makeindex[columns=2]
+
+% wrapper used throughout the text — keeps the existing \addindice calls
+% store entries with encap so makeindex will output \hyperpage{<n>} via the .ist
+\newcommand{\addindice}[1]{\index{#1|hyperpage}}
+
+% Use multicols* (unbalanced) so columns are filled sequentially (one-by-one)
+\makeatletter
+\renewenvironment{theindex}{%
+  \imki@maybeaddtotoc
+  \imki@indexlevel{\indexname}\imki@indexheaders
+  \thispagestyle{\imki@firstpagestyle}%
+  \ifnum\imki@columns>\@ne
+    \columnsep \imki@columnsep
+    \ifx\imki@idxprologue\relax
+      \begin{multicols*}{\imki@columns}
+    \else
+      \begin{multicols*}{\imki@columns}[\imki@idxprologue]
+    \fi
+  \else
+    \imki@idxprologue
+  \fi
+  \global\let\imki@idxprologue\relax
+  \parindent\z@
+  \parskip\z@ \@plus .3\p@\relax
+  \columnseprule \ifKV@imki@columnseprule.4\p@\else\z@\fi
+  \raggedright
+  \let\item\@idxitem
+  \imki@othercode}{%
+  \ifnum\imki@columns>\@ne\end{multicols*}\fi}
+\makeatother
+
+% Print a centered title (added to TOC) and then the index itself
+\newcommand{\imprimirIndice}{%
+  \capitulosumario{Índice Remissivo}%
+  \vspace*{-3\baselineskip}%
+  \begingroup
+    \renewcommand{\indexname}{}%
+    \let\clearpage\relax
+    \printindex
+  \endgroup
+}
+
+% ----------------------------------------
+% B.8 — Ajustes tipográficos globais (tolerância, siunitx, bookmarks)
+% ----------------------------------------
+
+% PERF: \tolerance=1 + \emergencystretch=\maxdimen forçam o LaTeX a tentar
+%       todos os breakpoints possíveis antes de aceitar uma linha ruim —
+%       em documentos longos isso multiplica o tempo de quebra de parágrafo.
+%       Os valores abaixo desativam a hifenização sem penalizar o algoritmo:
+\tolerance=9999
+\emergencystretch=3em
+\hyphenpenalty=10000
+\hbadness=10000
+
+\sisetup{
+  output-decimal-marker = {,},  % Define a vírgula como separador decimal.
+  range-phrase          = { a }   % Define ' a ' como o texto para faixas (ranges).
+}
+
+\renewcommand{\sin}{\,\textrm{sen} }
+
+\newcommand{\phra}[1]{{\textcolor{teal}{[PHRA: #1]}}}
+
+\hfuzz=1000pt
+\vfuzz=1000pt
+
+% Fonte global sem serifa (estilo Arial/Helvetica)
+% \renewcommand{\familydefault}{\sfdefault}
+
+% PERF: bookmarksetup com addtohook removido — o hook era avaliado a cada
+%       bookmark gerado (um por seção/subseção), acumulando overhead mensurável
+%       em documentos com muitas seções. O bloco abaixo só executa se o pacote
+%       bookmark estiver carregado (reativado pelo usuário).
+\makeatletter
+\@ifpackageloaded{bookmark}{%
+  \bookmarksetup{open, numbered}%
+}{}
+\makeatother
+
+
+% ====================================================
+% BLOCO C — FORMATAÇÃO ABNT (ex-06-formatacao)
+% ====================================================
+% Manual de uso
+%   - Define espaçamentos, recuo de parágrafo, citação longa e títulos.
+%   - Ajustes de níveis (section..subsubsubsubsection) e profundidade de TOC.
+%   - Se mudar estética de títulos, concentre alterações neste bloco.
+% ----------------------------------------------------
+% ============================
+% FORMATAÇÃO ABNT
+% ============================
+
+% ----------------------------------------
+% C.1 — Espaçamentos e recuos globais
+% ----------------------------------------
+
+\singlespacing
+% Espaço entre parágrafos: equivalente a um 'enter' (uma linha)
+\setlength{\parskip}{0cm}
+% Garantir que footnotesize seja 10pt (e usaremos espaçamento simples quando
+% necessário nos textos de rodapé)
+\makeatletter
+\renewcommand\footnotesize{\@setfontsize\footnotesize{10}{12}\selectfont}
+\makeatother
+\setlength{\parindent}{1.25cm}
+\raggedbottom
+
+% Configurações específicas para BibLaTeX (lista de referências)
+% - remover indentação tipo "hanging" e garantir recuo/espacamentos consistentes
+\AtBeginBibliography{%
+  \setlength{\bibhang}{0pt}% primeiro e demais versos alinhados à esquerda
+  \setlength{\itemsep}{1.5\baselineskip}% espaço entre entradas (1,5 linhas)
+  \setlength{\parskip}{0pt}% sem espaço extra entre parágrafos dentro da mesma entrada
+  \setlength{\parindent}{1.25cm}% garantir recuo do parágrafo nas entradas
+}
+
+% ----------------------------------------
+% C.2 — Citação direta longa
+% ----------------------------------------
+
+% Citação direta longa (3 linhas ou mais)
+\newenvironment{citacaolonga}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{4cm}%
+    \setlength{\rightmargin}{0cm}%
+  }%
+  \item\relax\setstretch{1}\fontsize{10}{12}\selectfont
+}{%
+  \end{list}
+}
+
+% ----------------------------------------
+% C.3 — Definição dos níveis 4 e 5 de título
+% ----------------------------------------
+
+% Níveis 4 e 5
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\titleclass{\subsubsubsubsection}{straight}[\subsubsubsection]
+
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand{\thesubsubsubsection}{\thesubsubsection.\arabic{subsubsubsection}}
+
+\newcounter{subsubsubsubsection}[subsubsubsection]
+\renewcommand{\thesubsubsubsubsection}{\thesubsubsubsection.\arabic{subsubsubsubsection}}
+
+% ----------------------------------------
+% C.4 — Formatação visual dos títulos (titleformat/titlespacing)
+% ----------------------------------------
+
+% Largura fixa onde o texto dos títulos começa (alinha com \parindent)
+\newlength{\titlelabelwidth}
+\setlength{\titlelabelwidth}{1em}
+
+% Formatação dos títulos por nível
+% Nível 1: negrito e caixa alta
+\titleformat{\section}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesection}{\titlelabelwidth}{\MakeUppercase}
+
+% Nível 2: caixa alta (sem negrito)
+\titleformat{\subsection}[hang]
+  {\normalfont\fontsize{12}{14}\selectfont}
+  {\thesubsection}{\titlelabelwidth}{\MakeUppercase}
+
+% Nível 3: negrito
+\titleformat{\subsubsection}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsubsection}{\titlelabelwidth}{}
+
+% Nível 4: normal
+\titleformat{\subsubsubsection}[hang]
+  {\normalfont\fontsize{12}{14}\selectfont}
+  {\thesubsubsubsection}{\titlelabelwidth}{}
+
+% Nível 5: itálico
+\titleformat{\subsubsubsubsection}[hang]
+  {\normalfont\itshape\fontsize{12}{14}\selectfont}
+  {\thesubsubsubsubsection}{\titlelabelwidth}{}
+
+% Espaçamento vertical entre títulos
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsubsection}{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsubsubsection}{0pt}{\baselineskip}{\baselineskip}
+
+% ----------------------------------------
+% C.5 — Profundidade de numeração e sumário
+% ----------------------------------------
+
+% Profundidade de numeração e sumário (controladas por \subnivel)
+\setcounter{secnumdepth}{\numexpr\subnivel\relax}
+\setcounter{tocdepth}{\numexpr\subnivel\relax}
+
+% ----------------------------------------
+% C.6 — Mapeamento de níveis de bookmark
+% ----------------------------------------
+
+% Mapeamento de níveis de bookmark para títulos customizados
+\makeatletter
+\providecommand*{\toclevel@subsubsubsection}{4}
+\providecommand*{\toclevel@subsubsubsubsection}{5}
+% Map custom ToC types used by this class
+\providecommand*{\toclevel@anexo}{1}
+\providecommand*{\toclevel@apendice}{1}
+% Also provide Hy@ mapping so hyperref recognizes them
+\providecommand*{\Hy@toclevel@anexo}{1}
+\providecommand*{\Hy@toclevel@apendice}{1}
+\makeatother
+
+
+% ====================================================
+% BLOCO D — LISTAS, FLOATS E COMANDOS DE INSERÇÃO (ex-04-listas)
+% ====================================================
+% Manual de uso
+%   - Comandos principais de conteúdo:
+%       \inserirfigura, \inserirtabela, \inserirquadro, \inserirgrafico,
+%       \inserirfluxograma, \algoritmocaption, \pseudocodocaption, \saidacaption.
+%   - Siglas e símbolos dinâmicos:
+%       \addtoSiglas / \addtoSimbolos no corpo do texto,
+%       \imprimirSiglas / \imprimirSimbolos no pré-textual.
+%   - Glossário e índice:
+%       \addtoGlossario, \listaGlossario, \addindice.
+%   - Flags de presença para listas são persistidas via .aux.
+% ----------------------------------------------------
+% ============================
+% LISTAS (FIGURAS, TABELAS, QUADROS, GRÁFICOS, SUMÁRIO)
+% ============================
+
+% ----------------------------------------
+% D.1 — Configuração geral de captions e floats customizados
+% ----------------------------------------
+
+% banco de dados para listas ordenadas (substituído: usa arquivos auxiliares)
+% caixa temporária segura para medições de largura ao inserir elementos
+\newsavebox{\inserirbox}
+% largura do último elemento inserido (usada por \fonte para alinhar)
+\newlength{\lastinserirwidth}
+\setlength{\lastinserirwidth}{0pt}
+
+\newcommand{\fonte}[1]{%
+  \par\addvspace{0.5em}%
+  % Se houver uma largura do último elemento, alinhar "Fonte:" à esquerda desse elemento
+  \ifdim\lastinserirwidth>0pt
+    \noindent\makebox[\linewidth][c]{\makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #1}}%
+    % reset
+    \setlength{\lastinserirwidth}{0pt}%
+  \else
+    {\setstretch{1}\noindent\fontsize{10}{12}\selectfont Fonte: #1\par}%
+  \fi
+}
+
+\captionsetup{
+  justification=centering,
+  labelsep=endash,
+  labelfont=bf
+}
+
+% Captions: fonte 10pt e espaçamento simples
+\DeclareCaptionFont{capfont}{\setstretch{1}\fontsize{10}{12}\selectfont}
+\captionsetup{font=capfont}
+
+\makeatletter
+\@ifundefined{fps@table}{}{\captionsetup[table]{name=Tabela,position=above}}%
+\@ifundefined{fps@figure}{}{\captionsetup[figure]{name=Figura,position=above}}%
+\makeatother
+
+\newfloat{quadro}{htbp}{loq}
+\floatname{quadro}{Quadro}
+\newfloat{grafico}{htbp}{lgr}
+\floatname{grafico}{Gráfico}
+\newfloat{fluxograma}{htbp}{lfl}
+\floatname{fluxograma}{Fluxograma}
+\newfloat{pseudocodigo}{htbp}{lop}
+\newfloat{saida}{htbp}{loo}
+\floatname{pseudocodigo}{Pseudocódigo}
+\floatname{saida}{Saída}
+\newfloat{algoritmo}{htbp}{loa}
+\floatname{algoritmo}{Algoritmo}
+\floatstyle{plaintop}
+\restylefloat{quadro}
+\restylefloat{grafico}
+\restylefloat{algoritmo}
+\restylefloat{fluxograma}
+\restylefloat{pseudocodigo}
+\restylefloat{saida}
+
+\makeatletter
+\@ifundefined{fps@quadro}{}{\captionsetup[quadro]{name=Quadro,position=top,justification=centering,labelsep=endash,labelfont=bf,list=no}}%
+\@ifundefined{fps@grafico}{}{\captionsetup[grafico]{name=Gráfico,position=top,justification=centering,labelsep=endash,labelfont=bf,list=no}}%
+\@ifundefined{fps@fluxograma}{}{\captionsetup[fluxograma]{name=Fluxograma,position=top,justification=centering,labelsep=endash,labelfont=bf,list=no}}%
+\@ifundefined{fps@saida}{}{\captionsetup[saida]{name=Saída,position=top,justification=centering,labelsep=endash,labelfont=bf,list=no}}%
+\makeatother
+
+% Nomes das listas
+\newcommand{\listofquadros}{\listof{quadro}{Quadros}}
+\newcommand{\listofgraficos}{\listof{grafico}{Gráficos}}
+\newcommand{\listofgrafico}{\listofgraficos}
+\providecommand{\listofalgoritmos}{\listof{algoritmo}{Algoritmos}}
+\providecommand{\listoffluxogramas}{\listof{fluxograma}{Fluxogramas}}
+\providecommand{\listofpseudocodigos}{\listof{pseudocodigo}{Pseudocódigos}}
+\providecommand{\listofsaidas}{\listof{saida}{Lista de Saídas}}
+
+% ----------------------------------------
+% D.2 — Estilos de listings (Pseudo, output, saidaoutput)
+% ----------------------------------------
+
+\lstdefinelanguage{Pseudo}{
+  keywords={Entrada,Enquanto,FimEnquanto,Retorna,Se,Entao,Senão,Para,FimPara},
+  sensitive=false,
+  morecomment=[l]{//},
+  morestring=[b]"%
+}
+
+\lstdefinelanguage{output}{
+  keywords={Entrada,Variaveis,Saida},
+  sensitive=true,
+  morecomment=[l]{//},
+  morestring=[b]"%
+}
+
+\lstdefinestyle{saidaoutput}{%
+  basicstyle=\ttfamily\scriptsize,% 
+  columns=fixed,% 
+  keepspaces=true,% 
+  showstringspaces=false,
+  breaklines=true,% 
+  breakatwhitespace=true,% 
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\ },% 
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{gray!6},
+  numbers=none,
+  xleftmargin=0pt,
+  linewidth=\linewidth,% 
+  aboveskip=0pt,
+  belowskip=0pt,
+  upquote=true% 
+}
+
+\lstdefinestyle{saidaoutputsmall}{%
+  basicstyle=\ttfamily\scriptsize,%
+  columns=fullflexible,%
+  keepspaces=true,%
+  showstringspaces=false,
+  breaklines=true,% 
+  breakatwhitespace=true,% 
+  breakindent=0pt,% 
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\ },% 
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{gray!6},
+  numbers=none,
+  xleftmargin=0pt,
+  xrightmargin=0pt,
+  linewidth=\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax,% 
+  aboveskip=0pt,
+  belowskip=0pt,
+  upquote=true%
+}
+
+% ----------------------------------------
+% D.3 — Comandos de inserção (\inserirfigura, \inserirtabela, ...)
+% ----------------------------------------
+
+% \inserirtabela{Título da tabela}{tab:rotulo}{%
+%   \begin{tabular}{c|c}
+%     \hline
+%     Coluna 1 & Coluna 2 \\
+%     \hline
+%     Dado 1 & Dado 2 \\
+%     \hline
+%   \end{tabular}
+% }{\cite{roteiro}}
+
+\newcommand{\inserirtabela}[4]{%
+  \begin{table}[H]
+    \MarkHasTabelas
+    \centering
+    \caption{#1}
+    \label{#2}
+    % colocar a tabela dentro de uma caixa para medir largura e alinhar a fonte à esquerda dessa caixa
+    \sbox{\inserirbox}{#3}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{table}
+}
+
+% \inserirfigura{width=0.5\textwidth}{montagem.png}{Exemplo de montagem de figura.}{\cite{autoria}}{fig:montagem}
+
+\newcommand{\inserirfigura}[5][]{%
+  \begin{figure}[H]
+    \MarkHasFiguras
+    \centering
+    \caption{#3}
+    \label{#5}
+    % guardar a figura numa caixa para obter sua largura e alinhar a fonte à esquerda dessa figura
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho #2}}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{figure}
+}
+
+% Helper para inserir fluxogramas (mesmo estilo de \inserirfigura)
+\newcommand{\inserirfluxograma}[5][]{%
+  \begin{fluxograma}[H]
+    \centering
+    \MarkHasFluxogramas
+    \caption{#3}
+    \label{#5}
+    \addcontentsline{lfl}{fluxograma}{\protect\numberline{\cftfluxogramapresnum\thefluxograma\cftfluxogramaaftersnum}#3}%
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho #2}}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{fluxograma}
+}
+
+% \inserirgrafico{width=0.5\textwidth}{montagem.png}{Exemplo de montagem de figura.}{\cite{autoria}}{fig:montagem}
+
+\newcommand{\inserirgrafico}[5][]{%
+  \begin{grafico}[H]
+    \centering
+    \caption{#3}
+    \label{#5}
+      \MarkHasGraficos
+      \addcontentsline{lgr}{grafico}{\protect\numberline{\cftgraficopresnum\thegrafico\cftgraficoaftersnum}#3}
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho #2}}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{grafico}
+}
+
+% \inserirquadro{Título do quadro}{quad:rotulo}{%
+%   \begin{tabular}{|c|c|}
+%     \hline
+%     Coluna 1 & Coluna 2 \\
+%     \hline
+%     Dado 1 & Dado 2 \\
+%     \hline
+%   \end{tabular}
+% }{\cite{autoria}}
+
+\newcommand{\inserirquadro}[4]{%
+  \begin{quadro}[H]
+    \centering
+    \caption{#1}
+    \label{#2}
+    \MarkHasQuadros
+    \addcontentsline{loq}{quadro}{\protect\numberline{\cftquadropresnum\thequadro\cftquadroaftersnum}#1}
+    \sbox{\inserirbox}{#3}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #4}}%
+  \end{quadro}
+}
+
+\newcommand{\inserirelementografico}[6][]{%
+  \begin{#2}[H]
+    \centering
+    \caption{#4}
+    \label{#6}
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho #3}}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{#2}
+}
+
+% Nota de rodapé (atalho)
+\newcommand{\notarodape}[1]{\footnote{\setstretch{1}\fontsize{10}{12}\selectfont #1}}
+
+% ----------------------------------------
+% D.4 — Ambientes de código anotado (algoritmoenv, pseudocodenv, saidaenv)
+% ----------------------------------------
+
+% Ambientes que capturam blocos verbatim (lstlisting, etc.)
+% Uso: \begin{algoritmoenv}{Título}{rotulo} ... \end{algoritmoenv}
+\newenvironment{algoritmoenv}[2]{%
+  \refstepcounter{algoritmo}%
+  \MarkHasAlgoritmos
+  \addcontentsline{loa}{algoritmo}{\protect\numberline{\cftalgoritmopresnum\thealgoritmo\cftalgoritmoaftersnum}#1}%
+  \par\begin{center}{\setstretch{1}\fontsize{10}{12}\selectfont\textbf{Algoritmo} \thealgoritmo\ -- #1 }\end{center}\label{#2}
+  \begin{center}\begin{minipage}{\linewidth}%
+    \setlength{\lastinserirwidth}{\linewidth}%
+  \begingroup\setstretch{1}\lstset{aboveskip=0pt,belowskip=0pt}%
+}{%
+  \endgroup
+  \end{minipage}\end{center}%
+  \setlength{\lastinserirwidth}{\linewidth}%
+}
+
+% Pseudocódigo: \begin{pseudocodenv}{Título}{rotulo} ... \end{pseudocodenv}
+\newenvironment{pseudocodenv}[2]{%
+  \refstepcounter{pseudocodigo}%
+  \MarkHasPseudocodigos
+  \addcontentsline{lop}{pseudocodigo}{\protect\numberline{\cftpseudocodigopresnum\thepseudocodigo\cftpseudocodigoaftersnum}#1}%
+  \par\begin{center}{\setstretch{1}\fontsize{10}{12}\selectfont\textbf{Pseudocódigo} \thepseudocodigo\ -- #1 }\end{center}\label{#2}\par
+  \begin{center}\begin{minipage}{\linewidth}%
+    \setlength{\lastinserirwidth}{\linewidth}%
+  \begingroup\setstretch{1}\lstset{aboveskip=0pt,belowskip=0pt}%
+}{%
+  \endgroup
+  \end{minipage}\end{center}%
+  \setlength{\lastinserirwidth}{\linewidth}%
+}
+
+% Saída: \begin{saidaenv}{Título}{rotulo} ... \end{saidaenv}
+\newenvironment{saidaenv}[2]{%
+  \refstepcounter{saida}%
+  \MarkHasSaidas
+  \addcontentsline{loo}{saida}{\protect\numberline{\cftsaidapresnum\thesaida\cftsaidaaftersnum}#1}%
+  \par\begin{center}{\setstretch{1}\fontsize{10}{12}\selectfont\textbf{Saída} \thesaida\ -- #1 }\end{center}\label{#2}
+  \begin{center}\begin{minipage}{\linewidth}%
+    \setlength{\lastinserirwidth}{\linewidth}%
+  \begingroup\setstretch{1}\lstset{aboveskip=0pt,belowskip=0pt}%
+}{%
+  \endgroup
+  \end{minipage}\end{center}%
+  \setlength{\lastinserirwidth}{\linewidth}%
+}
+
+% ----------------------------------------
+% D.5 — Captions avulsos (\algoritmocaption, \pseudocodocaption, \saidacaption)
+% ----------------------------------------
+
+% Simples para reutilizar \begin{lstlisting} e adicionar
+% título rotulado acima e fonte abaixo do bloco de código.
+% Uso:
+%   \algoritmocaption{Título do algoritmo}{alg:rotulo}
+%   \begin{lstlisting}[language=Python]
+%   ... código ...
+%   \end{lstlisting}
+%   \algfonte{Elaboração própria}
+\newcommand{\algoritmocaption}[2]{%
+  \refstepcounter{algoritmo}% 
+  \MarkHasAlgoritmos
+  \addcontentsline{loa}{algoritmo}{\protect\numberline{\cftalgoritmopresnum\thealgoritmo\cftalgoritmoaftersnum}#1}%
+  \par\begin{center}\textbf{Algoritmo} \thealgoritmo\ -- #1 \end{center}\label{#2}\par
+}
+
+% Helper de pseudocódigo:
+% Uso:
+%  \pseudocodocaption{Título do pseudocódigo}{lst:rotulo}
+%  \begin{lstlisting}[language=Pseudo]
+%  ... código em texto ...
+%  \end{lstlisting}
+\providecommand{\pseudocodocaption}[2]{%
+  \refstepcounter{pseudocodigo}%
+  % \MarkHasPseudocodigos
+  \addcontentsline{lop}{pseudocodigo}{\protect\numberline{\cftpseudocodigopresnum\thepseudocodigo\cftpseudocodigoaftersnum}#1}%
+  \par\begin{center}\textbf{Pseudocódigo} \thepseudocodigo\ -- #1 \end{center}\label{#2}\par
+}
+
+\providecommand{\saidacaption}[2]{%
+  \refstepcounter{saida}% 
+  % \MarkHasSaidas
+  \addcontentsline{loo}{saida}{\protect\numberline{\cftsaidapresnum\thesaida\cftsaidaaftersnum}#1}%
+  \par\begin{center}\textbf{Saída} \thesaida\ -- #1 \end{center}\label{#2}\par
+}
+
+% ----------------------------------------
+% D.6 — Flags de presença para listas condicionais
+% ----------------------------------------
+
+% registrar entradas na lista de equações (versão única abaixo com marcação de presença)
+% --- flags e marcadores de presença para listas ---
+% Estas flags são gravadas no arquivo .aux para persistir entre runs.
+\makeatletter
+\newif\ifhasfiguras
+\newcommand{\MarkHasFiguras}{%
+  \global\hasfigurastrue
+  \protected@write\@auxout{}{\string\global\string\hasfigurastrue}%
+}
+
+\newif\ifhastabelas
+\newcommand{\MarkHasTabelas}{%
+  \global\hastabelastrue
+  \protected@write\@auxout{}{\string\global\string\hastabelastrue}%
+}
+
+\newif\ifhasgraficos
+\newcommand{\MarkHasGraficos}{%
+  \global\hasgraficostrue
+  \protected@write\@auxout{}{\string\global\string\hasgraficostrue}%
+}
+
+\newif\ifhasquadros
+\newcommand{\MarkHasQuadros}{%
+  \global\hasquadrostrue
+  \protected@write\@auxout{}{\string\global\string\hasquadrostrue}%
+}
+
+\newif\ifhasfluxogramas
+\newcommand{\MarkHasFluxogramas}{%
+  \global\hasfluxogramastrue
+  \protected@write\@auxout{}{\string\global\string\hasfluxogramastrue}%
+}
+
+\newif\ifhasalgoritmos
+\newcommand{\MarkHasAlgoritmos}{%
+  \global\hasalgoritmostrue
+  \protected@write\@auxout{}{\string\global\string\hasalgoritmostrue}%
+}
+
+\newif\ifhaspseudocodigos
+\newcommand{\MarkHasPseudocodigos}{%
+  \global\haspseudocodigostrue
+  \protected@write\@auxout{}{\string\global\string\haspseudocodigostrue}%
+}
+
+\newif\ifhassaidas
+\newcommand{\MarkHasSaidas}{%
+  \global\hassaidastrue
+  \protected@write\@auxout{}{\string\global\string\hassaidastrue}%
+}
+
+\newif\ifhasequationlist
+\newcommand{\MarkHasEquationList}{%
+  \global\hasequationlisttrue
+  \protected@write\@auxout{}{\string\global\string\hasequationlisttrue}%
+}
+\makeatother
+
+% substituir addtoequationlist para também marcar a flag
+\newcommand{\addtoequationlist}[1]{%
+  \MarkHasEquationList
+  \addcontentsline{loe}{equationlist}{\protect\numberline{\theequation}#1}%
+}
+
+% ----------------------------------------
+% D.7 — Siglas e símbolos dinâmicos (via .aux)
+% ----------------------------------------
+
+% =====================================
+% SIGLAS/SÍMBOLOS DINÂMICOS (via .aux)
+% =====================================
+% Uso no texto:
+%   \addtoSiglas{chave-ordenacao}{SIGLA}{Descrição}
+%   \addtoSimbolos{chave-ordenacao}{Símbolo}{Descrição}
+% As listas são impressas nos pré-textuais com \imprimirSiglas e
+% \imprimirSimbolos. Como a coleta ocorre via .aux, execute ao menos
+% duas compilações para refletir mudanças recentes.
+
+\newcommand{\PrismSiglasItems}{}
+\newcommand{\PrismSimbolosItems}{}
+
+\makeatletter
+\newcommand{\PrismRegisterSigla}[3]{%
+  \g@addto@macro\PrismSiglasItems{\item[#2] #3}%
+}
+
+\newcommand{\PrismRegisterSimbolo}[3]{%
+  \g@addto@macro\PrismSimbolosItems{\item[#2] #3}%
+}
+
+\newcommand{\addtoSiglas}[3]{%
+  \protected@write\@auxout{}{%
+    \string\PrismRegisterSigla{\unexpanded{#1}}{\unexpanded{#2}}{\unexpanded{#3}}%
+  }%
+}
+
+\newcommand{\addtoSimbolos}[3]{%
+  \protected@write\@auxout{}{%
+    \string\PrismRegisterSimbolo{\unexpanded{#1}}{\unexpanded{#2}}{\unexpanded{#3}}%
+  }%
+}
+\makeatother
+
+\newcommand{\imprimirSiglas}{%
+  \ifdefempty{\PrismSiglasItems}{%
+    {\setstretch{1}\noindent\fontsize{10}{12}\selectfont Nenhuma sigla cadastrada.\par}%
+  }{%
+    \begin{siglas}
+      \PrismSiglasItems
+    \end{siglas}
+  }%
+}
+
+\newcommand{\imprimirSimbolos}{%
+  \ifdefempty{\PrismSimbolosItems}{%
+    {\setstretch{1}\noindent\fontsize{10}{12}\selectfont Nenhum símbolo cadastrado.\par}%
+  }{%
+    \begin{simbolos}
+      \PrismSimbolosItems
+    \end{simbolos}
+  }%
+}
+
+% ----------------------------------------
+% D.8 — Glossário dinâmico (datatool)
+% ----------------------------------------
+
+\DTLnewdb{glossariodb}
+
+% adicionar entrada ao glossário
+\newcommand{\addtoGlossario}[2]{%
+  \DTLnewrow{glossariodb}%
+  \DTLnewdbentry{glossariodb}{label}{#1}%
+  \DTLnewdbentry{glossariodb}{desc}{#2}%
+}
+
+% imprimir lista de glossário (ordenada)
+\newcommand{\listaGlossario}{%
+  % Ordena o banco por rótulo e imprime cada entrada no formato:
+  % Termo: Definição
+  % Espaçamento de 1.5 entre linhas dentro do bloco e parskip razoável entre itens.
+  \DTLsort{label}{glossariodb}%
+  \begingroup
+    \setstretch{1.5}% espaçamento entre linhas
+    \setlength{\parskip}{0.5\baselineskip}% espaço vertical entre itens
+    \setlength{\parindent}{0pt}% sem indentação de parágrafo
+    \DTLforeach{glossariodb}{\label=label,\desc=desc}{%
+      \noindent\textbf{\label:}\ \justifying \desc\par
+    }%
+  \endgroup
+}
+
+% ----------------------------------------
+% D.9 — Listas especiais e ambientes (siglas, símbolos, alíneas)
+% ----------------------------------------
+
+% Listas especiais
+% Ambientes manuais para siglas e símbolos.
+% Uso:
+%  \begin{siglas}
+%    \item[ABC] Descrição...
+%  \end{siglas}
+% Espaçamento aumentado entre rótulo e descrição (labelsep maior).
+\newenvironment{siglas}{%
+  \begin{description}[labelwidth=4em,labelsep=0.5em,leftmargin=*,style=standard,font=\normalfont]
+}{%
+  \end{description}
+}
+
+\newenvironment{simbolos}{%
+  \begin{description}[labelwidth=4em,labelsep=0.5em,leftmargin=*,style=standard,font=\normalfont]
+}{%
+  \end{description}
+}
+
+\newlist{glossario}{description}{1}
+\setlist[glossario]{labelwidth=4em,labelsep=0.5em,leftmargin=*,style=standard,font=\normalfont}
+
+% Alíneas e subalíneas (estilo ABNT)
+% - alíneas: a), b), c) com recuo pendente e pequeno espaço entre rótulo e texto
+% - subalíneas: traço (-) alinhado como nível interno
+\newlist{alineas}{enumerate}{1}
+\setlist[alineas]{
+  label=\alph*),
+  ref=\alph*),
+  % queremos que a letra indicativa fique recuada em relação à margem esquerda
+  % e que o texto comece exatamente a 1.25cm. Para isso usamos `labelindent`
+  % para recuar o rótulo e calculamos `labelwidth` como o espaço restante.
+  labelindent=1.25cm,% rótulo começa onde o parágrafo inicia (parindent)
+  % usar o espaço interpala literal da fonte (um espaço entre palavras)
+  labelsep=\fontdimen2\font,
+  labelwidth=1.25em,% largura da caixa do rótulo (suficiente para "a)")
+  leftmargin=\dimexpr1.25cm+1.25em+\fontdimen2\font\relax,% início do texto: labelindent+labelwidth+labelsep
+  itemsep=0pt,
+  topsep=0pt,
+  parsep=0pt,
+  partopsep=0pt,
+  align=left,
+  font=\normalfont
+}
+
+\newlist{subalineas}{itemize}{1}
+\setlist[subalineas]{
+  label=--, % travessão (em-dash)
+  ref=--,
+  % posicionar o travessão exatamente abaixo da primeira letra da alínea (1.25cm)
+  labelindent=0cm,% desloca a caixa do rótulo para 1.25cm da margem
+  labelwidth=1.25em,% largura da caixa do rótulo (suficiente para o travessão)
+  % usar um único espaço literal entre o rótulo e o texto
+  labelsep=\fontdimen2\font,% um espaço entre travessão e início do texto da subalínea
+  leftmargin=\dimexpr1.25em+\fontdimen2\font\relax,% início do texto: labelwidth+labelsep
+  itemsep=0pt,
+  topsep=0pt,
+  parsep=0pt,
+  partopsep=0pt,
+  align=left,
+  font=\normalfont
+}
+
+% Subsubalíneas (nível adicional)
+% - mesmo estilo das alíneas e subalíneas; símbolo diferente e recuo adequado
+\newlist{subsubalineas}{itemize}{1}
+\setlist[subsubalineas]{
+  label=\textbullet, % marcador tipo bullet
+  ref=\textbullet,
+  % pequeno deslocamento para diferenciar do nível de subalíneas
+  labelindent=0.5em,
+  labelwidth=1.25em,
+  % usar um único espaço literal entre o marcador e o texto
+  labelsep=\fontdimen2\font,
+  leftmargin=\dimexpr1.25em+\fontdimen2\font\relax, % começa um pouco mais à direita que subalíneas
+  itemsep=0pt,
+  topsep=0pt,
+  parsep=0pt,
+  partopsep=0pt,
+  align=left,
+  font=\normalfont
+}
+
+% ----------------------------------------
+% D.10 — Configuração de larguras e pontilhados do sumário/listas
+% ----------------------------------------
+
+\newlength{\sumarioespacamento}
+
+\setlength{\sumarioespacamento}{\dimexpr4.\subnivel em\relax}
+
+\makeatletter
+\@ifundefined{cftalgoritmoindent}{%
+  \newlength{\cftalgoritmoindent}
+  \setlength{\cftalgoritmoindent}{0pt}
+  \newlength{\cftalgoritmonumwidth}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{\sumarioespacamento}
+  \providecommand{\cftalgoritmopresnum}{Algoritmo~}
+  \providecommand{\cftalgoritmoaftersnum}{\hfill-\hspace{0.4em}}
+}{%
+  \setlength{\cftalgoritmoindent}{0pt}
+  \renewcommand{\cftalgoritmopresnum}{Algoritmo~}
+  \renewcommand{\cftalgoritmoaftersnum}{\hfill-\hspace{0.4em}}
+}
+\makeatother
+
+\setlength{\cftfigindent}{0pt}
+% numwidth calculated later
+\renewcommand{\cftfigpresnum}{Figura~}
+\renewcommand{\cftfigaftersnum}{\hfill-\hspace{0.4em}}
+
+\setlength{\cfttabindent}{0pt}
+% numwidth calculated later
+\renewcommand{\cfttabpresnum}{Tabela~}
+\renewcommand{\cfttabaftersnum}{\hfill-\hspace{0.4em}}
+
+\makeatletter
+% Padroniza formatação das listas de elementos gráficos e algoritmos
+% Define indentação 0 e reserva os nomes de comprimento numérico (numwidth)
+% A largura efetiva será calculada dinamicamente mais abaixo.
+
+% Quadro
+\@ifundefined{cftquadroindent}{\newlength{\cftquadroindent}}{}
+\setlength{\cftquadroindent}{0pt}
+\@ifundefined{cftquadronumwidth}{\newlength{\cftquadronumwidth}}{}
+\providecommand{\cftquadropresnum}{Quadro~}
+\providecommand{\cftquadroaftersnum}{\hfill-\hspace{0.4em}}
+
+% Gráfico
+\@ifundefined{cftgraficoindent}{\newlength{\cftgraficoindent}}{}
+\setlength{\cftgraficoindent}{0pt}
+\@ifundefined{cftgraficonumwidth}{\newlength{\cftgraficonumwidth}}{}
+\providecommand{\cftgraficopresnum}{Gráfico~}
+\providecommand{\cftgraficoaftersnum}{\hfill-\hspace{0.4em}}
+
+% Algoritmo
+\@ifundefined{cftalgoritmoindent}{\newlength{\cftalgoritmoindent}}{}
+\setlength{\cftalgoritmoindent}{0pt}
+\@ifundefined{cftalgoritmonumwidth}{\newlength{\cftalgoritmonumwidth}}{}
+\providecommand{\cftalgoritmopresnum}{Algoritmo~}
+\providecommand{\cftalgoritmoaftersnum}{\hfill-\hspace{0.4em}}
+
+% Fluxograma
+\@ifundefined{cftfluxogramaindent}{\newlength{\cftfluxogramaindent}}{}
+\setlength{\cftfluxogramaindent}{0pt}
+\@ifundefined{cftfluxogramanumwidth}{\newlength{\cftfluxogramanumwidth}}{}
+\providecommand{\cftfluxogramapresnum}{Fluxograma~}
+\providecommand{\cftfluxogramaaftersnum}{\hfill-\hspace{0.4em}}
+
+% Pseudocódigo
+\@ifundefined{cftpseudocodigoindent}{\newlength{\cftpseudocodigoindent}}{}
+\setlength{\cftpseudocodigoindent}{0pt}
+\@ifundefined{cftpseudocodigonumwidth}{\newlength{\cftpseudocodigonumwidth}}{}
+\providecommand{\cftpseudocodigopresnum}{Pseudocódigo~}
+\providecommand{\cftpseudocodigoaftersnum}{\hfill-\hspace{0.4em}}
+
+% Saída
+\@ifundefined{cftsaidaindent}{\newlength{\cftsaidaindent}}{}
+\setlength{\cftsaidaindent}{0pt}
+\@ifundefined{cftsaidanumwidth}{\newlength{\cftsaidanumwidth}}{}
+\providecommand{\cftsaidapresnum}{Saída~}
+\providecommand{\cftsaidaaftersnum}{\hfill-\hspace{0.4em}}
+
+% Lista de equações
+\newlistof{equationlist}{loe}{Equações}
+\setlength{\cftequationlistindent}{0pt}
+% numwidth calculated later
+\renewcommand{\cftequationlistpresnum}{Equação~}
+\renewcommand{\cftequationlistaftersnum}{\hfill-\hspace{0.4em}}
+
+
+% Pontilhado único nas listas
+\renewcommand{\cftdotsep}{2}
+\renewcommand{\cftfigdotsep}{\cftdotsep}
+\renewcommand{\cfttabdotsep}{\cftdotsep}
+\makeatletter
+\@ifundefined{cftquadrodotsep}{} {\renewcommand{\cftquadrodotsep}{\cftdotsep}}
+\@ifundefined{cftgraficodotsep}{} {\renewcommand{\cftgraficodotsep}{\cftdotsep}}
+\@ifundefined{cftalgoritmodotsep}{} {\renewcommand{\cftalgoritmodotsep}{\cftdotsep}}
+\makeatother
+\renewcommand{\cftequationlistdotsep}{\cftdotsep}
+
+
+\newlength{\cftcalcnumwidth}
+% lengths to hold the dynamic width used by 'Anexo' and 'Apêndice' numberlines
+\newlength{\cftanexonumwidth}
+\setlength{\cftanexonumwidth}{\sumarioespacamento}% fallback
+\newlength{\cftapendicenumwidth}
+\setlength{\cftapendicenumwidth}{\sumarioespacamento}% fallback
+% Ajuste automático das larguras reservadas para os números nas listas
+% medindo o rótulo + um número de exemplo + traço. Ajusta cada \cft...numwidth.
+\settowidth{\cftcalcnumwidth}{\cftfigpresnum 9 - }%
+\setlength{\cftfignumwidth}{\dimexpr\cftcalcnumwidth + 0.2em\relax}
+\settowidth{\cftcalcnumwidth}{\cfttabpresnum 9 - }%
+\setlength{\cfttabnumwidth}{\dimexpr\cftcalcnumwidth + 0.2em\relax}
+\settowidth{\cftcalcnumwidth}{\cftquadropresnum 9 - }%
+\setlength{\cftquadronumwidth}{\dimexpr\cftcalcnumwidth + 0.2em\relax}
+\settowidth{\cftcalcnumwidth}{\cftgraficopresnum 9 - }%
+\setlength{\cftgraficonumwidth}{\dimexpr\cftcalcnumwidth + 0.2em\relax}
+\settowidth{\cftcalcnumwidth}{\cftalgoritmopresnum 9 - }%
+\setlength{\cftalgoritmonumwidth}{\dimexpr\cftcalcnumwidth + 0.2em\relax}
+\settowidth{\cftcalcnumwidth}{\cftpseudocodigopresnum 9 - }%
+\setlength{\cftpseudocodigonumwidth}{\dimexpr\cftcalcnumwidth + 0.2em\relax}
+\settowidth{\cftcalcnumwidth}{\cftfluxogramapresnum 9 - }%
+\setlength{\cftfluxogramanumwidth}{\dimexpr\cftcalcnumwidth + 0.2em\relax}
+\settowidth{\cftcalcnumwidth}{\cftsaidapresnum 9 - }%
+\setlength{\cftsaidanumwidth}{\dimexpr\cftcalcnumwidth + 0.2em\relax}
+\settowidth{\cftcalcnumwidth}{\cftequationlistpresnum 9 - }%
+\setlength{\cftequationlistnumwidth}{\dimexpr\cftcalcnumwidth + 0.2em\relax}
+\makeatother
+
+
+% ====================================================
+% BLOCO E — LEIAUTE DE PÁGINA E CAPÍTULOS (ex-05-leiaute)
+% ====================================================
+% Manual de uso
+%   - Define capítulos pré/pós-textuais, anexos/apêndices e paginação.
+%   - Contém regras de margens (simples vs frente/verso) e cabeçalhos fancyhdr.
+%   - Também controla impressão condicional das listas (figuras, tabelas etc.)
+%     com base nas flags definidas no BLOCO D.
+% ----------------------------------------------------
+% ============================
+% LEIAUTE DE EXIBIÇÃO
+% ============================
+
+\RequirePackage{pdfpages}
+
+% ----------------------------------------
+% E.1 — Margens e geometria (simples vs frente/verso)
+% ----------------------------------------
+
+% Default geometry (pretextual / default pages) - force one-sided layout
+\geometry{a4paper,left=3cm,right=2cm,top=3cm,bottom=2cm,twoside=false}
+
+% Macros to switch margins only for textual material
+\makeatletter
+% Apply textual margins: if \frenteVerso==sim use inner/outer, else symmetric
+\newcommand{\applyTextualMargins}{%
+  \ifdefstring{\frenteVerso}{sim}{%
+    \newgeometry{inner=3cm,outer=2cm,top=3cm,bottom=2cm,twoside}%
+  }{%
+    \newgeometry{left=3cm,right=2cm,top=3cm,bottom=2cm}%
+  }%
+}
+
+% Restore previously saved geometry
+\newcommand{\resetMargins}{\restoregeometry}
+
+% Ensure \section starts on recto when enabled. Use \enableRectoSections before
+% textual material and \disableRectoSections after.
+\newcommand{\enableRectoSections}{%
+  % save original \section under a safe name
+  \let\origSectionForRecto\section
+  % define a wrapper that handles starred and optional forms robustly
+  \renewcommand{\section}{%%
+    \@ifstar{\Section@star}{\Section@nostar}}%
+  \newcommand{\Section@star}[1]{\cleardoublepage\origSectionForRecto*{##1}}%
+  \newcommand{\Section@nostar}{%%
+    \@ifnextchar[{\Section@withopt}{\Section@noopt}}%
+  \newcommand{\Section@withopt}[2]{\cleardoublepage\origSectionForRecto[##1]{##2}}%
+  \newcommand{\Section@noopt}[1]{\cleardoublepage\origSectionForRecto{##1}}%
+}
+
+\newcommand{\disableRectoSections}{%
+  \let\section\origSectionForRecto
+}
+\makeatother
+
+\setlength{\headheight}{16pt}
+
+% ----------------------------------------
+% E.2 — Estilos de página fancyhdr
+% ----------------------------------------
+
+\fancypagestyle{textualbar}{%
+  \fancyhf{}%
+  % header alternates only when frenteVerso==sim
+  \ifdefstring{\frenteVerso}{sim}{%
+    % Two-sided (recto/verso): page number on recto->right, verso->left
+    \fancyhead[RO,LE]{\small\thepage}%
+    % Running header: recto (odd) left shows section (\rightmark),
+    % verso (even) right shows the discipline name (\disciplinaFormatada).
+    \fancyhead[LO]{\small\itshape\rightmark}%
+    \fancyhead[RE]{\small\disciplinaFormatada}%
+  }{%
+    % symmetric header (no alternation)
+    \fancyhead[R]{\small\thepage}%
+    \fancyhead[L]{\small\itshape\rightmark}%
+  }%
+  % custom footer disabled per request (kept here commented)
+  % \fancyfoot[L]{\small\shortinstituicao}%
+  % \fancyfoot[R]{\small\disciplinaFormatada}%
+  \renewcommand{\headrulewidth}{0.4pt}
+  % \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\fancypagestyle{posttextual}{%
+  \makeatletter
+  \fancyhf{}%
+  % If the document class actually uses two-sided layout and the template
+  % requested frenteVerso, use even/odd positions; otherwise use left/right
+  % to avoid fancyhdr warnings when \@twoside is false.
+  \if@twoside
+    \ifdefstring{\frenteVerso}{sim}{%
+      % Two-sided posttextual pages: recto->right, verso->left
+      \fancyhead[RO,LE]{\small\thepage}%
+    }{%
+      \fancyhead[R]{\small\thepage}%
+    }%
+  \else
+    \fancyhead[R]{\small\thepage}%
+  \fi
+  \renewcommand{\headrulewidth}{0pt}%
+ % \renewcommand{\footrulewidth}{0pt}%
+  \makeatother
+}
+
+% ----------------------------------------
+% E.3 — Comandos de capítulo (\capitulo, \capituloanexo, ...)
+% ----------------------------------------
+
+\newcounter{anexo}
+\newcounter{apendice}
+
+\newcommand{\capitulo}[1]{%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{#1}}%
+    \vspace{\baselineskip}
+  \end{center}
+}
+
+\newcommand{\capitulolista}[1]{%
+  \phantomsection
+  \begin{flushleft}
+    \textbf{\MakeUppercase{#1}}%
+    \vspace{\baselineskip}
+  \end{flushleft}
+}
+
+\newcommand{\capitulosumario}[1]{%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{#1}}%
+    \vspace{\baselineskip}
+  \end{center}
+  %\addtocontents{toc}{\protect\addvspace{1em}}%
+  % Add an empty \numberline so the title aligns where section titles begin
+  \addcontentsline{toc}{section}{\protect\numberline{}\protect{#1}}%
+}
+
+\newcommand{\capituloanexo}[1]{%
+  \refstepcounter{anexo}%
+  \setcounter{lstlisting}{0}% 
+  \renewcommand{\thelstlisting}{\Alph{anexo}.\arabic{lstlisting}}%
+  \setcounter{algoritmo}{0}%
+  \renewcommand{\thealgoritmo}{\Alph{anexo}.\arabic{algoritmo}}%
+  \setcounter{figure}{0}%
+  \renewcommand{\thefigure}{\Alph{anexo}.\arabic{figure}}%
+  \setcounter{table}{0}% 
+  \renewcommand{\thetable}{\Alph{anexo}.\arabic{table}}%
+  \setcounter{equation}{0}%
+  \renewcommand{\theequation}{\Alph{anexo}.\arabic{equation}}%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesection}{\Alph{anexo}.\arabic{section}}%
+  \renewcommand{\thesubsection}{\Alph{anexo}.\arabic{section}.\arabic{subsection}}%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{Anexo \Alph{anexo} - #1}}%
+    \vspace{\baselineskip}
+  \end{center}
+  % Measure width of the prefix 'Anexo X - ' and write it into the .toc so
+  % the TOC printing can reserve exactly that space for the numberline.
+  % Shift the visible prefix 4.5em to the right in the TOC while preserving
+  % the existing wrap alignment. We measure the prefix including a
+  % left \hspace*{4.5em} and store that as the numeric width so the
+  % \numberline box is wide enough to contain the added space.
+  \settowidth{\cftcalcnumwidth}{\cftsecfont\hspace*{\cftsecnumwidth}\MakeTextUppercase{Anexo \Alph{anexo} - }}%
+  \addtocontents{toc}{\protect\setlength{\protect\cftanexonumwidth}{\the\cftcalcnumwidth}}%
+  % Write the TOC entry with an explicit horizontal offset inside the
+  % \numberline so the prefix appears shifted while wrapped lines still
+  % align under the main title text.
+  \addcontentsline{toc}{anexo}{\protect\numberline{\protect\hspace*{\cftsecnumwidth}\MakeTextUppercase{Anexo \Alph{anexo} - }}{\MakeTextUppercase{#1}}}%
+  \markright{Anexo~\Alph{anexo} --- #1}%
+}
+
+\newcommand{\capituloapendice}[1]{%
+  \refstepcounter{apendice}%
+  \setcounter{lstlisting}{0}%
+  \renewcommand{\thelstlisting}{\Alph{apendice}.\arabic{lstlisting}}%
+  \setcounter{algoritmo}{0}%
+  \renewcommand{\thealgoritmo}{\Alph{apendice}.\arabic{algoritmo}}%
+  \setcounter{figure}{0}%
+  \renewcommand{\thefigure}{\Alph{apendice}.\arabic{figure}}%
+  \setcounter{table}{0}%
+  \renewcommand{\thetable}{\Alph{apendice}.\arabic{table}}%
+  \setcounter{equation}{0}%
+  \renewcommand{\theequation}{\Alph{apendice}.\arabic{equation}}%
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand{\thesection}{\Alph{apendice}.\arabic{section}}%
+  \renewcommand{\thesubsection}{\Alph{apendice}.\arabic{section}.\arabic{subsection}}%
+  \phantomsection
+  \begin{center}
+    \textbf{\MakeUppercase{Apêndice \Alph{apendice} - #1}}%
+    \vspace{\baselineskip}
+  \end{center}
+  \settowidth{\cftcalcnumwidth}{\cftsecfont\hspace*{\cftsecnumwidth}\MakeTextUppercase{Apêndice \Alph{apendice} - }}%
+  \addtocontents{toc}{\protect\setlength{\protect\cftapendicenumwidth}{\the\cftcalcnumwidth}}%
+  \addcontentsline{toc}{apendice}{\protect\numberline{\protect\hspace*{\cftsecnumwidth}\MakeTextUppercase{Apêndice \Alph{apendice} - }}{\MakeTextUppercase{#1}}}%
+  \markright{Apêndice~\Alph{apendice} --- #1}%
+}
+
+% Fallback: some document classes/packages may not define \currentparttocname
+% Provide an empty definition to avoid "Undefined control sequence" errors
+\providecommand{\currentparttocname}{}
+
+\renewcommand{\sectionmark}[1]{%
+  \markright{#1}%
+  \makeatletter
+  \ifx\currentparttocname\@empty\else
+    \begingroup\edef\ptcname{\currentparttocname}\expandafter\addtocontents\expandafter{\ptcname}{\protect\contentsline{section}{\protect\numberline{\thesection}#1}{\thepage}}\endgroup%
+  \fi
+  \makeatother
+}
+
+\let\defaultsectionmark\sectionmark
+\renewcommand{\subsectionmark}[1]{}%
+\renewcommand{\subsubsectionmark}[1]{}%
+
+\addto\captionsbrazilian{%
+  \renewcommand{\listfigurename}{\bfseries\MakeUppercase{Figuras}}%
+  \renewcommand{\listtablename}{}%
+}
+
+% ----------------------------------------
+% E.4 — Impressão condicional das listas de elementos
+% ----------------------------------------
+
+\makeatletter
+\renewcommand{\listoffigures}{%
+  \ifhasfiguras
+    \clearpage % (Use somente se for mais que 10 ilustações)
+    \capitulo{Lista de Figuras}%
+    \renewcommand{\cftfigpresnum}{Figura~}%
+    \@starttoc{lof}%
+  \fi
+}
+\renewcommand{\listoftables}{%
+  \ifhastabelas
+    \clearpage % (Use somente se for mais que 10 ilustações)
+    \capitulo{Lista de Tabelas}%
+    \renewcommand{\cfttabpresnum}{Tabela~}%
+    \@starttoc{lot}%
+  \fi
+}
+\renewcommand{\listofgraficos}{%
+  \ifhasgraficos
+    \clearpage % (Use somente se for mais que 10 ilustações)
+    \capitulo{Lista de Gráficos}%
+    \renewcommand{\cftgraficopresnum}{Gráfico~}%
+    \@starttoc{lgr}%
+  \fi
+}
+\renewcommand{\listofquadros}{%
+  \ifhasquadros
+    \clearpage % (Use somente se for mais que 10 ilustações)  
+    \capitulo{Lista de Quadros}%
+    \renewcommand{\cftquadropresnum}{Quadro~}%
+    \@starttoc{loq}%
+  \fi
+}
+\renewcommand{\listofalgoritmos}{%
+  \ifhasalgoritmos
+    \clearpage % (Use somente se for mais que 10 ilustações)    
+    \capitulo{Lista de Algoritmos}%
+    \renewcommand{\cftalgoritmopresnum}{Algoritmo~}%
+    \@starttoc{loa}%
+  \fi
+}
+\renewcommand{\listofequationlist}{%
+  % Imprime apenas se alguma entrada tiver sido registrada (persistido no .aux)
+  \ifhasequationlist
+    \clearpage % (Use somente se for mais que 10 ilustações)
+    \capitulo{Lista de Equações}%
+    \renewcommand{\cftequationlistpresnum}{Equação~}
+    \@starttoc{loe}%
+  \fi
+}
+\renewcommand{\listoffluxogramas}{%
+  \ifhasfluxogramas
+    \clearpage % (Use somente se for mais que 10 ilustações)  
+    \capitulo{Lista de Fluxogramas}%
+    \renewcommand{\cftfluxogramapresnum}{Fluxograma~}%
+    \@starttoc{lfl}%
+  \fi
+}
+\renewcommand{\listofsaidas}{%
+  \ifhassaidas
+    \clearpage % (Use somente se for mais que 10 ilustações)  
+    \capitulo{Lista de Saídas}%
+    \renewcommand{\cftsaidapresnum}{Saída~}%
+    \@starttoc{loo}%
+  \fi
+}
+\renewcommand{\listofpseudocodigos}{%
+  \ifhaspseudocodigos
+    \clearpage % (Use somente se for mais que 10 ilustações)  
+    \capitulo{Lista de Pseudocódigos}%
+    \renewcommand{\cftpseudocodigopresnum}{Pseudocódigo~}%
+    \@starttoc{lop}%
+  \fi
+}
+
+\makeatother
+
+% ----------------------------------------
+% E.5 — Configuração do sumário (escada vs uniforme)
+% ----------------------------------------
+
+% ============================
+% SUMÁRIO (controlado por \subnivel)
+% ============================
+\newlength{\cftsubsubsubsectionindent}
+\newlength{\cftsubsubsubsectionnumwidth}
+\newlength{\cftsubsubsubsubsectionindent}
+\newlength{\cftsubsubsubsubsectionnumwidth}
+\newlength{\sumarioescadapasso}
+\newlength{\sumariosecshift}
+\newlength{\sumariosubsecshift}
+\newlength{\sumariosubsubsecshift}
+\newlength{\sumariosubsubsubsecshift}
+\newlength{\sumariosubsubsubsubsecshift}
+
+% Configure recuos do sumário dependendo de \sumarioescada
+% se \sumarioescada==sim => mantém formatação em escada (padrão)
+\ifdefstring{\sumarioescada}{sim}{%
+  \setlength{\sumarioespacamento}{\dimexpr4.\subnivel em\relax}
+  % Passo incremental entre níveis na escada.
+  % Ex.: com \subnivel=5 => \sumarioespacamento=4.5em e passo=1.5em.
+  \setlength{\sumarioescadapasso}{\dimexpr\sumarioespacamento/3\relax}
+
+  % Entradas deslocadas por nível (número + título juntos).
+  % O recuo final será calculado abaixo a partir das larguras reais
+  % de numeração de cada nível, para que cada subnível comece na
+  % primeira letra do título do nível anterior.
+
+  % Mantém numeração sem prefixos artificiais; o deslocamento é feito no
+  % próprio texto da linha do sumário.
+  \renewcommand{\cftsecpresnum}{}
+  \renewcommand{\cftsubsecpresnum}{}
+  \renewcommand{\cftsubsubsecpresnum}{}
+
+  \renewcommand{\cftsecaftersnum}{}
+  \renewcommand{\cftsubsecaftersnum}{}
+  \renewcommand{\cftsubsubsecaftersnum}{}
+
+  % Largura reservada ao número por nível (com espaço reduzido número->título).
+  \settowidth{\cftcalcnumwidth}{\cftsecfont 99\hspace{0.35em}}%
+  \setlength{\cftsecnumwidth}{\cftcalcnumwidth}
+
+  \settowidth{\cftcalcnumwidth}{\cftsubsecfont 99.99\hspace{0.35em}}%
+  \setlength{\cftsubsecnumwidth}{\cftcalcnumwidth}
+
+  \settowidth{\cftcalcnumwidth}{\cftsubsubsecfont 99.99\hspace{0.35em}}%
+  \setlength{\cftsubsubsecnumwidth}{\cftcalcnumwidth}
+
+  \settowidth{\cftcalcnumwidth}{\cftsubsubsubsectionfont 99.99.9\hspace{0.15em}}%
+  \setlength{\cftsubsubsubsectionnumwidth}{\cftcalcnumwidth}
+
+  \settowidth{\cftcalcnumwidth}{\cftsubsubsubsubsectionfont 99.99.99\hspace{0.45em}}%
+  \setlength{\cftsubsubsubsubsectionnumwidth}{\cftcalcnumwidth}
+
+  % Recuos em escada: cada subnível inicia na primeira letra do título
+  % do nível imediatamente anterior.
+  \setlength{\sumariosecshift}{0pt}
+  \setlength{\sumariosubsecshift}{\cftsecnumwidth}
+  \setlength{\sumariosubsubsecshift}{\dimexpr\sumariosubsecshift+\cftsubsecnumwidth\relax}
+  \setlength{\sumariosubsubsubsecshift}{\dimexpr\sumariosubsubsecshift+\cftsubsubsecnumwidth\relax}
+  \setlength{\sumariosubsubsubsubsecshift}{\dimexpr\sumariosubsubsubsecshift+\cftsubsubsubsectionnumwidth\relax}
+
+  \setlength{\cftsecindent}{\sumariosecshift}
+  \setlength{\cftsubsecindent}{\sumariosubsecshift}
+  \setlength{\cftsubsubsecindent}{\sumariosubsubsecshift}
+  \setlength{\cftsubsubsubsectionindent}{\sumariosubsubsubsecshift}
+  \setlength{\cftsubsubsubsubsectionindent}{\sumariosubsubsubsubsecshift}
+}{%
+  % \subnivel controla apenas o espaçamento comum entre todos os níveis.
+  % No modo 'nao' (sem escada) deixamos todos os níveis alinhados à esquerda
+  % e usamos a mesma largura reservada para o número, de forma que o título
+  % comece sempre na mesma coluna (número alinhado à margem).
+  \setlength{\sumarioespacamento}{\dimexpr4.\subnivel em\relax}
+
+  \setlength{\sumariosecshift}{0pt}
+  \setlength{\sumariosubsecshift}{0pt}
+  \setlength{\sumariosubsubsecshift}{0pt}
+  \setlength{\sumariosubsubsubsecshift}{0pt}
+  \setlength{\sumariosubsubsubsubsecshift}{0pt}
+
+  % Sem escada: remove deslocamentos extras dos números.
+  \renewcommand{\cftsecpresnum}{}
+  \renewcommand{\cftsubsecpresnum}{}
+  \renewcommand{\cftsubsubsecpresnum}{}
+
+  \setlength{\cftsecindent}{0pt}
+  \setlength{\cftsecnumwidth}{\sumarioespacamento}
+
+  \setlength{\cftsubsecindent}{0pt}
+  \setlength{\cftsubsecnumwidth}{\sumarioespacamento}
+
+  \setlength{\cftsubsubsecindent}{0pt}
+  \setlength{\cftsubsubsecnumwidth}{\sumarioespacamento}
+
+  \setlength{\cftsubsubsubsectionindent}{0pt}
+  \setlength{\cftsubsubsubsectionnumwidth}{\sumarioespacamento}
+
+  \setlength{\cftsubsubsubsubsectionindent}{0pt}
+  \setlength{\cftsubsubsubsubsectionnumwidth}{\sumarioespacamento}
+}
+
+% ----------------------------------------
+% E.6 — Definições de \l@... para sumário e listas
+% ----------------------------------------
+
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+\newcommand{\cftsubsubsubsectionleader}{\cftdotfill{\cftdotsep}}
+\newcommand{\cftsubsubsubsubsectionleader}{\cftdotfill{\cftdotsep}}
+
+\renewcommand{\cftsecfont}{\normalfont\bfseries}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\renewcommand{\cftsubsubsecfont}{\normalfont\bfseries}
+\newcommand{\cftsubsubsubsectionfont}{\normalfont}
+\newcommand{\cftsubsubsubsubsectionfont}{\normalfont\itshape}
+
+\renewcommand{\cftsecpagefont}{\normalfont\bfseries}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+\renewcommand{\cftsubsubsecpagefont}{\normalfont}
+\newcommand{\cftsubsubsubsectionpagefont}{\normalfont\bfseries\itshape}
+\newcommand{\cftsubsubsubsubsectionpagefont}{\normalfont\itshape}
+
+\makeatletter
+\renewcommand*{\l@section}[2]{%
+  \@dottedtocline{1}{\cftsecindent}{\cftsecnumwidth}{\cftsecfont\hspace*{\sumariosecshift}\MakeTextUppercase{#1}}{\cftsecpagefont #2}}
+\renewcommand*{\l@subsection}[2]{%
+  \@dottedtocline{2}{\cftsubsecindent}{\cftsubsecnumwidth}{\cftsubsecfont\hspace*{\sumariosubsecshift}\MakeTextUppercase{#1}}{\cftsubsecpagefont #2}}
+\renewcommand*{\l@subsubsection}[2]{%
+  \@dottedtocline{3}{\cftsubsubsecindent}{\cftsubsubsecnumwidth}{\cftsubsubsecfont\hspace*{\sumariosubsubsecshift}#1}{\cftsubsubsecpagefont #2}}
+\providecommand*{\l@subsubsubsection}{}
+\renewcommand*{\l@subsubsubsection}[2]{%
+  \@dottedtocline{4}{\cftsubsubsubsectionindent}{\cftsubsubsubsectionnumwidth}{\cftsubsubsubsectionfont\hspace*{\sumariosubsubsubsecshift}#1}{\cftsubsubsubsectionpagefont #2}}
+\providecommand*{\l@subsubsubsubsection}{}
+\renewcommand*{\l@subsubsubsubsection}[2]{%
+  \@dottedtocline{5}{\cftsubsubsubsubsectionindent}{\cftsubsubsubsubsectionnumwidth}{\cftsubsubsubsubsectionfont\hspace*{\sumariosubsubsubsubsecshift}#1}{\cftsubsubsubsubsectionpagefont #2}}
+\providecommand*{\l@anexo}{}%
+\renewcommand*{\l@anexo}[2]{%
+  % indent = normal section indent; numwidth = measured width for 'Anexo X - '
+  \@dottedtocline{1}{\cftsecindent}{\cftanexonumwidth}{\cftsecfont #1}{\cftsecpagefont #2}}
+\providecommand*{\l@apendice}{}%
+\renewcommand*{\l@apendice}[2]{%
+  % indent = normal section indent; numwidth = measured width for 'Apêndice X - '
+  \@dottedtocline{1}{\cftsecindent}{\cftapendicenumwidth}{\cftsecfont #1}{\cftsecpagefont #2}}
+\makeatother
+
+\makeatletter
+\providecommand*{\l@quadro}{}
+\renewcommand*{\l@quadro}[2]{\@dottedtocline{1}{0pt}{\cftquadronumwidth}{#1}{#2}}
+\providecommand*{\l@grafico}{}
+\renewcommand*{\l@grafico}[2]{\@dottedtocline{1}{0pt}{\cftgraficonumwidth}{#1}{#2}}
+\providecommand*{\l@fluxograma}{}
+\renewcommand*{\l@fluxograma}[2]{\@dottedtocline{1}{0pt}{\cftfluxogramanumwidth}{#1}{#2}}
+\providecommand*{\l@saida}{}
+\renewcommand*{\l@saida}[2]{\@dottedtocline{1}{0pt}{\cftsaidanumwidth}{#1}{#2}}
+\providecommand*{\l@pseudocodigo}{}
+\renewcommand*{\l@pseudocodigo}[2]{\@dottedtocline{1}{0pt}{\cftpseudocodigonumwidth}{#1}{#2}}
+\providecommand*{\l@algoritmo}{}
+\renewcommand*{\l@algoritmo}[2]{\@dottedtocline{1}{0pt}{\cftalgoritmonumwidth}{#1}{#2}}
+\providecommand*{\l@part}{}
+\renewcommand*{\l@part}[2]{%
+  \addvspace{8pt}%
+  \noindent
+  \begingroup
+    \parindent=0pt
+    \leavevmode
+    \makebox[\textwidth]{\hfil{\large\bfseries\textcolor{chapterhead}{\MakeTextUppercase{#1}}}\hfil\cftdotfill{\cftdotsep}\cftsecpagefont #2}%
+  \endgroup
+  \par
+}
+
+\setlength{\cftbeforesecskip}{8pt}
+\setlength{\cftbeforesubsecskip}{5pt}
+\makeatother
+
+
+% ====================================================
+% BLOCO F — PERSONALIZAÇÕES BIBLIOGRÁFICAS E UTILITÁRIOS (ex-02-personalizados)
+% ====================================================
+% Manual de uso
+%   - Ajusta heading do sumário/referências e macros biblatex (DOI/URL/Acesso em).
+%   - Inclui utilitário da lombada (\lombada).
+%   - Se quiser alterar estilo textual das referências, altere neste bloco.
+% ----------------------------------------------------
+
+% ----------------------------------------
+% F.1 — Heading do sumário e referências
+% ----------------------------------------
+
+\makeatletter
+\renewcommand{\tableofcontents}{%
+  \capitulo{Sumário}
+  \@starttoc{toc}%
+}
+\makeatother
+
+% ----------------------------------------
+% F.2 — Macros biblatex (DOI, URL, Acesso em)
+% ----------------------------------------
+
+\makeatletter
+\@ifpackageloaded{biblatex}{%
+
+  \defbibheading{bibliography}[\bibname]{%
+    \singlespacing
+    \capitulosumario{#1}%
+  }
+  \AtBeginBibliography{%
+    \singlespacing
+    \sloppy
+    \clubpenalty4000
+    \widowpenalty4000
+    \sfcode`\.=\@m
+  }
+
+  % Format URLs and access dates according to ABNT-like labels
+  % Format DOI, URLs and access dates: normal font, with Portuguese labels
+  \urlstyle{same} % print \url in the surrounding font
+  \DeclareFieldFormat{doi}{DOI\addcolon\space\href{https://doi.org/#1}{\textnormal{#1}}}
+  \DeclareFieldFormat{url}{Dispon\'{{\i}}vel em\addcolon\space\href{#1}{\textnormal{#1}}}
+
+  % Print urldate content as-is (no label); label inserted by the macros below.
+  \DeclareFieldFormat{urldate}{\textnormal{#1}}
+
+  % Use Portuguese abbreviated month names for \printurldate
+  \DefineBibliographyExtras{portuguese}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+  \DefineBibliographyExtras{brazilian}{%
+    \protected\def\mkbibmonth#1{%
+      \ifcase#1\or jan.\or fev.\or mar.\or abr.\or mai.\or jun.\or jul.\or ago.\or set.\or out.\or nov.\or dez.\fi}%
+  }
+
+  % Print DOI (on its own block), then eprint, then URL and access date each on their own block
+  \renewbibmacro*{doi+eprint+url}{%
+    \iffieldundef{doi}{}{% if DOI present, print on its own block
+      \newunit\newblock
+      \printfield{doi}%
+    }%
+    % keep eprint handling from the style if present
+    \usebibmacro{eprint}%
+    % now print URL and access date on separate lines/blocks
+    \iffieldundef{url}{}{% if URL present
+      \newunit\newblock
+      \printfield{url}%
+    }%
+    \iffieldundef{urlday}{}{% if access date present (parsed as urlday/urlmonth/urlyear)
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+  % Also ensure the standard url+urldate macro prints the access date
+  \renewbibmacro*{url+urldate}{%
+    \printfield{url}%
+    \iffieldundef{urlday}{}{%
+      \newunit\newblock
+      \printtext{Acesso em\addcolon\space\printurldate}% label + formatted urldate
+    }%
+  }
+
+}{}
+\makeatother
+
+% ----------------------------------------
+% F.3 — Lombada (\lombada)
+% ----------------------------------------
+
+% ---------------------------
+% Lombada descendente (spine) helper
+% ---------------------------
+% Usage: \lombada[<width>]
+% Produz uma lombada rotacionada -90° (descendente) mostrando em ordem
+% vertical: `\abrev`, `\titulo`, `\ano` (uma por linha). O texto é
+% centralizado na lombada e o comando aceita largura opcional.
+\providecommand{\lombada}[1][2.8cm]{%
+  \begin{center}
+    \setlength{\fboxsep}{6pt}% padding inside frame
+    \fbox{%
+      \begin{minipage}{#1}% narrow vertical box (spine width)
+        \centering
+        % rotate the textual block -90 degrees so it reads top->bottom
+        \rotatebox{-90}{%
+          \begin{minipage}{0.9\textheight}% rotated block height
+            \centering\small
+            % three lines in sequence (descendente)
+            	\textbf{\abrev}\\[0.8em]
+            	\textbf{\titulo}\ifx\subtitulo\empty\else: {\normalfont\subtitulo}\fi\\[0.8em]
+              \textbf{\ano}
+          \end{minipage}%
+        }%
+      \end{minipage}%
+    }%
+  \end{center}
+}

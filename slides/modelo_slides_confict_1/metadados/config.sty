@@ -1,0 +1,54 @@
+% Pacotes e macros de metadados para o template de slides (beamer)
+
+% Carregar pacotes úteis
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{orcidlink}
+\usepackage{bookmark}
+\usepackage[style=abnt]{biblatex}
+\usepackage{csquotes}
+
+% --- CORES DO PADRÃO ---
+\definecolor{confict_green}{HTML}{7BB842}
+\definecolor{confict_dark}{HTML}{1A4D2E}
+
+% --- REMOVER ELEMENTOS PADRÃO DO BEAMER ---
+\setbeamertemplate{navigation symbols}{}
+\usefonttheme{professionalfonts}
+
+% --- MARGENS E ÁREA DE TRABALHO ---
+% Cabeçalho: 2.2cm na parte superior
+% Rodapé: ~1.2cm na parte inferior
+% Margens respeitam espaço reservado para header/footer
+\setbeamersize{text margin left=1.5cm, text margin right=0.8cm}
+\setlength{\parindent}{0pt}
+\setlength{\leftmargini}{1.5cm}
+\setlength{\leftmarginii}{1.5cm}
+
+% Customizar frametitle para respeitar cabeçalho
+\addtobeamertemplate{frametitle}{\vskip2cm}{\vskip2cm}
+
+% Customizar authblk para beamer
+\renewcommand\Authsep{, }
+\renewcommand\Authand{ e }
+\renewcommand\Authands{ e }
+
+% --- CABEÇALHO E RODAPÉ PARA TODAS AS SLIDES ---
+\setbeamertemplate{headline}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north, inner sep=0pt] at (current page.north) {
+            \includegraphics[width=\paperwidth, height=2.2cm]{capa/cabecalho.png}
+        };
+    \end{tikzpicture}
+    \vspace{\baselineskip}
+}
+
+\setbeamertemplate{footline}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south, inner sep=0pt, yshift=0.25cm] at (current page.south) {
+            \makebox[\paperwidth][c]{\includegraphics[width=10cm, height=1cm]{capa/footer.png}}
+        };
+    \end{tikzpicture}
+}

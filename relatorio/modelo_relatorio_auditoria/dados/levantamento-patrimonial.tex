@@ -1,0 +1,90 @@
+% =============================================================================
+% dados/levantamento-patrimonial.tex
+% -----------------------------------------------------------------------------
+% "P" = bem com plaqueta de patrimônio; "NP" = bem sem plaqueta.
+%
+% IMPORTANTE: os totais desta tabela alimentam \raTotalBens, \raBensPatr e
+% \raBensNaoPatr em empresa.sty. Ao alterar qualquer linha, atualize também
+% aqueles comandos — todo o texto do relatório lê os números de lá, e é isso que
+% impede a conclusão de divergir da tabela.
+%
+% Confira sempre: para cada linha, P + NP = Qtd; e a soma da coluna Qtd tem de
+% bater com \raTotalBens.
+% =============================================================================
+\subsection{Levantamento patrimonial}
+\label{sec:inventario}
+
+O levantamento foi realizado item a item, com verificação da existência de
+plaqueta de identificação institucional em cada bem.
+
+Adotou-se como critério de composição da base os bens móveis individualizáveis,
+passíveis de tombamento autônomo. Ficam excluídos da contagem os elementos
+incorporados à edificação, cuja identificação patrimonial se dá no âmbito do
+imóvel. Os itens excluídos e a respectiva justificativa constam do
+Quadro~\ref{qua:naotombaveis}, de modo que a base de \raTotalBens\ itens seja
+integralmente reconstituível pelo leitor.
+
+\nota{explicitar o critério de exclusão evita a crítica mais fácil a um
+levantamento patrimonial: a de que o denominador foi escolhido a conveniência.}
+
+\begingroup
+\small
+\setstretch{1.12}
+\setlength{\parskip}{0pt}
+\begin{longtable}{@{}L{5.0cm}C{1.8cm}C{1.1cm}C{1.1cm}L{4.4cm}@{}}
+  \caption{Levantamento patrimonial do \raObjetoCurto\ --- bens passíveis de
+           tombamento.}
+  \label{tab:inventario}\\
+    \toprule
+    \racab{Item} & \racab{Qtd.} & \racab{P} & \racab{NP} & \racab{Observação} \\
+    \midrule
+  \endfirsthead
+    \multicolumn{5}{@{}l}{\footnotesize\itshape\color{grafiteclaro}%
+      Continuação da Tabela \thetable}\\
+    \toprule
+    \racab{Item} & \racab{Qtd.} & \racab{P} & \racab{NP} & \racab{Observação} \\
+    \midrule
+  \endhead
+    \midrule
+    \multicolumn{5}{@{}r}{\footnotesize\itshape\color{grafiteclaro}%
+      continua na próxima página}\\
+  \endfoot
+    \bottomrule
+  \endlastfoot
+    \dado{[Item 1]} & \dado{00} & \dado{00} & \dado{00} & --- \\
+    \dado{[Item 2]} & \dado{00} & \dado{00} & \dado{00} & --- \\
+    \dado{[Item 3]} & \dado{00} & \dado{00} & \dado{00} & --- \\
+    \midrule
+    \rasub{Total} & \rasub{\raTotalBens} & \rasub{\raBensPatr}
+                  & \rasub{\raBensNaoPatr}
+                  & \rasub{\raPercPatr\ tombados} \\
+\end{longtable}
+\vspace{-0.4em}
+\raFonte{\fontepadrao}
+\endgroup
+
+\inserirquadro
+  {Itens levantados e não computados na base patrimonial, com a respectiva
+   justificativa.}
+  {naotombaveis}
+  {\begin{tabular}{@{}L{4.4cm}C{1.8cm}L{8.2cm}@{}}
+    \toprule
+    \racab{Item} & \racab{Qtd.} & \racab{Justificativa da exclusão} \\
+    \midrule
+    \dado{[Item]} & \dado{00} &
+      \dado{[por que não integra a base — p. ex. elemento da instalação
+      predial, tombado no âmbito do imóvel]} \\
+    \bottomrule
+  \end{tabular}}
+  {\fontepadrao}
+
+\subsubsection{Análise do levantamento}
+
+Dos \raTotalBens\ itens passíveis de tombamento levantados, \raBensPatr\
+encontram-se patrimoniados --- aproximadamente \raPercPatr\ do total. Os
+\raBensNaoPatr\ restantes, cerca de \raPercNaoPatr\ da base, não apresentavam
+plaqueta de identificação institucional.
+
+\nota{não pare no percentual: procure o padrão. Costuma haver diferença
+sistemática entre categorias de bem (mobiliário regularizado, parque
+computacional não), e é essa leitura que dá valor à tabela.}

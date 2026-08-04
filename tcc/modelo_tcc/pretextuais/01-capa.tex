@@ -1,7 +1,7 @@
 \begin{center}
 \thispagestyle{empty}
 
-{\normalsize\bfseries\MakeUppercase{\instituicao \, \campus \\ \curso \\ \disciplinaFormatada}}
+{\normalsize\bfseries\MakeUppercase{\instituicao \, \campus \\ \curso}}
 
 \vspace{5\baselineskip} % 3 linhas de espaço entre instituição e aluno
 
@@ -9,8 +9,7 @@
 
 \vspace{10\baselineskip} % 12 linhas entre aluno e título
 
-{\normalsize\bfseries\MakeUppercase{\titulo}\\}
-{\normalsize \subtitulo}
+{\normalsize\bfseries\MakeUppercase{\titulo}}\ifx\subtitulo\empty\else: {\normalsize\normalfont\subtitulo}\fi\\
 
 \vfill % preenche o espaço restante, empurrando o que vem depois para o rodapé
 

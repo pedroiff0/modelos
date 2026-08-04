@@ -1,39 +1,26 @@
 % ============================
-% FORMATAÇÃO ABNT (NBR 6022:2018)
+% FORMATAÇÃO ABNT
 % ============================
 
-% Fonte e espaçamento
-\singlespacing
-\setlength{\parskip}{0pt}
+\onehalfspacing
+% Espaço entre parágrafos: equivalente a um 'enter' (uma linha)
+\setlength{\parskip}{0cm}
+% Garantir que footnotesize seja 10pt (e usaremos espaçamento simples quando
+% necessário nos textos de rodapé)
+\makeatletter
+\renewcommand\footnotesize{\@setfontsize\footnotesize{10}{12}\selectfont}
+\makeatother
 \setlength{\parindent}{1.25cm}
 \raggedbottom
 
-% Ambiente simplificado para Resumo / Abstract (controle via variáveis em modelo.tex)
-\newcommand{\imprimirResumo}{%
-  \begin{resumoformatado}{RESUMO}
-  \resumoTexto\par
-  \vspace{0.2\baselineskip}
-  \noindent\textbf{Palavras-chave:} \resumoPalavrasChave
-  \end{resumoformatado}
+% Configurações específicas para BibLaTeX (lista de referências)
+% - remover indentação tipo "hanging" e garantir recuo/espacamentos consistentes
+\AtBeginBibliography{%
+  \setlength{\bibhang}{0pt}% primeiro e demais versos alinhados à esquerda
+  \setlength{\itemsep}{1.5\baselineskip}% espaço entre entradas (1,5 linhas)
+  \setlength{\parskip}{0pt}% sem espaço extra entre parágrafos dentro da mesma entrada
+  \setlength{\parindent}{1.25cm}% garantir recuo do parágrafo nas entradas
 }
-
-\newcommand{\imprimirAbstract}{%
-  \begin{resumoformatado}{ABSTRACT}
-  \abstractTexto\par
-  \vspace{0.2\baselineskip}
-  \noindent\textbf{Keywords:} \abstractKeywords
-  \end{resumoformatado}
-}
-
-% Colunas (artigo): espaçamento entre colunas (reduzido)
-\setlength{\columnsep}{0.7cm}
-
-% Justifica o texto (ABNT exige texto justificado)
-\justifying
-
-% Remove hifenização excessiva
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
 
 % Citação direta longa (3 linhas ou mais)
 \newenvironment{citacaolonga}{%
@@ -41,7 +28,7 @@
     \setlength{\leftmargin}{4cm}%
     \setlength{\rightmargin}{0cm}%
   }%
-  \item\relax\footnotesize\singlespacing
+  \item\relax\setstretch{1}\fontsize{10}{12}\selectfont
 }{%
   \end{list}
 }
@@ -56,31 +43,35 @@
 \newcounter{subsubsubsubsection}[subsubsubsection]
 \renewcommand{\thesubsubsubsubsection}{\thesubsubsubsection.\arabic{subsubsubsubsection}}
 
+% Largura fixa onde o texto dos títulos começa (alinha com \parindent)
+\newlength{\titlelabelwidth}
+\setlength{\titlelabelwidth}{1em}
+
 % Formatação dos títulos por nível
 % Nível 1: negrito e caixa alta
 \titleformat{\section}[hang]
-  {\normalfont\bfseries\fontsize{12}{14}\selectfont\MakeUppercase}
-  {\thesection}{1em}{}
-
-% Nível 2: negrito
-\titleformat{\subsection}[hang]
   {\normalfont\bfseries\fontsize{12}{14}\selectfont}
-  {\thesubsection}{1em}{}
+  {\thesection}{\titlelabelwidth}{\MakeUppercase}
 
-% Nível 3: normal
-\titleformat{\subsubsection}[hang]
+% Nível 2: caixa alta (sem negrito)
+\titleformat{\subsection}[hang]
   {\normalfont\fontsize{12}{14}\selectfont}
-  {\thesubsubsection}{1em}{}
+  {\thesubsection}{\titlelabelwidth}{\MakeUppercase}
 
-% Nível 4: negrito e itálico
+% Nível 3: negrito
+\titleformat{\subsubsection}[hang]
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}
+  {\thesubsubsection}{\titlelabelwidth}{}
+
+% Nível 4: normal
 \titleformat{\subsubsubsection}[hang]
-  {\normalfont\bfseries\itshape\fontsize{12}{14}\selectfont}
-  {\thesubsubsubsection}{1em}{}
+  {\normalfont\fontsize{12}{14}\selectfont}
+  {\thesubsubsubsection}{\titlelabelwidth}{}
 
 % Nível 5: itálico
 \titleformat{\subsubsubsubsection}[hang]
   {\normalfont\itshape\fontsize{12}{14}\selectfont}
-  {\thesubsubsubsubsection}{1em}{}
+  {\thesubsubsubsubsection}{\titlelabelwidth}{}
 
 % Espaçamento vertical entre títulos
 \titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
@@ -90,47 +81,17 @@
 \titlespacing*{\subsubsubsubsection}{0pt}{\baselineskip}{\baselineskip}
 
 % Profundidade de numeração e sumário (controladas por \subnivel)
-\setcounter{secnumdepth}{\numexpr\subnivel-1\relax}
-\setcounter{tocdepth}{\numexpr\subnivel-1\relax}
+\setcounter{secnumdepth}{\numexpr\subnivel\relax}
+\setcounter{tocdepth}{\numexpr\subnivel\relax}
 
 % Mapeamento de níveis de bookmark para títulos customizados
 \makeatletter
 \providecommand*{\toclevel@subsubsubsection}{4}
 \providecommand*{\toclevel@subsubsubsubsection}{5}
+% Map custom ToC types used by this class
+\providecommand*{\toclevel@anexo}{1}
+\providecommand*{\toclevel@apendice}{1}
+% Also provide Hy@ mapping so hyperref recognizes them
+\providecommand*{\Hy@toclevel@anexo}{1}
+\providecommand*{\Hy@toclevel@apendice}{1}
 \makeatother
-
-% Notas de rodapé (ABNT)
-\setlength{\footnotesep}{8pt}
-\setlength{\skip\footins}{12pt}
-\renewcommand{\footnoterule}{%
-  \kern-3pt\hrule width 0.4\columnwidth\kern 2.6pt
-}
-
-% Apêndices com letra (A, B, ..., Z, AA, AB, ...)
-\usepackage{alphalph}
-\newcommand{\appendixLettering}{%
-  \appendix
-  \setcounter{section}{0}%
-  \renewcommand{\thesection}{\AlphAlph{\value{section}}}%
-  % Redefine seção para incluir "Apêndice" no título
-  \titleformat{\section}[hang]
-    {\normalfont\bfseries\fontsize{12}{14}\selectfont}{\thesection}{1em}{}
-}
-
-% Comando simples para criar apêndices no formato "Apêndice A - Título"
-\newcommand{\apendice}[1]{%
-  \refstepcounter{section}%
-  \section*{Apêndice \thesection{} -- #1}%
-  \addcontentsline{toc}{section}{Apêndice \thesection{} -- #1}%
-}
-
-% Contador separado para anexos (A, B, ..., Z, AA, AB, ...)
-\newcounter{anexo}
-\renewcommand{\theanexo}{\AlphAlph{\value{anexo}}}
-
-% Comando para anexos no mesmo estilo de apêndices (Anexo A - Título)
-\newcommand{\anexo}[1]{%
-  \refstepcounter{anexo}%
-  \section*{Anexo \theanexo{} -- #1}%
-  \addcontentsline{toc}{section}{Anexo \theanexo{} -- #1}%
-}
