@@ -1,0 +1,29 @@
+% =============================================================================
+% Documento de demonstração da classe exemplo.cls
+% Compilar: pdflatex main.tex
+% =============================================================================
+\documentclass[rascunho]{exemplo}
+
+\exTitulo{Título do documento}
+\exAutor{[Seu nome]}
+\exInstituicao{[Instituição]}
+
+\begin{document}
+
+\capa
+
+\section{Primeira seção}
+
+Este documento demonstra a classe \texttt{exemplo.cls}. O título, o autor e a
+instituição foram definidos no preâmbulo e são consumidos pela capa e pelo
+cabeçalho.
+
+A classe foi carregada com a opção \texttt{rascunho}, então o comando
+\verb|\pendencia| imprime: \pendencia{revisar este trecho}. Compile com
+\texttt{final} no lugar de \texttt{rascunho} e a marcação desaparece.
+
+\section{Segunda seção}
+
+Texto de exemplo.
+
+\end{document}

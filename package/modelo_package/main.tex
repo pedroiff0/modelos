@@ -1,0 +1,27 @@
+% =============================================================================
+% Documento de demonstração do pacote exemplo.sty
+% Compilar: pdflatex main.tex
+% =============================================================================
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[colorido]{exemplo}
+
+\begin{document}
+
+\section*{Demonstração do pacote}
+
+O pacote define o comando \verb|\termo|, que destaca um \termo{termo técnico} na
+primeira ocorrência, e o comando \verb|\unidade|, que grafa grandezas com espaço
+fino: a tensão medida foi de \unidade{220}{V} e a corrente, \unidade{1{,}5}{A}.
+
+Valores ainda não confirmados usam \verb|\dado|: \dado{[confirmar em campo]}.
+
+\begin{destaque}
+  Ambiente \texttt{destaque} definido pelo pacote. Carregue com a opção
+  \texttt{monocromatico} para a versão em escala de cinza.
+\end{destaque}
+
+\end{document}

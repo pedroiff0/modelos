@@ -1,0 +1,61 @@
+% =============================================================================
+% exemplo.sty — Esqueleto comentado de um PACOTE LaTeX
+% -----------------------------------------------------------------------------
+% Use um PACOTE para acrescentar comandos e ambientes a um documento que já tem
+% classe. Se você precisa definir margens, capa e estrutura do documento
+% inteiro, use uma CLASSE — ver modelos/class.
+%
+% Uso: \usepackage[<opções>]{exemplo}
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{exemplo}[2026/08/04 v1.0 Pacote de exemplo]
+
+% -----------------------------------------------------------------------------
+% 1. OPÇÕES
+% -----------------------------------------------------------------------------
+\newif\ifex@colorido \ex@coloridotrue
+\DeclareOption{colorido}{\ex@coloridotrue}
+\DeclareOption{monocromatico}{\ex@coloridofalse}
+\ProcessOptions\relax
+
+% -----------------------------------------------------------------------------
+% 2. DEPENDÊNCIAS
+% -----------------------------------------------------------------------------
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+% As chaves "enhanced" e "breakable" usadas adiante vem destas bibliotecas;
+% sem elas o tcolorbox aborta com "I do not know the key '/tcb/enhanced'".
+\tcbuselibrary{skins,breakable}
+\RequirePackage{amsmath}
+
+% -----------------------------------------------------------------------------
+% 3. CORES
+% -----------------------------------------------------------------------------
+\ifex@colorido
+  \definecolor{exdestaque}{HTML}{1B3A5F}
+  \definecolor{exapoio}{HTML}{228B54}
+\else
+  \definecolor{exdestaque}{gray}{0.25}
+  \definecolor{exapoio}{gray}{0.45}
+\fi
+
+% -----------------------------------------------------------------------------
+% 4. COMANDOS
+% -----------------------------------------------------------------------------
+% \termo{palavra} — destaca um termo técnico na primeira ocorrência.
+\newcommand{\termo}[1]{\textcolor{exdestaque}{\textbf{#1}}}
+
+% \unidade{valor}{unidade} — grafa grandeza com espaço fino, como manda a ABNT.
+\newcommand{\unidade}[2]{#1\,\text{#2}}
+
+% \dado{valor} — marca valor pendente de confirmação.
+\newcommand{\dado}[1]{\textcolor{exapoio}{\bfseries #1}}
+
+% -----------------------------------------------------------------------------
+% 5. AMBIENTES
+% -----------------------------------------------------------------------------
+\newtcolorbox{destaque}[1][]{enhanced,breakable,
+  colback=exdestaque!5,colframe=exdestaque,
+  fonttitle=\bfseries,title={Destaque},#1}
+
+\endinput
