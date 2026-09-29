@@ -1,0 +1,98 @@
+% =============================================================================
+% MODELO DE TCC / MONOGRAFIA INSTITUCIONAL — INSTITUTO FEDERAL FLUMINENSE
+% Desenvolvido com a classe ifftese (tipo=tcc) e pacote macros
+% =============================================================================
+\documentclass[tipo=tcc,corlink=sim,sumarioescada=sim,frenteVerso=nao]{ifftese}
+\usepackage{macros}
+
+% -----------------------------------------------------------------------------
+% METADADOS INSTITUCIONAIS E DO AUTOR
+% -----------------------------------------------------------------------------
+\instituicao{Instituto Federal de Educação, Ciência e Tecnologia Fluminense}
+\shortinstituicao{Instituto Federal Fluminense}
+\siglainstituicao{IFFlu}
+\campus{Bom Jesus do Itabapoana}
+\local{Bom Jesus do Itabapoana}
+\estado{RJ}
+\estadocompleto{Rio de Janeiro}
+\curso{Bacharelado em Engenharia de Computação}
+\areaconcentracao{Engenharia de Computação}
+\disciplinaFormatada{Trabalho de Conclusão de Curso}
+\ano{2026}
+
+\aluno{Pedro Henrique Rocha de Andrade}
+\abreviaturanome{ANDRADE, P. H. R.}
+\email{pedroiff0@gmail.com}
+
+\titulo{Desenvolvimento e Padronização do Ecossistema Tipográfico Institucional}
+\subtitulo{Arquitetura de Classes LaTeX em Conformidade ABNT para Produção Científica}
+
+\orientador{Prof. Dr. Nome do Orientador}
+\siglainstituicaoorientador{IFFlu}
+\coorientador{Prof. Me. Nome do Coorientador}
+\siglainstituicaocoorientador{IFFlu}
+
+\membrobancaum{Prof. Dr. Primeiro Membro da Banca}
+\siglainstituicaomembroum{IFFlu}
+\membrobancadois{Prof. Dr. Segundo Membro da Banca}
+\siglainstituicaomembrodois{UFRJ}
+\dataaprovacao{26 de Setembro de 2026}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS (ABNT NBR 14724)
+% -----------------------------------------------------------------------------
+\pretex
+\capa
+\folhaderosto
+\folhaaprovacao
+
+\dedicatoria{Dedico este trabalho aos meus pais, professores e a todos os estudantes e pesquisadores que buscam a excelência e o rigor metodológico na produção do conhecimento.}
+
+\agradecimentos{%
+Agradeço a Deus pela vida e oportunidades concedidas.\\
+Ao Instituto Federal Fluminense pela formação pública, gratuita e de alta qualidade.\\
+Aos meus orientadores e professores pelo incentivo científico constante e discussões enriquecedoras.\\
+Aos colegas de curso pelo companheirismo ao longo de toda a jornada acadêmica.
+}
+
+\begin{epigrafe}
+  \itemepigrafe{A ciência é o grande antídoto contra o veneno do entusiasmo e da superstição.}{Adam Smith}
+  \itemepigrafe{O que nós sabemos é uma gota; o que nós não sabemos é um oceano.}{Isaac Newton}
+\end{epigrafe}
+
+\resumo{%
+Este Trabalho de Conclusão de Curso aborda o projeto, a engenharia e a validação do ecossistema tipográfico institucional do Instituto Federal Fluminense (IFF). Diante dos frequentes erros de formatação e do desperdício de tempo discente com formatações manuais nos editores convencionais, desenvolveu-se uma suíte integrada de classes LaTeX (\texttt{ifftese}, \texttt{iffslides}, \texttt{iffposter} e \texttt{iffartigo}) amparada por um núcleo semântico unificado (\texttt{macros.sty}). O sistema introduz diferenciação catalográfica completa para sete classes de ilustrações técnicas (figuras, gráficos, fluxogramas, diagramas, esquemas, tabelas e quadros), cada qual com lista sumária independente. Os resultados demonstram que a abordagem garante estrita conformidade com a ABNT NBR 14724 e normas tabulares do IBGE, proporcionando redução substancial no ciclo de redação acadêmica.%
+}{Tipografia Digital. LaTeX. ABNT NBR 14724. Engenharia de Computação. Padronização Institucional.}
+
+\abstractabnt{%
+This undergraduate thesis presents the design, software engineering, and formal validation of the institutional LaTeX typesetting ecosystem at the Instituto Federal Fluminense (IFF). Facing recurring formatting discrepancies and extensive time overhead caused by manual configuration in conventional word processors, an integrated family of LaTeX classes was developed (\texttt{ifftese}, \texttt{iffslides}, \texttt{iffposter}, and \texttt{iffartigo}) supported by a unified macro engine (\texttt{macros.sty}). The system provides complete cataloging differentiation for seven technical float types (figures, charts, flowcharts, diagrams, schemes, tables, and frames), each equipped with independent list generation. Experimental evaluation confirms rigorous adherence to Brazilian ABNT NBR 14724 standards and IBGE tabular guidelines, significantly streamlining academic publishing.%
+}{Digital Typography. LaTeX. ABNT Standards. Computer Engineering. Institutional Standards.}
+
+% Impressão automática de todas as listas que possuem elementos
+\imprimirListas
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% -----------------------------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% -----------------------------------------------------------------------------
+\transicaotex
+
+\input{capitulos/01-introducao.tex}
+\input{capitulos/02-revisao-bibliografica.tex}
+\input{capitulos/03-metodologia.tex}
+\input{capitulos/04-resultados.tex}
+\input{capitulos/05-conclusao.tex}
+
+% -----------------------------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% -----------------------------------------------------------------------------
+\transicaopostex
+
+\bibliography{referencias.bib}
+
+\end{document}

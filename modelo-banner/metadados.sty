@@ -1,0 +1,51 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{metadados}[2026/06/12 Chamadas de Metadados do Banner]
+
+% ==========================================
+% Tamanhos (Não mexer)
+% ==========================================
+\setlength{\headerH}{10cm} % Altura do Cabeçalho (Não mexa!)
+\setlength{\footerH}{6cm} % Altura do Rodapé (Não mexa!)
+\setlength{\columnsep}{1.5cm} % Espaço da Separação das Colunas (Não Mexa!)
+\setlength{\columnseprule}{1pt} % Espessura da Linha da Coluna (Não Mexa!)
+\settitlefont{\Huge\bfseries} % Tamanho do Título (60pt+)
+\setauthorfont{\Large} % Tamanho dos Autores (40pt)
+\setinstfont{\Large} % Tamanho das Instituições (40pt)
+\setbibfont{\small} % Tamanho menor para a lista de Referências (20pt-)
+
+% ==========================================
+% Cores do documento, mexa apenas sabendo as cores disponíveis.
+% ==========================================
+\setSectionBoxColor{PosterGreen} % Caixa em volta da Seção (Introdução, Metodologia...)
+\setSectionTextColor{white} % Cor do texto da Caixa Verde     
+\setBgColor{white} % Cor do fundo do Banner         
+\setTextColor{black} % Cor do texto geral do Banner
+
+% ==========================================
+% Cabeçalho e Rodapé com Imagens
+% ==========================================
+\setheader{capa/cabecalho.jpg} % Define a imagem de cabeçalho
+\setfooterimgs{capa/faperj.png}{capa/cnpqhor.png}{capa/cabecalho_pequeno.pdf} % Define as 3 imagens do rodapé
+
+%\noheader % Desativa o Cabeçalho de Imagem
+%\nofooter % Desativa o Rodapé
+
+
+% ==========================================
+% Colocar imagens ao lado do título (NÃO MEXER!)
+% ==========================================
+
+% Define as logos (com controle de escala opcional)
+\lefttoplogo[1.0]{capa/cabecalho_pequeno.pdf}
+\righttoplogo[1.0]{capa/faperj.png}
+
+\nolefttoplogo % Desativa a logo superior esquerda
+\norighttoplogo % Desativa a logo superior direita
+
+% Se tiver logos inferiores:
+\leftbottomlogo[1.0]{capa/faperj.png}
+\rightbottomlogo[1.0]{capa/faperj.png}
+
+% SE VOCÊ QUISER QUE A LOGO SUPERIOR ESQUERDA OCUPE TODA A COLUNA:
+\noleftbottomlogo % Desativa a logo inferior esquerda 
+\norightbottomlogo % Desativa a logo inferior direita

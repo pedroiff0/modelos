@@ -1,0 +1,34 @@
+\section{Metodologia}
+\label{sec:metodologia}
+
+Nesta seção são descritos os procedimentos metodológicos, os fluxos de processamento e os diagramas conceituais que orientam o desenvolvimento do trabalho.
+
+\subsection{Pipeline de Execução e Processamento}
+\label{sec:pipeline}
+
+O fluxo metodológico completo é sintetizado através do Fluxograma~\ref{fl:pipeline_metodologico}, que ilustra o encadeamento desde a ingestão dos dados brutos até a validação final.
+
+\inserirfluxograma[width=0.65\textwidth]{exemplo.png}{Fluxograma geral de execução do pipeline experimental}{Fluxograma do Pipeline}{Elaborado pelo autor (2026)}{fl:pipeline_metodologico}
+
+\subsection{Modelagem Arquitetural}
+\label{sec:modelagem}
+
+A decomposição modular do sistema e a interação entre suas camadas internas são representadas no Diagrama~\ref{dg:arquitetura_sistema}.
+
+\inserirdiagrama[width=0.7\textwidth]{exemplo.png}{Diagrama em blocos da arquitetura do sistema computacional}{Arquitetura do Sistema}{Dados da pesquisa (2026)}{dg:arquitetura_sistema}
+
+Adicionalmente, os elementos constituintes de hardware e enlaces de comunicação são detalhados no Esquema~\ref{es:topologia_hardware}.
+
+\inseriresquema[width=0.6\textwidth]{exemplo.png}{Esquema de ligação dos nós de processamento e barramento}{Esquema de Conexões}{Adaptado pelo autor (2026)}{es:topologia_hardware}
+
+\subsection{Formulação Matemática}
+\label{sec:formulacao}
+
+A função de perda e regularização adotada no treinamento do modelo analítico é dada pela Equação~\ref{eq:perda}:
+
+\begin{equation}
+\label{eq:perda}
+\mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \left( y_i - f(x_i; \theta) \right)^2 + \lambda \|\theta\|_2^2
+\end{equation}
+
+onde $N$ denota o número de instâncias amostrais, $\theta$ é o vetor de parâmetros a estimar e $\lambda > 0$ representa o coeficiente de regularização de Tikhonov ($L_2$).

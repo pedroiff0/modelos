@@ -1,0 +1,107 @@
+% =============================================================================
+% MODELO DE ARTIGO CIENTÍFICO INSTITUCIONAL — INSTITUTO FEDERAL FLUMINENSE
+% Conformidade com ABNT NBR 6022 e diagramação em duas colunas
+% =============================================================================
+\documentclass[twocolumn,corlink]{iffartigo}
+\usepackage{macros}
+
+% -----------------------------------------------------------------------------
+% METADADOS DO ARTIGO
+% -----------------------------------------------------------------------------
+\title{Arquitetura e Implementação do Ecossistema Tipográfico Institucional do IFFlu}
+\author{Pedro Henrique Rocha de Andrade\textsuperscript{1}, Nome do Coautor\textsuperscript{1}, Prof. Dr. Orientador\textsuperscript{1}}
+\instituicao{\textsuperscript{1}Instituto Federal Fluminense (IFFlu), Campus Bom Jesus do Itabapoana}
+\email{pedroiff0@gmail.com}
+\evento{XXVIII Congresso Nacional de Computação e Inovação Tecnológica (CONEPE 2026)}
+
+\resumotexto{%
+A produção científica discente no ensino técnico e superior enfrenta obstáculos recorrentes decorrentes de formatações manuais inconsistentes em processadores de texto convencionais. Este artigo apresenta a engenharia e padronização do ecossistema tipográfico do Instituto Federal Fluminense (IFFlu), composto pelas classes especializadas \texttt{ifftese}, \texttt{iffslides}, \texttt{iffposter} e \texttt{iffartigo}, apoiadas pelo pacote modular \texttt{macros}. O modelo garante rigorosa conformidade com as normas ABNT NBR 6022 e IBGE tabular, provendo diferenciação nativa entre sete categorias de ilustrações técnicas, automação de cabeçalhos e controle estrito de geometria. Ensaios práticos confirmam redução substantiva no tempo de editoração e eliminação de falhas de submissão em periódicos e anais de congressos.%
+}
+\palavraschave{Tipografia Digital. ABNT NBR 6022. Classes LaTeX. Engenharia de Software Acadêmica.}
+
+\abstractexto{%
+Student academic writing in technical and higher education consistently faces formatting discrepancies caused by manual configuration in conventional word processors. This article presents the software engineering and institutional standardization of the LaTeX typographic suite at the Instituto Federal Fluminense (IFFlu), comprising specialized classes (\texttt{ifftese}, \texttt{iffslides}, \texttt{iffposter}, and \texttt{iffartigo}) supported by the modular core \texttt{macros}. The framework ensures strict compliance with Brazilian ABNT NBR 6022 and IBGE tabular guidelines, featuring native differentiation across seven technical float categories, automated running headers, and robust geometric constraints. Practical benchmarks demonstrate a significant reduction in typesetting overhead and full compliance with conference proceedings standards.%
+}
+\keywords{Digital Typography. ABNT NBR 6022. LaTeX Classes. Academic Software Engineering.}
+
+\begin{document}
+
+\maketitle
+
+% -----------------------------------------------------------------------------
+% CORPO DO ARTIGO
+% -----------------------------------------------------------------------------
+\section{Introdução}
+\label{sec:intro}
+
+A disseminação de conhecimento técnico-científico demanda instrumentos de editoração que assegurem padronização irrestrita sem impor encargos cognitivos desproporcionais aos pesquisadores. No Brasil, artigos submetidos a conferências e periódicos devem observar as diretrizes da norma ABNT NBR 6022 \cite{abnt14724}, que prescreve parâmetros estruturais para elementos pré-textuais, textuais e pós-textuais.
+
+O ecossistema tipográfico desenvolvido no Instituto Federal Fluminense (IFFlu) adota o paradigma \textit{WYSIWYM} (\textit{What You See Is What You Mean}), no qual a autoria delimita unidades lógicas de significado através de comandos semânticos, cabendo ao compilador \LaTeX{} o cálculo da mancha gráfica e o balanceamento das colunas \cite{lamport1994}.
+
+\section{Metodologia e Arquitetura}
+\label{sec:metodologia}
+
+A infraestrutura foi concebida sob princípios de encapsulamento e reaproveitamento modular de código. O núcleo do sistema baseia-se em uma hierarquia dividida em classes de documento e um pacote central de utilitários (\texttt{macros.sty}).
+
+\subsection{Pipeline de Ingestão e Processamento}
+O fluxo operacional de geração documental é sistematizado pelo Diagrama~\ref{dg:pipeline_artigo}, detalhando as etapas desde a escrita dos fontes em formato texto plano até a síntese vetorial do PDF indexado.
+
+\inserirdiagrama[width=\columnwidth]{exemplo.png}{Fluxo de compilação semântica e resolução cruzada de referências}{Fluxo de Compilação}{Elaborado pelos autores (2026)}{dg:pipeline_artigo}
+
+\subsection{Formulação Matemática}
+A regularização matemática empregada na otimização da densidade de quebras de linha e hifenação fundamenta-se no algoritmo clássico de programação dinâmica de Knuth-Plass \cite{knuth1984}:
+
+\begin{equation}
+\label{eq:knuth_plass}
+c(b) = \sum_{i=1}^{M} \left( 100 \cdot |\Delta w_i|^3 + \alpha \cdot d_i \right)
+\end{equation}
+
+onde $\Delta w_i$ expressa a elasticidade de espaçamento interpalavras na linha $i$, e $d_i$ denota penalidades associadas a hifenações consecutivas.
+
+\section{Resultados e Discussão}
+\label{sec:resultados}
+
+A eficácia do ecossistema institucional foi avaliada empiricamente mediante a compilação cruzada de documentos em diferentes sistemas operacionais e distribuição de testes com alunos de graduação.
+
+\subsection{Diferenciação de Quadros e Tabelas}
+Em cumprimento rigoroso às diretrizes do IBGE \cite{ibge1993}, dados textuais e conceituais são encapsulados no ambiente \texttt{quadro} (com fechamento perimetral), ao passo que séries estatísticas são impressas no ambiente \texttt{table} (com linhas laterais abertas). O Quadro~\ref{qd:regras_artigo} sumariza as prescrições adotadas.
+
+\inserirquadro{Prescrições normativas para representação tabular}{Normas Tabulares}{qd:regras_artigo}{%
+  \begin{tabular}{|l|p{2.6cm}|p{2.6cm}|}
+    \hline
+    \textbf{Tipo} & \textbf{Norma Base} & \textbf{Delimitação} \\ \hline
+    Tabela & IBGE Tabular & Sem bordas laterais \\ \hline
+    Quadro & ABNT Geral & Fechamento total \\ \hline
+  \end{tabular}
+}{Os autores (2026)}
+
+A Tabela~\ref{tb:tempos_artigo} evidencia a redução de erros de diagramação e o tempo médio de editoração computado durante os experimentos.
+
+\inserirtabela{Comparativo de tempo e ocorrência de falhas estruturais}{Tempo de Editoração}{tb:tempos_artigo}{%
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Ferramenta} & \textbf{Tempo (h)} & \textbf{Erros Médios} \\
+    \midrule
+    Processador Manual & 18,4 & 14,2 \\
+    Modelo IFFartigo & 4,1 & 0,0 \\
+    \bottomrule
+  \end{tabular}
+}{Dados da pesquisa (2026)}
+
+\subsection{Representação Gráfica}
+A análise de dispersão e rendimento computacional ao longo do escalonamento de compilações é ilustrada no Gráfico~\ref{gr:rendimento_artigo}.
+
+\inserirgrafico[width=\columnwidth]{exemplo.png}{Rendimento de processamento em função da carga de pacotes}{Rendimento}{Dados empíricos (2026)}{gr:rendimento_artigo}
+
+\section{Conclusão}
+\label{sec:conclusao}
+
+A classe \texttt{iffartigo} proporciona aos discentes e docentes do IFFlu uma plataforma de publicação científica de alta densidade informativa, alinhada com as melhores práticas da tipografia digital e perfeitamente compatível com pipelines de integração contínua e automação via \texttt{make}.
+
+% -----------------------------------------------------------------------------
+% REFERÊNCIAS BIBLIOGRÁFICAS
+% -----------------------------------------------------------------------------
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias.bib}
+
+\end{document}

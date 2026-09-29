@@ -1,0 +1,105 @@
+% =============================================================================
+% MODELO DE PÔSTER / BANNER ACADÊMICO — INSTITUTO FEDERAL FLUMINENSE
+% Desenvolvido com a classe iffposter (formato padrão 70cm x 100cm)
+% =============================================================================
+\documentclass[]{iffposter}
+\usepackage{metadados}
+
+% -----------------------------------------------------------------------------
+% METADADOS DO PÔSTER
+% -----------------------------------------------------------------------------
+\title{Padronização e Engenharia do Ecossistema Tipográfico Institucional do IFFlu}
+
+\author{
+    \orcidlink{0009-0003-6724-4640}Pedro Henrique Rocha de Andrade\inst{1},
+    Maria Luiza Linhares Dantas\inst{2},
+    Prof. Dr. Orientador Institucional\inst{1}
+}
+
+\institute{
+    \inst{1} Instituto Federal Fluminense \textit{Campus} Bom Jesus do Itabapoana\\
+    \inst{2} Instituto de Astrofísica, Pontificia Universidad Católica de Chile\\
+}
+
+% Imagens de cabeçalho e rodapé (opcionais)
+\setheader{capa/cabecalho.jpg}
+\setfooterimgs{capa/faperj.png}{capa/cnpqhor.png}{capa/cabecalho_pequeno.pdf}
+
+\begin{document}
+
+\maketitle
+
+\begin{multicols*}{2}
+
+% =============================================================================
+% INTRODUÇÃO
+% =============================================================================
+\section{Introdução}
+A confecção de pôsteres e banners para eventos científicos frequentemente sofre com poluição visual, assimetria de colunas e desalinhamento de logos institucionais. A classe \texttt{iffposter} foi desenvolvida com o intuito de prover um leiaute harmônico em dimensões canônicas (70\,cm $\times$ 100\,cm ou opção \texttt{maior} para 90\,cm $\times$ 120\,cm), garantindo:
+
+\begin{itemize}
+    \item Resolução dinâmica de cabeçalhos institucionais e logos de agências financiadoras;
+    \item Escala proporcional de fontes para leitura confortável a 1,5--2 metros de distância;
+    \item Caixas de seção estilizadas em \texttt{tcolorbox} com cantos arredondados na cor verde institucional;
+    \item Suporte nativo a equações matemáticas, figuras, gráficos e tabelas com legendas inteligentes.
+\end{itemize}
+
+% =============================================================================
+% METODOLOGIA
+% =============================================================================
+\section{Metodologia}
+
+O ecossistema institucional estrutura o documento através de comandos modulares de compilação semântica:
+
+\begin{itemize}
+    \item \textbf{Automação via Makefile}: Compilação integral com resolução de referências cruzadas via comando único \texttt{make};
+    \item \textbf{Cálculo de Geometria}: Ajuste de margens dinâmicas através do pacote \texttt{geometry}, prevendo sangria para impressão gráfica em grandes formatos;
+    \item \textbf{Diferenciação de Floats}: Tratamento contextual de ilustrações, quadros conceituais e tabelas numéricas.
+\end{itemize}
+
+\inserirfigura[0.85\columnwidth]{img/methods.pdf}{Diagrama esquemático do fluxo de preparação de dados}{Elaborado pelos autores (2026)}{fig:metodo}
+
+% =============================================================================
+% RESULTADOS E DISCUSSÃO
+% =============================================================================
+\section{Resultados e Discussão}
+
+A distribuição e análise estelar obtida a partir do cruzamento fotométrico e espectroscópico é sintetizada na Figura~\ref{fig:feh_mgfe}.
+
+\inserirfigura[\columnwidth]{img/SBPC_Fig1_Feh_MgFe.pdf}{Distribuição de [Fe/H] (painel esquerdo) e [Mg/Fe] (painel direito) para a amostra astronômica.}{Dados da pesquisa (2026)}{fig:feh_mgfe}
+
+O diagrama de Kiel (Figura~\ref{fig:kiel_idade}) demonstra perfeita aderência às isócronas teóricas PARSEC+COLIBRI:
+
+\inserirfigura[\columnwidth]{img/SBPC_Fig2_Kiel_Idade.pdf}{Diagrama de Kiel (\teff\ $\times$ \logg) colorido por idade estelar com isócronas sobrepostas.}{Dados observacionais (2026)}{fig:kiel_idade}
+
+O Quadro~\ref{qd:resumo_posters} sumariza a comparação das especificações técnicas entre diferentes formatos de pôster:
+
+\inserirquadro{Comparativo dimensional de banners acadêmicos}{qd:resumo_posters}{%
+  \begin{tabular}{|l|c|c|c|}
+    \hline
+    \textbf{Formato} & \textbf{Largura} & \textbf{Altura} & \textbf{Aplicação} \\ \hline
+    Padrão & 70 cm & 100 cm & Mostras e Jornadas Científicas \\ \hline
+    Maior & 90 cm & 120 cm & Congressos Nacionais / Internacionais \\ \hline
+  \end{tabular}
+}{Os autores (2026)}
+
+% =============================================================================
+% CONCLUSÕES
+% =============================================================================
+\section{Conclusões}
+
+\begin{itemize}
+    \item A classe \texttt{iffposter} assegura padronização visual imediata para apresentações de graduação e pós-graduação;
+    \item O controle vetorial elimina distorções e pixelização em impressões gráficas de grande formato;
+    \item Disponível publicamente no repositório de modelos institucionais do IFFlu.
+\end{itemize}
+
+% =============================================================================
+% REFERÊNCIAS BIBLIOGRÁFICAS
+% =============================================================================
+\section*{Referências}
+\bibliography{referencias.bib}
+
+\end{multicols*}
+
+\end{document}

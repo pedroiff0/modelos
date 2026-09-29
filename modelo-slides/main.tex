@@ -1,0 +1,114 @@
+% =============================================================================
+% MODELO DE SLIDES INSTITUCIONAIS IFF (PADRÃO CONEPE 2026)
+% Widescreen 16:9, Cores Oficiais e Componentes tcolorbox
+% =============================================================================
+\documentclass[aspectratio=169,10pt]{iffslides}
+
+
+% -----------------------------------------------------------------------------
+% METADADOS DA APRESENTAÇÃO
+% -----------------------------------------------------------------------------
+\title[\texttt{iffslides} --- IFF]{Apresentação de Trabalho Acadêmico}
+\subtitle{Modelo de Slides Padronizado do Instituto Federal Fluminense}
+\author[de Andrade, P. H. R.]{
+  \textbf{Pedro Henrique Rocha de Andrade}\textsuperscript{1*}, Nome do Coautor\textsuperscript{1}
+}
+\institute[IFF Bom Jesus]{
+  \textsuperscript{1}Instituto Federal Fluminense (Campus Bom Jesus do Itabapoana)\\[0.1ex]
+  \texttt{*pedroiff0@gmail.com}
+}
+\email{pedroiff0@gmail.com}
+\linkprojeto{https://phrandrade.com}
+\date{Defesa de Projeto / Congresso Científico --- 2026}
+
+% Se desejar banner gráfico personalizado no topo, descomente a linha abaixo:
+\IfFileExists{img/cabecalho-conepe2026.jpg}{\banner{img/cabecalho-conepe2026.jpg}}{}
+
+\begin{document}
+
+% =============================================================================
+% SLIDE 1: CAPA OFICIAL
+% =============================================================================
+\framecapa
+
+% =============================================================================
+% SLIDE 2: SUMÁRIO
+% =============================================================================
+\begin{frame}{Roteiro da Apresentação}
+  \tableofcontents
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 1: INTRODUÇÃO
+% =============================================================================
+\section{Introdução e Contexto}
+
+\begin{frame}{Introdução e Contextualização}{Fundamentação e o Paradigma WYSIWYM}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=iffgreenlight,colframe=iffprimary,arc=1.5mm,title=\textbf{O Paradigma \LaTeX}]
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2.5pt}
+          \item \textbf{Separação Estrita:} Conteúdo desacoplado da diagramação visual;
+          \item \textbf{Cálculo Preciso:} Margens, entrelinhas e paginação tratadas matematicamente;
+          \item \slidehl{Produtividade:} Elimina 70\% do retrabalho com editores visuais.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{tcolorbox}[colback=iffblockbg,colframe=conepeteal,arc=1.5mm,title=\textbf{Objetivos Centrais}]
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2.5pt}
+          \item \sliderelatedP{Desenvolver as classes institucionais};
+          \item \sliderelatedR{Eliminar inconformidades normativas ABNT/IBGE};
+          \item Padronizar apresentações orais em alta resolução.
+        \end{itemize}
+      \end{tcolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 2: RESULTADOS
+% =============================================================================
+\section{Resultados e Demonstração}
+
+\begin{frame}{Comparativo de Classes}{Matriz de Aplicação Acadêmica}
+  \begin{tcolorbox}[colback=white,colframe=iffprimary,arc=1.5mm,title=\textbf{Classes do Ecossistema}]
+    \scriptsize
+    \begin{tabular}{lllc}
+      \toprule
+      \textbf{Classe} & \textbf{Finalidade} & \textbf{Proporção} & \textbf{Normas Regentes} \\
+      \midrule
+      \texttt{ifftese.cls} & TCC, Dissertação e Relatório & A4 (Vertical) & ABNT NBR 14724 / IBGE \\
+      \texttt{iffslides.cls} & Defesas e Congressos & 16:9 (Widescreen) & Identidade Visual IFF \\
+      \texttt{iffposter.cls} & Mostras de Conhecimento & A0 / Banner & NBR 15437 / IFF \\
+      \texttt{iffartigo.cls} & Artigos em 2 Colunas & A4 (Duas colunas) & ABNT NBR 6022 \\
+      \bottomrule
+    \end{tabular}
+  \end{tcolorbox}
+
+  \vspace{0.2cm}
+
+  \begin{alertblock}{Conformidade Garantida}
+    \scriptsize
+    O discente não precisa memorizar comandos de geometria: o modelo já inicia pronto para submissão.
+  \end{alertblock}
+\end{frame}
+
+% =============================================================================
+% SLIDE 4: ENCERRAMENTO E DISCUSSÃO (PADRÃO CONEPE)
+% =============================================================================
+\section{Encerramento}
+
+\frameencerramento{pedroiff0@gmail.com}{https://phrandrade.com}{img/qr-code-phrandrade.png}
+
+% =============================================================================
+% SLIDE 5: WALLPAPER FINAL LIMPO
+% =============================================================================
+\IfFileExists{img/via-lactea.jpg}{
+  \framewallpaper{img/via-lactea.jpg}
+}{}
+
+\end{document}

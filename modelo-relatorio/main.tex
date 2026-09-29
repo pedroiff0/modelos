@@ -1,0 +1,157 @@
+% =============================================================================
+% MANUAL DO USUÁRIO — ECOSSISTEMA DE CLASSES INSTITUCIONAIS IFF
+% Redigido com a classe ifftese (tipo=relatorio)
+% =============================================================================
+\documentclass[tipo=relatorio,corlink=sim,sumarioescada=sim,frenteVerso=nao]{ifftese}
+\usepackage{macros}
+
+% -----------------------------------------------------------------------------
+% METADADOS INSTITUCIONAIS
+% -----------------------------------------------------------------------------
+\instituicao{Instituto Federal de Educação, Ciência e Tecnologia Fluminense}
+\shortinstituicao{Instituto Federal Fluminense}
+\siglainstituicao{IFFlu}
+\campus{Bom Jesus do Itabapoana}
+\local{Bom Jesus do Itabapoana}
+\estado{RJ}
+\estadocompleto{Rio de Janeiro}
+\curso{Engenharia de Computação}
+\ano{2026}
+
+\aluno{Pedro Henrique Rocha de Andrade}
+\abreviaturanome{ANDRADE, P. H. R.}
+\email{pedroiff0@gmail.com}
+
+\titulo{Manual do Usuário: Classes Institucionais IFF}
+\subtitulo{Guia Completo de Redação para ifftese, iffslides, iffposter e iffartigo}
+\tiporelatorio{Manual do Usuário e Documentação Operacional}
+\numero{01/2026}
+\versao{2.0}
+
+\orientador{Prof. Dr. Orientador Institucional}
+\siglainstituicaoorientador{IFFlu}
+\dataaprovacao{26 de Setembro de 2026}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% -----------------------------------------------------------------------------
+\pretex
+\capa
+\folhaderosto
+
+\clearpage
+% Impressão automática apenas das listas que contêm elementos no trabalho
+\imprimirListas
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% -----------------------------------------------------------------------------
+% TRANSIÇÃO PARA ELEMENTOS TEXTUAIS
+% -----------------------------------------------------------------------------
+\transicaotex
+
+\section{Introdução e Filosofia de Escrita}
+
+O ecossistema tipográfico do Instituto Federal Fluminense (IFF) foi desenvolvido sob o paradigma \textit{WYSIWYM} (\textit{What You See Is What You Mean}). O princípio fundamental é que \textbf{o autor só deve se preocupar com o conteúdo acadêmico}; todo o rigor de margens, entrelinhas, paginação, numeração de ilustrações, listas pré-textuais e referências é processado matematicamente pelo \LaTeX.
+
+\subsection{Estrutura Padrão de Diretórios}
+Para utilizar qualquer modelo com facilidade, organize seus arquivos na estrutura:
+\begin{itemize}
+  \item \texttt{main.tex}: Arquivo mestre de compilação.
+  \item \texttt{metadados.sty}: Preenchimento dos seus dados, orientador e banca.
+  \item \texttt{referencias.bib}: Base de dados bibliográfica em formato BibTeX.
+  \item \texttt{img/}: Diretório onde ficam guardadas as figuras, gráficos e esquemas.
+  \item \texttt{Makefile}: Script de compilação com um único comando (\texttt{make}).
+\end{itemize}
+
+\section{A Família de Classes e Opções Disponíveis}
+
+Todas as opções de comportamento das classes são totalmente customizáveis e opcionais:
+
+\subsection{Opções da Classe ifftese}
+A classe aceita configurações tanto na declaração \texttt{\textbackslash documentclass[opções]\{ifftese\}} quanto no arquivo \texttt{metadados.sty}:
+\begin{itemize}
+  \item \texttt{tipo=tcc}: Monografia canônica de graduação ou pós-graduação.
+  \item \texttt{tipo=relatorio}: Modelo direto para relatórios acadêmicos e técnicos.
+  \item \texttt{tipo=relatoriotecnico}: Relatório institucional com dados de convênio e classificação.
+  \item \texttt{corlink=sim} ou \texttt{corlink=nao}: Ativa cores nos hiperlinks ou mantém tudo preto para impressão monocromática.
+  \item \texttt{sumarioescada=sim} ou \texttt{sumarioescada=nao}: Indentação hierárquica em escada das seções no sumário.
+  \item \texttt{frenteVerso=sim} ou \texttt{frenteVerso=nao}: Margens e paginação espelhada para impressão frente e verso.
+  \item \texttt{numeracaoPorSecao=sim} ou \texttt{numeracaoPorSecao=nao}: Numera elementos por seção (ex.: Gráfico 1.1) ou contínua (ex.: Gráfico 1).
+  \item \texttt{noheader}: Desativa a régua e o título da seção no cabeçalho das páginas textuais.
+  \item \texttt{nofooter}: Desativa completamente rodapés.
+\end{itemize}
+
+\section{Diferenciação Fina de Floats e Criação de Listas (ToCs)}
+
+Em conformidade rigorosa com as normas da ABNT NBR 14724 e do IBGE, cada elemento visual pertence a uma categoria própria e gera sua respectiva Lista Pré-textual automática:
+
+\subsection{Figuras (Fotografias, Desenhos e Imagens Gerais)}
+Usam a macro \texttt{\textbackslash inserirfigura} e alimentam a \textbf{Lista de Figuras}:
+\inserirfigura[width=0.45\textwidth]{exemplo.png}{Exemplo de figura}{Demonstração de renderização de figura no manual do usuário}{Autoria própria (2026)}{fig:exemplo}
+
+\subsection{Gráficos (Plotagens, Curvas e Dados Estatísticos)}
+Usam a macro \texttt{\textbackslash inserirgrafico} e alimentam a \textbf{Lista de Gráficos}:
+\inserirgrafico[width=0.45\textwidth]{exemplo.png}{Exemplo de gráfico estatístico}{Demonstração de inserção de gráfico analítico}{Dados simulados pelo autor (2026)}{gra:exemplo}
+
+\subsection{Fluxogramas (Processos, Algoritmos e Linhas de Decisão)}
+Usam a macro \texttt{\textbackslash inserirfluxograma} e alimentam a \textbf{Lista de Fluxogramas}:
+\inserirfluxograma[width=0.45\textwidth]{exemplo.png}{Exemplo de fluxograma de processos}{Fluxograma representativo do ciclo de compilação TeX}{Laboratório de Redação Científica (2026)}{flu:exemplo}
+
+\subsection{Diagramas e Esquemas Técnicos}
+Usam \texttt{\textbackslash inserirdiagrama} e \texttt{\textbackslash inseriresquema}, gerando listas próprias de Diagramas e Esquemas:
+\inserirdiagrama[width=0.45\textwidth]{exemplo.png}{Diagrama conceitual do sistema}{Diagrama em blocos ilustrando a arquitetura multicamadas}{Projeto ReLaTeX (2026)}{dia:exemplo}
+
+\subsection{Tabelas (Normas do IBGE — Dados Numéricos)}
+Tabelas possuem dados numéricos, laterais abertas e linhas horizontais elegantes (\texttt{booktabs}):
+\inserirtabela{Comparativo de tipos de ilustração}{Comparativo detalhado de identificadores e listas geradas por cada float}{tab:floats}{
+  \begin{tabular}{lllc}
+    \toprule
+    \textbf{Tipo} & \textbf{Macro Declarativa} & \textbf{Nome da Lista} & \textbf{Extensão do ToC} \\
+    \midrule
+    Figura & \texttt{\textbackslash inserirfigura} & Lista de Figuras & \texttt{.lof} \\
+    Gráfico & \texttt{\textbackslash inserirgrafico} & Lista de Gráficos & \texttt{.lgr} \\
+    Fluxograma & \texttt{\textbackslash inserirfluxograma} & Lista de Fluxogramas & \texttt{.lfl} \\
+    Diagrama & \texttt{\textbackslash inserirdiagrama} & Lista de Diagramas & \texttt{.lod} \\
+    Esquema & \texttt{\textbackslash inseriresquema} & Lista de Esquemas & \texttt{.loe} \\
+    Tabela & \texttt{\textbackslash inserirtabela} & Lista de Tabelas & \texttt{.lot} \\
+    Quadro & \texttt{\textbackslash inserirquadro} & Lista de Quadros & \texttt{.loq} \\
+    \bottomrule
+  \end{tabular}
+}{Autoria própria (2026).}
+
+\subsection{Quadros (Normas da ABNT — Dados Qualitativos e Textuais)}
+Quadros possuem conteúdo essencialmente textual ou descritivo e devem possuir moldura totalmente fechada:
+\inserirquadro{Comandos essenciais do Makefile}{Comandos básicos disponibilizados nos Makefiles dos modelos}{qua:make}{
+  \begin{tabular}{|l|p{7.5cm}|}
+    \hline
+    \textbf{Comando Make} & \textbf{Ação Executada} \\
+    \hline
+    \texttt{make} & Compila o documento completo gerando o PDF com \texttt{latexmk}. \\
+    \hline
+    \texttt{make clean} & Remove arquivos temporários de compilação (\texttt{.aux}, \texttt{.log}, etc.). \\
+    \hline
+    \texttt{make watch} & Entra em modo de observação (\textit{live preview}) re-compilando ao salvar. \\
+    \hline
+  \end{tabular}
+}{Autoria própria (2026).}
+
+\section{Citações e Referências ABNT}
+
+Para citar no texto, utilize os comandos do \texttt{abntex2cite}:
+\begin{itemize}
+  \item \textbf{Citação entre parênteses:} \texttt{\textbackslash cite\{knuth1984\}} $\to$ \cite{knuth1984}.
+  \item \textbf{Citação no fluxo do parágrafo:} \texttt{\textbackslash citeonline\{lamport1994\}} $\to$ \citeonline{lamport1994}.
+  \item \textbf{Citações de normas:} \cite{abnt14724} e \cite{ibge1993}.
+\end{itemize}
+
+\transicaopostex
+
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+
+\end{document}

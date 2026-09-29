@@ -1,0 +1,1669 @@
+% =============================================================================
+% MACROS.STY — APENAS COMMANDS HELPERS E UTILITÁRIOS DE TEXTO
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{macros}[2026/06/03 Helpers insercao de elementos e utilitarios]
+
+\RequirePackage{graphicx}
+\RequirePackage{setspace}
+
+\newcommand{\comentario}[1]{{\textcolor{teal}{[\tcc@aluno: #1]}}}
+
+% ----------------------------------------
+% F.3 — Lombada (\lombada)
+% ----------------------------------------
+
+% ---------------------------
+% Lombada descendente (spine) helper
+% ---------------------------
+% Usage: \lombada[<width>]
+% Produz uma lombada rotacionada -90° (descendente) mostrando em ordem
+% vertical: `\abreviaturanome`, `\titulo`, `\ano` (uma por linha). O texto é
+% centralizado na lombada e o comando aceita largura opcional.
+
+\providecommand{\lombada}[1][2.8cm]{%
+  \begin{center}
+    \setlength{\fboxsep}{6pt}% padding inside frame
+    \fbox{%
+      \begin{minipage}{#1}% narrow vertical box (spine width)
+        \centering
+        % rotate the textual block -90 degrees so it reads top->bottom
+        \rotatebox{-90}{%
+          \begin{minipage}{0.9\textheight}% rotated block height
+            \centering\small
+            % three lines in sequence (descendente)
+            	\textbf{\tcc@abreviaturanome}\\[0.8em]
+            	\textbf{\tcc@titulo}\\[0.8em]
+              \textbf{\tcc@ano}
+          \end{minipage}%
+        }%
+      \end{minipage}%
+    }%
+  \end{center}
+}
+
+% Citação por extenso para o TCC (estilo ABNT simplificado)
+\newcommand{\citacaoTCC}[1][]{%
+	#1
+    {\tcc@abreviaturanome} \textbf{\tcc@titulo}\IfStrEq{\tcc@subtitulo}{}{}{:\ \tcc@subtitulo}. Trabalho de Conclusão de Curso -- \tcc@curso\ \tcc@instituicao\ \, \textit{Campus} \tcc@local\ \, \tcc@ano.
+}
+
+\newenvironment{citacaolonga}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{4cm}%
+    \setlength{\rightmargin}{0cm}%
+    \setstretch{1}
+  }%
+  \item\relax
+  {\setstretch{1}\fontsize{10}{12}\selectfont}
+}{%
+  \end{list}
+}
+
+\newcommand{\pretex}{
+\pagenumbering{arabic}
+\pagestyle{empty}
+\hypersetup{pageanchor=false}
+}
+
+% =============================================================================
+% DEFINIÇÃO PADRONIZADA DO COMANDO \capa
+% =============================================================================
+\makeatletter
+
+\newcommand{\capa}[1][]{%
+  #1% Executa as redefinições locais passadas por colchetes, se houver
+  %
+  \clearpage
+  \begin{center}
+  \thispagestyle{empty}
+
+  \IfStrEq{\tcc@tipo}{relatoriotecnico}{%
+    % =========================================================================
+    % ESTILO 1: RELATÓRIO TÉCNICO
+    % =========================================================================
+    \IfStrEq{\tcc@figuracaminho}{}{}{%
+      \IfFileExists{\tcc@figuracaminho/image.png}{%
+        \AddToShipoutPictureBG*{%
+          \AtPageLowerLeft{%
+            \includegraphics[width=\paperwidth,height=\paperheight]{\tcc@figuracaminho/image.png}%
+          }%
+        }%
+      }{}%
+    }%
+
+    \vspace*{\baselineskip}
+    {\normalsize\bfseries
+      \IfStrEq{\tcc@shortinstituicao}{}{}{\MakeUppercase{\tcc@shortinstituicao}}%
+      \IfStrEq{\tcc@local}{}{}{%
+        \IfStrEq{\tcc@shortinstituicao}{}{}{\\}%
+        \MakeUppercase{\textit{Campus} \tcc@local}%
+      }%
+      \IfStrEq{\tcc@curso}{}{}{%
+        \IfStrEq{\tcc@shortinstituicao\tcc@local}{}{}{\\}%
+        \MakeUppercase{\tcc@curso}%
+      }%
+    }
+
+    \vspace{5\baselineskip} 
+
+    {\normalsize
+      \IfStrEq{\tcc@ccsecend}{}{}{\tcc@ccsecend}%
+      \IfStrEq{\tcc@cepunb}{}{}{%
+        \IfStrEq{\tcc@ccsecend}{}{}{\\}%
+        CEP: \tcc@cepunb%
+      }%
+    }
+
+    \vspace{5\baselineskip} 
+
+    {\normalsize
+      \IfStrEq{\tcc@numero}{}{}{RELATÓRIO TÉCNICO N\textdegree\ \tcc@numero}%
+      \IfStrEq{\tcc@issn}{}{}{%
+        \IfStrEq{\tcc@numero}{}{}{\\}%
+        {\normalfont\tcc@issn}%
+      }%
+    }
+
+    \vspace{6\baselineskip} 
+
+    \IfStrEq{\tcc@titulo}{}{}{%
+      {\normalsize\MakeUppercase{\bfseries\tcc@titulo}\IfStrEq{\tcc@subtitulo}{}{}{:\ \tcc@subtitulo}.}%
+    }
+
+    \vfill 
+
+    {\normalsize
+      \IfStrEq{\tcc@classificacaoseguranca}{}{}{\tcc@classificacaoseguranca}%
+      \IfStrEq{\tcc@versao}{}{}{%
+        \IfStrEq{\tcc@classificacaoseguranca}{}{}{\\}%
+        \tcc@versao%
+      }%
+    }
+    
+  }{%
+    % =========================================================================
+    % ESTILOS 2 E 3: TCC OU RELATÓRIO CIENTÍFICO
+    % =========================================================================
+    \IfStrEq{\tcc@capaiff}{sim}{%
+      \IfStrEq{\tcc@figuracaminho}{}{}{%
+        \IfFileExists{\tcc@figuracaminho/image.png}{%
+          \AddToShipoutPictureBG*{%
+            \AtPageLowerLeft{%
+              \includegraphics[width=\paperwidth,height=\paperheight]{\tcc@figuracaminho/image.png}%
+            }%
+          }%
+        }{}%
+      }%
+    }{}%
+
+    \vspace*{\baselineskip}
+    
+    {\normalsize\bfseries
+      \IfStrEq{\tcc@instituicao}{}{}{\MakeUppercase{\tcc@instituicao}}%
+      \IfStrEq{\tcc@campus}{}{}{%
+        \IfStrEq{\tcc@instituicao}{}{}{\ }% Insere o espaço só se a instituição existir
+        \MakeUppercase{\tcc@campus}%
+      }%
+      \IfStrEq{\tcc@curso}{}{}{%
+        \IfStrEq{\tcc@instituicao\tcc@campus}{}{}{\\}% Só quebra linha se houver instituição OU campus acima
+        \MakeUppercase{\tcc@curso}%
+      }%
+    }
+    
+    \vspace{6\baselineskip} 
+    
+    \IfStrEq{\tcc@aluno}{}{}{%
+      {\normalsize\MakeUppercase{\tcc@aluno}}%
+    }
+    
+    \vspace{8\baselineskip} 
+    
+    \IfStrEq{\tcc@titulo}{}{}{%
+      {\normalsize\MakeUppercase{\bfseries\tcc@titulo}\IfStrEq{\tcc@subtitulo}{}{}{:\ \tcc@subtitulo}.}%
+    }
+    
+    \vfill 
+    
+    {\normalsize 
+      \IfStrEq{\tcc@local}{}{}{\tcc@local}%
+      \IfStrEq{\tcc@estado}{}{}{%
+        \IfStrEq{\tcc@local}{}{}{\ \,---\ }%
+        \tcc@estado%
+      }%
+      \IfStrEq{\tcc@ano}{}{}{%
+        \IfStrEq{\tcc@local\tcc@estado}{}{}{\\}%
+        \tcc@ano%
+      }%
+    }
+  }
+
+  \end{center}
+  \clearpage
+}
+
+% =============================================================================
+% CAPA DO RELATÓRIO
+% =============================================================================
+
+
+\newcommand{\contracapa}[1][]{%
+  #1% Executa as redefinições locais passadas por colchetes, se houver
+  %
+  \clearpage
+  \begin{center}
+  \thispagestyle{empty}
+  
+  \IfStrEq{\tcc@tipo}{relatoriotecnico}{%
+    % =========================================================================
+    % ESTILO 1: RELATÓRIO TÉCNICO
+    % =========================================================================
+    \IfStrEq{\tcc@instituicao}{}{}{{\normalsize\MakeUppercase{\tcc@instituicao}}}
+
+    \vspace{8\baselineskip} 
+    \IfStrEq{\tcc@titulo}{}{}{%
+      {\normalsize\MakeUppercase{\bfseries\tcc@titulo}\IfStrEq{\tcc@subtitulo}{}{}{:\ \tcc@subtitulo}.}%
+    }
+
+    \vspace{6\baselineskip} 
+
+    \hspace*{\fill}\begin{minipage}{0.5\textwidth}
+      \setstretch{1.0}%
+      \fontsize{10pt}{12pt}\selectfont%
+      {\tcc@natureza\par\vspace{1.5\baselineskip}}%
+      
+      \IfStrEq{\tcc@professor}{}{}{{Professor(a):} \tcc@professor\par\vspace{1.5\baselineskip}}%
+      
+      \IfStrEq{\tcc@numvolumeparte}{}{}{{\normalsize\MakeUppercase{Volume}}\IfStrEq{\tcc@numvolumeparte}{}{}{:\ {\normalsize\normalfont\tcc@numvolumeparte}}\\}%
+      \IfStrEq{\tcc@issn}{}{}{{\normalsize\MakeUppercase{Código de Identificação}}\IfStrEq{\tcc@issn}{}{}{:\ {\normalsize\normalfont\tcc@issn}}\\}%
+      \IfStrEq{\tcc@classificacaoseguranca}{}{}{{\normalsize\MakeUppercase{Classificação}}\IfStrEq{\tcc@classificacaoseguranca}{}{}{:\ {\normalsize\normalfont\tcc@classificacaoseguranca}}}%
+    \end{minipage}
+
+    \vspace{4\baselineskip} 
+    \IfStrEq{\tcc@aluno}{}{}{{\normalsize\MakeUppercase{\tcc@aluno}}}
+    
+    \vfill 
+    {\normalsize
+      \IfStrEq{\tcc@local}{}{}{\tcc@local}%
+      \IfStrEq{\tcc@ano}{}{}{%
+        \IfStrEq{\tcc@local}{}{}{\\}%
+        \tcc@ano%
+      }%
+    }
+    
+  }{%
+    % =========================================================================
+    % ESTILOS 2 E 3: TCC OU RELATÓRIO CIENTÍFICO
+    % =========================================================================
+    \IfStrEq{\tcc@aluno}{}{}{{\normalsize\MakeUppercase{\tcc@aluno}}}
+    
+    \vspace{8\baselineskip} 
+    \IfStrEq{\tcc@titulo}{}{}{%
+      {\normalsize\MakeUppercase{\bfseries\tcc@titulo}\IfStrEq{\tcc@subtitulo}{}{}{:\ \tcc@subtitulo}.}%
+    }
+    
+    \vspace{6\baselineskip} 
+    
+    \hspace*{\fill}\begin{minipage}{0.5\textwidth}
+      \setstretch{1.0}%
+      \fontsize{10pt}{12pt}\selectfont%
+      {\tcc@natureza\par\vspace{1.5\baselineskip}}%
+      
+      \IfStrEq{\tcc@tipo}{relatorio}{%
+        \IfStrEq{\tcc@professor}{}{}{{Professor(a):} \tcc@professor}%
+      }{%
+        \IfStrEq{\tcc@orientador}{}{}{{Orientador(a):} \tcc@orientador}%
+        % \IfStrEq{\tcc@coorientador}{}{}{\\[0.5\baselineskip]{Coorientador(a):} \tcc@coorientador}%
+        % \IfStrEq{\tcc@coorientadorsegundo}{}{}{\\[0.5\baselineskip] {Coorientador(a):} \tcc@coorientadorsegundo}%
+      }%
+      \par
+    \end{minipage}
+    
+    \vfill 
+    {\normalsize 
+      \IfStrEq{\tcc@local}{}{}{\tcc@local}%
+      \IfStrEq{\tcc@estado}{}{}{%
+        \IfStrEq{\tcc@local}{}{}{\ \,---\ }%
+        \tcc@estado%
+      }%
+      \IfStrEq{\tcc@ano}{}{}{%
+        \IfStrEq{\tcc@local\tcc@estado}{}{}{\\}%
+        \tcc@ano%
+      }%
+    }
+  }
+  
+  \end{center}
+  \clearpage
+}
+
+\newcommand{\folhaderosto}[1][]{\contracapa[#1]}
+
+
+
+\newcommand{\fichacatalograficaimg}[1]{%
+  \clearpage
+  \includepdf[
+    pages=1, % Garante que vai puxar apenas a primeira página do arquivo
+    pagecommand={\thispagestyle{empty}\addtocounter{page}{-1}}, % Mantém a página sem número e reseta o contador
+    fitpaper=true
+  ]{#1}%
+  \clearpage
+}
+
+% Declaramos o comprimento globalmente antes da macro para evitar erro de "already defined"
+\newlength{\larguraorientadores}
+
+\newcommand{\fichacatalografica}[1][]{%
+  #1% Executa as redefinições locais passadas por colchetes, se houver
+  %
+  \clearpage 
+  \thispagestyle{empty}%
+  
+  \IfStrEq{\tcc@tipo}{relatoriotecnico}{%
+    % =========================================================================
+    % ESTILO 1: RELATÓRIO TÉCNICO (Equipe Técnica Dedicada)
+    % =========================================================================
+    {\applyTextualMargins
+    \begin{center}
+    \begin{spacing}{1.15}%
+    \begin{minipage}{0.85\textwidth}
+    \centering
+
+    % Verifica se a Equipe foi definida para desenhar a seção e a régua divisória
+    \IfStrEq{\tcc@equipe}{}{}{%
+      {\large\bfseries EQUIPE TÉCNICA} \\[0.1cm]
+      \rule{\textwidth}{0.4pt} \\[0.6cm]%
+      {\normalfont\tcc@equipe} \\[0.8cm]%
+    }     
+    
+    % Bloco do Coordenador
+    \IfStrEq{\tcc@coord}{}{}{%
+      {\bfseries COORDENADOR} \\[0.15cm] 
+      \tcc@coord \\[0.6cm]%
+    }
+    
+    % Bloco dos Pesquisadores
+    \IfStrEq{\tcc@pesquisadores}{}{}{%
+      {\bfseries PESQUISADORES} \\[0.15cm] 
+      \tcc@pesquisadores \\[0.6cm]%
+    }
+    
+    % Bloco dos Bolsistas (Surgirá apenas se houver atribuição)
+    \IfStrEq{\tcc@bolsistas}{}{}{%
+      {\bfseries BOLSISTAS} \\[0.15cm] 
+      \tcc@bolsistas%
+    }
+
+    \end{minipage}
+    \end{spacing}
+    \end{center}
+    \vfill
+    
+    \begin{spacing}{1.0}%
+    \resizebox{0.85\textwidth}{!}{% 
+      \begin{minipage}{\textwidth}   
+      \centering
+
+      \IfStrEq{\tcc@tccBiblioteca}{}{}{{\large\tcc@tccBiblioteca}\\}%
+      \IfStrEq{\tcc@tccBib}{}{}{{\large\tcc@tccBib}\\[1cm]}%
+
+      \fboxrule=0.5pt\fboxsep=6pt
+      \fbox{\begin{minipage}{0.85\textwidth}	
+      \vspace{0.8em}
+
+      \begin{tabular}{@{}p{1.9cm}p{11.1cm}@{}}
+           & \tcc@tccAutora \\[0.15cm]
+      \hspace{0.4cm} \tcc@tccCodigo & \hspace{0.7cm}\tcc@titulo\IfStrEq{\tcc@subtitulo}{}{}{:\ \tcc@subtitulo}/\tcc@tccTitulo \\[0.15cm]
+           & \hspace{0.7cm} XX, \tcc@tccPaginas \\[0.25cm]
+           
+           & \hspace{0.7cm}%
+             \begin{minipage}[t]{11.1cm}
+               \settowidth{\larguraorientadores}{\textbf{\IfStrEq{\tcc@tipo}{relatoriocientifico}{Professor(a):~}{Orientadores:~}}}%
+               %
+               \begin{list}{}{%
+                 \setlength{\leftmargin}{\larguraorientadores}%
+                 \setlength{\labelwidth}{\larguraorientadores}%
+                 \setlength{\labelsep}{0pt}%
+                 \setlength{\itemsep}{0pt}%
+                 \setlength{\parsep}{0pt}%
+                 \setlength{\topsep}{0pt}%
+               }%
+                 \IfStrEq{\tcc@tipo}{relatoriocientifico}{%
+                   \item[{\textbf{Professor(a):~}}]\tcc@professor
+                 }{%
+                   \item[{\textbf{Orientadores:~}}]\tcc@orientador
+                 }%
+                 
+                 \IfStrEq{\tcc@tipo}{tcc}{%
+                   \IfStrEq{\tcc@coorientador}{}{}{%
+                     \item[]\tcc@coorientador%
+                   }%
+                   \IfStrEq{\tcc@coorientadorsegundo}{}{}{%
+                     \item[]\tcc@coorientadorsegundo%
+                   }%
+                 }{}%
+               \end{list}
+             \end{minipage} \\[0.25cm]
+             
+           & \hspace{0.7cm}\tcc@tccCurso \\[0.25cm]
+           & \hspace{0.7cm}\tcc@tccReferencia \\[0.25cm]
+           & \hspace{0.7cm}\tcc@tccDescritores
+      \end{tabular}
+
+      \vspace{1.5em}
+      \end{minipage}}
+
+      \IfStrEq{\tcc@tccSistema}{}{}{%
+        \vspace{0.8em}{\small \tcc@tccSistema}%
+      }
+
+      \end{minipage}
+    }% 
+    \end{spacing}
+    }
+    
+  }{%
+    % =========================================================================
+    % ESTILOS 2 E 3: TCC OU RELATÓRIO CIENTÍFICO (Ficha Catalográfica com Caixa)
+    % =========================================================================
+    {  
+    \clearpage 
+      \thispagestyle{empty}%
+      \applyTextualMargins 
+  
+      \null\vfill 
+    \begin{center}
+    \begin{spacing}{1.0}%
+    \resizebox{0.85\textwidth}{!}{% 
+      \begin{minipage}{\textwidth}   
+      \centering
+
+      \IfStrEq{\tcc@tccBiblioteca}{}{}{{\large\tcc@tccBiblioteca}\\}%
+      \IfStrEq{\tcc@tccBib}{}{}{{\large\tcc@tccBib}\\[1cm]}%
+
+      \fboxrule=0.5pt\fboxsep=6pt
+      \fbox{\begin{minipage}{0.85\textwidth}	
+      \vspace{0.8em}
+
+      \begin{tabular}{@{}p{1.9cm}p{11.1cm}@{}}
+           & \tcc@tccAutora \\[0.15cm]
+      \hspace{0.4cm} \tcc@tccCodigo & \hspace{0.7cm}\tcc@titulo\IfStrEq{\tcc@subtitulo}{}{}{:\ \tcc@subtitulo}/\tcc@tccTitulo \\[0.15cm]
+           & \hspace{0.7cm} XX, \tcc@tccPaginas \\[0.25cm]
+           
+           & \hspace{0.7cm}%
+             \begin{minipage}[t]{11.1cm}
+               \settowidth{\larguraorientadores}{\textbf{\IfStrEq{\tcc@tipo}{relatoriocientifico}{Professor(a):~}{Orientadores:~}}}%
+               %
+               \begin{list}{}{%
+                 \setlength{\leftmargin}{\larguraorientadores}%
+                 \setlength{\labelwidth}{\larguraorientadores}%
+                 \setlength{\labelsep}{0pt}%
+                 \setlength{\itemsep}{0pt}%
+                 \setlength{\parsep}{0pt}%
+                 \setlength{\topsep}{0pt}%
+               }%
+                 \IfStrEq{\tcc@tipo}{relatoriocientifico}{%
+                   \item[{\textbf{Professor(a):~}}]\tcc@professor
+                 }{%
+                   \item[{\textbf{Orientadores:~}}]\tcc@orientador
+                 }%
+                 
+                 \IfStrEq{\tcc@tipo}{tcc}{%
+                   \IfStrEq{\tcc@coorientador}{}{}{%
+                     \item[]\tcc@coorientador%
+                   }%
+                   \IfStrEq{\tcc@coorientadorsegundo}{}{}{%
+                     \item[]\tcc@coorientadorsegundo%
+                   }%
+                 }{}%
+               \end{list}
+             \end{minipage} \\[0.25cm]
+             
+           & \hspace{0.7cm}\tcc@tccCurso \\[0.25cm]
+           & \hspace{0.7cm}\tcc@tccReferencia \\[0.25cm]
+           & \hspace{0.7cm}\tcc@tccDescritores
+      \end{tabular}
+
+      \vspace{1.5em}
+      \end{minipage}}
+
+      \IfStrEq{\tcc@tccSistema}{}{}{%
+        \vspace{0.8em}{\small \tcc@tccSistema}%
+      }
+
+      \end{minipage}
+    }% 
+    \end{spacing}
+    \end{center}
+    }
+  }
+  \clearpage
+}
+
+% ----------------------------------------
+% Helper para a Errata Automatizada
+% ----------------------------------------
+% Argumento #1: O conteúdo das linhas da tabela (as correções)
+\newcommand{\errata}[1]{%
+  \clearpage
+  \capitulo{Errata}
+  
+  % Citação por extenso do TCC (Usando a sua macro existente)
+  \noindent\citacaoTCC
+  
+  \vspace{1.5em}
+  
+  \begin{center}
+    % p{5cm} garante que o texto quebre linha automaticamente se for longo
+    \begin{tabular}{|c|c|p{6cm}|p{6cm}|}
+      \hline
+      \textbf{Folha} & \textbf{Linha} & \textbf{Onde se lê} & \textbf{Leia-se} \\
+      \hline
+      #1
+    \end{tabular}
+  \end{center}
+  \clearpage
+}
+
+% ----------------------------------------
+% Helper para a Folha da Banca Examinadora
+% ----------------------------------------
+
+\newcommand{\banca}[1][]{%
+  #1% Executa as redefinições locais passadas por colchetes, se houver
+  \clearpage
+  \begin{center}
+    
+    % Aluno
+    \IfStrEq{\tcc@aluno}{}{}{{\normalsize\MakeUppercase{\tcc@aluno}}}
+
+    % Título e Subtítulo
+    \IfStrEq{\tcc@titulo}{}{}{%
+      \vspace{2\baselineskip}
+      {\normalsize\MakeUppercase{\bfseries\tcc@titulo}\IfStrEq{\tcc@subtitulo}{}{}{:\ \tcc@subtitulo}.}
+    }
+  \end{center}
+    
+  \vspace{\baselineskip}
+    
+  % Bloco da Natureza e Orientação (Metade direita)
+  \hspace*{\fill}\begin{minipage}{0.5\textwidth}
+    \setstretch{1.0}%
+    \fontsize{10pt}{12pt}\selectfont%
+    
+    % Chama o texto diretamente para não gerar erro de loop do xstring
+    \tcc@natureza\par
+    \vspace{1.5\baselineskip}
+    
+    % \IfStrEq{\tcc@orientador}{}{}{{Orientador(a):} \tcc@orientador}%
+    % \IfStrEq{\tcc@coorientador}{}{}{\\[0.5\baselineskip]{Coorientador(a):} \tcc@coorientador}%
+  \end{minipage}
+    
+  \vfill 
+  
+  % Data de Aprovação
+  \IfStrEq{\tcc@dataaprovacao}{}{}{%
+    {\RaggedRight Aprovado em: \tcc@dataaprovacao}
+    \vspace{\baselineskip}
+  }
+
+  \begin{center}
+    {\normalsize Banca}
+
+    % Assinatura do Orientador
+    \IfStrEq{\tcc@orientador}{}{}{%
+      \vspace{0.5\baselineskip}
+      \rule{0.7\textwidth}{0.4pt}\\[0.1em]
+      {\normalsize \tcc@orientador\IfStrEq{\tcc@siglainstituicaoorientador}{}{}{\ --- \tcc@siglainstituicaoorientador}}%
+    }
+
+    % Assinatura do Coorientador 1
+    \IfStrEq{\tcc@coorientador}{}{}{%
+      \vspace{0.5\baselineskip}
+      \rule{0.7\textwidth}{0.4pt}\\[0.1em]
+      {\normalsize \tcc@coorientador\IfStrEq{\tcc@siglainstituicaocoorientador}{}{}{\ --- \tcc@siglainstituicaocoorientador}}%
+    }
+
+    % Assinatura do Coorientador 2
+    \IfStrEq{\tcc@coorientadorsegundo}{}{}{%
+      \vspace{0.5\baselineskip}
+      \rule{0.7\textwidth}{0.4pt}\\[0.1em]
+      {\normalsize \tcc@coorientadorsegundo\IfStrEq{\tcc@siglainstituicaocoorientadorsegundo}{}{}{\ --- \tcc@siglainstituicaocoorientadorsegundo}}%
+    }
+
+    % Assinatura do Membro 1
+    \IfStrEq{\tcc@membrobancaum}{}{}{%
+      \vspace{0.5\baselineskip}
+      \rule{0.7\textwidth}{0.4pt}\\[0.1em]
+      {\normalsize \tcc@membrobancaum\IfStrEq{\tcc@siglainstituicaomembroum}{}{}{\ --- \tcc@siglainstituicaomembroum}}%
+    }
+
+    % Assinatura do Membro 2
+    \IfStrEq{\tcc@membrobancadois}{}{}{%
+      \vspace{0.5\baselineskip}
+      \rule{0.7\textwidth}{0.4pt}\\[0.1em]
+      {\normalsize \tcc@membrobancadois\IfStrEq{\tcc@siglainstituicaomembrodois}{}{}{\ --- \tcc@siglainstituicaomembrodois}}%
+    }
+
+    \vfill
+    
+    % Rodapé (Concatenação segura)
+    {\normalsize 
+      \IfStrEq{\tcc@local}{}{}{\tcc@local}%
+      \IfStrEq{\tcc@estado}{}{}{%
+        \IfStrEq{\tcc@local}{}{}{\ ---\ }%
+        \tcc@estado%
+      }%
+      \IfStrEq{\tcc@ano}{}{}{%
+        \IfStrEq{\tcc@local\tcc@estado}{}{}{\\}%
+        \tcc@ano%
+      }%
+    }
+  \end{center}
+  \clearpage
+}
+
+\newcommand{\folhaaprovacao}[1][]{\banca[#1]}
+\newcommand{\folhadeaprovacao}[1][]{\banca[#1]}
+
+
+\newcommand{\identificacao}[1][]{%
+  #1% Executa as redefinições locais passadas por colchetes, se houver
+\capitulosumario{Identificação}
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|p{0.17\textwidth}|p{0.24\textwidth}|p{0.24\textwidth}|p{0.24\textwidth}|}
+  \hline  
+  % Cabeçalho adaptável
+  \multicolumn{4}{|p{0.9\textwidth}|}{%
+    \Large\begin{center}%
+      \IfStrEq{\tcc@tipo}{relatorio}{\tcc@dadosrelatorio}{Dados de Identificação do Trabalho Acadêmico}%
+    \end{center}%
+  } \\ \hline
+  
+  % Título e Segurança
+  \multicolumn{3}{|p{0.65\textwidth}|}{Título e subtítulo: {\normalsize{\tcc@titulo}\IfStrEq{\tcc@subtitulo}{}{}{:\ \tcc@subtitulo}.}} & Classificação de segurança: \tcc@classificacaoseguranca \\ \hline
+  
+  % Tipo de Documento e Data
+  \multicolumn{3}{|p{0.65\textwidth}|}{%
+    \IfStrEq{\tcc@tipo}{relatorio}{Tipo de relatório: \tcc@tiporelatorio}{Tipo de trabalho: Trabalho de Conclusão de Curso (TCC)}%
+  } & Data: \tcc@datarelatorio \\ \hline
+  
+  % Projeto ou Curso / Número ou Ano
+  \multicolumn{3}{|p{0.65\textwidth}|}{%
+    \IfStrEq{\tcc@tipo}{relatorio}{Título do projeto/programa/plano: \tcc@tituloprojeto}{Curso de graduação: \tcc@curso}%
+  } & \IfStrEq{\tcc@tipo}{relatorio}{N$^{\circ}$: \tcc@numeroprojeto}{Ano: \tcc@ano} \\ \hline
+  
+  % Autor(es)
+  \multicolumn{4}{|p{0.9\textwidth}|}{%
+    \IfStrEq{\tcc@tipo}{relatorio}{Autor(es): \tcc@autores}{Autor: \tcc@aluno}%
+  } \\ \hline
+  
+  % Instituição Executora
+  \multicolumn{4}{|p{0.9\textwidth}|}{Instituição Executora e endereço completo: \tcc@instituicaoexecutora} \\ \hline
+  
+  % Instituição Patrocinadora ou Campus
+  \multicolumn{4}{|p{0.9\textwidth}|}{%
+    \IfStrEq{\tcc@tipo}{relatorio}{Instituição Patrocinadora e endereço completo: \tcc@instituicaopatrocinadora}{Campus de Origem: \tcc@shortinstituicao\ -- \textit{Campus} \tcc@local}%
+  } \\ \hline
+  
+  % Resumo e Palavras-chave
+  \multicolumn{4}{|p{0.965\textwidth}|}{Resumo: \tcc@resumotexto} \\ \hline
+  \multicolumn{4}{|p{0.9\textwidth}|}{Palavras chaves/descritores: \tcc@palavraschave} \\ \hline
+  
+  % Metadados Numéricos
+  Edição: \tcc@edicao & N$^{\circ}$ de páginas: \tcc@numpaginas & N$^{\circ}$ de volume/parte: \tcc@numvolumeparte & N$^{\circ}$ de Classificação: \tcc@numclassificacao \\ \hline
+  
+  % ISSN ou Identificadores de Curso
+  \multicolumn{2}{|p{0.30\textwidth}|}{%
+    \IfStrEq{\tcc@tipo}{relatorio}{ISSN: \tcc@issn}{Sigla Unidade: \tcc@siglaccsec}%
+  } & Tiragem: \tcc@tiragem & Preço: \tcc@preco \\ \hline
+  
+  % Distribuidor ou Coordenação
+  \multicolumn{4}{|p{0.9\textwidth}|}{%
+    \IfStrEq{\tcc@tipo}{relatorio}{Distribuidor: \tcc@distribuidor}{Coordenação Acadêmica: \tcc@CCSEC}%
+  } \\ \hline
+  
+  % Observações
+  \multicolumn{4}{|p{0.9\textwidth}|}{Observações/Notas: \tcc@observacoes} \\ \hline
+  \end{tabular}
+  \end{table}
+}
+
+% Mantém makeatletter ativo no pacote
+
+
+\newcommand{\dedicatoria}[1]{
+\clearpage
+\vspace*{\fill}
+\begin{flushright}
+	\begin{minipage}{0.55\textwidth}
+        \textit{#1}
+	\end{minipage}
+\end{flushright}
+}
+
+\newcommand{\agradecimentos}[1]{
+\clearpage
+\capitulo{Agradecimentos}
+#1
+\vspace*{\fill}
+}
+
+% Novo ambiente para gerenciar o bloco de epígrafes
+\newenvironment{epigrafe}{
+    \clearpage
+    \vspace*{\fill}
+    \begin{flushright}
+    \begin{minipage}{0.6\textwidth} % Um pouco mais largo para acomodar bem o texto
+    \begin{flushright}
+}{
+    \end{flushright}
+    \end{minipage}
+    \end{flushright}
+}
+
+% Comando interno para cada item da epígrafe (Texto e Autor)
+\newcommand{\itemepigrafe}[2]{
+    \textit{"#1"} \\
+    \vspace{0.5\baselineskip}
+    -- {#2} \\
+    \vspace{1\baselineskip} % Espaço entre uma epígrafe e outra
+}
+
+\newcommand{\resumo}[2]{
+\clearpage
+\capitulo{Resumo}
+{\noindent #1}
+\vspace*{1\baselineskip} \\
+{\noindent\textbf{Palavras-chave:} \palavraschave{#2}.}
+}
+
+\newcommand{\abstractabnt}[2]{
+\clearpage
+\capitulo{Abstract}
+{\noindent #1}
+\vspace*{1\baselineskip} \\
+{\noindent\textbf{Keywords:} \keywords{#2}.}
+}
+
+% ----------------------------------------
+% Helper para Impressão Condicional de Listas
+% ----------------------------------------
+\newcommand{\imprimirListas}{%
+  \label{refIlustracoes} % <-- Label para o "il."
+    \pdfbookmark[1]{\listfigurename}{lof} % Caso use abnTeX2
+  \par\listoffigures\par
+  \par\listofgraficos\par
+  \par\listoffluxogramas\par
+  \par\listofdiagramas\par
+  \par\listofesquemas\par
+  \par\listofequationlist\par
+  \par\listofalgoritmos\par
+  \par\listofpseudocodigos\par
+  \par\listofsaidas\par
+  \par\listofquadros\par
+  \par\listoftables\par
+  \par\imprimirSiglas\par
+  \par\imprimirSimbolos\par
+}
+
+
+% --- Informações do Sistema Colofão ---
+\newcommand{\macroiff}{
+\texttt{ifftese}
+}
+
+\newcommand{\teseinfo}{
+\noindent Essa Tese/Dissertação foi escrita usando \LaTeX \, na classe\macroiff do Instituto Federal Fluminense, versão 1.0 de 2026.
+}
+
+
+\newcommand{\transicaotex}{
+% Opção frente/verso: início de seção no recto
+\cleardoublepage
+\enableRectoSections % força seções a começarem em página de recto
+\applyTextualMargins % aplica margens textuais
+\hypersetup{pageanchor=true}
+\pagestyle{textualbar}
+}
+
+\newcommand{\transicaopostex}{
+\cleardoublepage
+\pagestyle{posttextualfinal}
+%\hypersetup{pageanchor=true}
+\clearpage
+}
+
+\newcommand{\imprimirglossario}{
+\clearpage
+\listaGlossario
+}
+
+\newcommand{\indices}{
+\clearpage
+\imprimirIndice
+}
+
+% ----------------------------------------
+% Helpers de Inserção de Conteúdo (Floats)
+% --------------------------------------
+\RequirePackage{float}
+\RequirePackage{adjustbox}
+
+\@ifundefined{c@quadro}{\newfloat{quadro}{htbp}{loq}\floatname{quadro}{Quadro}\def\quadroautorefname{Quadro}}{}
+\@ifundefined{c@grafico}{\newfloat{grafico}{htbp}{lgr}\floatname{grafico}{Gráfico}\def\graficoautorefname{Gráfico}}{}
+\@ifundefined{c@fluxograma}{\newfloat{fluxograma}{htbp}{lfl}\floatname{fluxograma}{Fluxograma}\def\fluxogramaautorefname{Fluxograma}}{}
+\@ifundefined{c@diagrama}{\newfloat{diagrama}{htbp}{lod}\floatname{diagrama}{Diagrama}\def\diagramaautorefname{Diagrama}}{}
+\@ifundefined{c@esquema}{\newfloat{esquema}{htbp}{loe}\floatname{esquema}{Esquema}\def\esquemaautorefname{Esquema}}{}
+\@ifundefined{c@pseudocodigo}{\newfloat{pseudocodigo}{htbp}{lop}\floatname{pseudocodigo}{Pseudocódigo}}{}
+\@ifundefined{c@saida}{\newfloat{saida}{htbp}{loo}\floatname{saida}{Saída}}{}
+\@ifundefined{c@algoritmo}{\newfloat{algoritmo}{htbp}{loa}\floatname{algoritmo}{Algoritmo}}{}
+
+\providecommand{\listofquadros}{\listof{quadro}{Quadros}}
+\providecommand{\listofgraficos}{\listof{grafico}{Gráficos}}
+\providecommand{\listoffluxogramas}{\listof{fluxograma}{Fluxogramas}}
+\providecommand{\listofdiagramas}{\listof{diagrama}{Diagramas}}
+\providecommand{\listofesquemas}{\listof{esquema}{Esquemas}}
+\providecommand{\listofalgoritmos}{\listof{algoritmo}{Algoritmos}}
+\providecommand{\listofpseudocodigos}{\listof{pseudocodigo}{Pseudocódigos}}
+\providecommand{\listofsaidas}{\listof{saida}{Lista de Saídas}}
+\providecommand{\listofequationlist}{}
+\providecommand{\imprimirSiglas}{}
+\providecommand{\imprimirSimbolos}{}
+
+% Alocação segura de caixas e comprimentos para qualquer classe base
+\@ifundefined{inserirbox}{\newsavebox{\inserirbox}}{}
+\@ifundefined{lastinserirwidth}{\newlength{\lastinserirwidth}}{}
+\providecommand{\figuracaminho}{img}
+\providecommand{\legendacurta}{nao}
+
+% Fallbacks seguros para flags de marcação de elementos em listas
+\providecommand{\MarkHasFiguras}{}
+\providecommand{\MarkHasTabelas}{}
+\providecommand{\MarkHasQuadros}{}
+\providecommand{\MarkHasGraficos}{}
+\providecommand{\MarkHasFluxogramas}{}
+\providecommand{\MarkHasDiagramas}{}
+\providecommand{\MarkHasEsquemas}{}
+\providecommand{\MarkHasAlgoritmos}{}
+\providecommand{\MarkHasPseudocodigos}{}
+\providecommand{\MarkHasSaidas}{}
+
+
+
+
+% ==============================================================================
+% HELPER DE CONTROLE CENTRAL (Trata a condicional do Caption)
+% ==============================================================================
+% #1 = Caption Longo, #2 = Caption Curto (Shortcaption)
+\newcommand{\CaptionDinamico}[2]{%
+  \ifdefstring{\legendacurta}{sim}{%
+    \caption[#2]{#1}% Se for 'sim', mantém a separação tradicional
+  }{%
+    \caption[#1]{#1}% Se NÃO for 'sim', o índice espelha o caption longo automaticamente
+  }%
+}
+
+% Helper para injetar o texto no sumário customizado respeitando a flag \legendacurta
+% #1: Extensão da lista (lgr, lfl, loq, loa...), #2: Tipo do elemento, #3: Longo, #4: Curto
+% Helper para injetar o texto no sumário customizado respeitando a flag \legendacurta
+% #1: Extensão da lista (lgr, lfl, loq, loa...), #2: Tipo do elemento, #3: Longo, #4: Curto
+\newcommand{\AddContentsDinamico}[4]{%
+  \ifdefstring{\legendacurta}{sim}{%
+    \addcontentsline{#1}{#2}{\protect\numberline{\csname the#2\endcsname}#4}%
+  }{%
+    \addcontentsline{#1}{#2}{\protect\numberline{\csname the#2\endcsname}#3}%
+  }%
+}
+
+% Helper para a Fonte Isolada (Alinhada por caixas)
+\newcommand{\inserirfonte}[1]{%
+  \par\addvspace{0.5em}%
+  \noindent\makebox[\linewidth][c]{%
+    \makebox[\lastinserirwidth][l]{%
+      \setstretch{1}\fontsize{10}{12}\selectfont Fonte: #1%
+    }%
+  }%
+}
+
+% ==============================================================================
+% TABELAS E QUADROS
+% ==============================================================================
+
+\newcommand{\inserirtabela}[5]{%
+  \begin{table}[H]
+    \MarkHasTabelas 
+    \centering \CaptionDinamico{#1}{#2} \label{#3}%
+    % --- REDIMENSIONAMENTO SEGURO CONTRA QUEBRA DE CHAVES ---
+    % O adjustbox mede o conteúdo (#4). Se passar de \textwidth, ele encolhe.
+    % Se for menor, ele não altera nada (evitando distorções).
+    \sbox{\inserirbox}{%
+      \begin{adjustbox}{max width=\textwidth}
+        #4%
+      \end{adjustbox}%
+    }%
+    % --------------------------------------------------------
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][l]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{table}
+}
+
+\newcommand{\inserirtabelaL}[5]{%
+  \begin{table}[htbp]
+    \MarkHasTabelas \centering \CaptionDinamico{#1}{#2} \label{#3}%
+    % CORREÇÃO DE ERRO CRÍTICO: \resizebox foi alterado para alimentar a \inserirbox,
+    % caso contrário o \usebox{\inserirbox} abaixo falharia por estar vazio/desatualizado.
+    \sbox{\inserirbox}{\resizebox{\textwidth}{!}{#4}}% 
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][l]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{table}
+}
+
+\newcommand{\inserirquadro}[5]{%
+  \begin{quadro}[H]
+    \centering \CaptionDinamico{#1}{#2} \label{#3}\MarkHasQuadros
+    \AddContentsDinamico{loq}{quadro}{#1}{#2}% <--- O PROBLEMA ESTÁ AQUI
+    \sbox{\inserirbox}{#4}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{quadro}
+}
+
+% ==============================================================================
+% FIGURAS E SUBFIGURAS
+% ==============================================================================
+
+\newcommand{\inserirfigura}[6][]{%
+  \begin{figure}[H]
+    \MarkHasFiguras \centering \CaptionDinamico{#3}{#4} \label{#6}%
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho/#2}}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{figure}
+}
+
+\newcommand{\inserirDuasSubfiguras}[7]{%
+  \begin{figure}[H]
+    \MarkHasFiguras \centering \CaptionDinamico{#3}{#4} \label{#6}%
+    \sbox{\inserirbox}{#1\hspace{\dimexpr\linewidth - 2\dimexpr#7\relax\relax}#2}%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{figure}
+}
+
+\newcommand{\inserirDuasSubfigurasL}[7]{%
+  \begin{figure}[H]
+    \MarkHasFiguras \centering \CaptionDinamico{#3}{#4} \label{#6}%
+    \setlength{\lastinserirwidth}{#7}%
+    \par\addvspace{0.5em}%
+    \begin{minipage}{\lastinserirwidth}
+      \centering
+      #1\hfil #2%
+    \end{minipage}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}%
+    }%
+  \end{figure}
+}
+
+\newcommand{\inserirTresSubfigurasL}[8]{%
+  \begin{figure}[H]
+    \MarkHasFiguras \centering \CaptionDinamico{#4}{#5} \label{#7}%
+    \setlength{\lastinserirwidth}{#8}%
+    \par\addvspace{0.5em}%
+    \begin{minipage}{\lastinserirwidth}
+      \centering
+      #1\hfil #2\hfil #3%
+    \end{minipage}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #6}%
+    }%
+  \end{figure}
+}
+
+\newcommand{\inserirTresSubfiguras}[8]{%
+  \begin{figure}[H]
+    \MarkHasFiguras \centering \CaptionDinamico{#4}{#5} \label{#7}%
+    \setlength{\lastinserirwidth}{#8}%
+    \makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][s]{#1\hfill #2\hfill #3}%
+    }%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #6}%
+    }%
+  \end{figure}
+}
+
+\newcommand{\inserirQuatroSubfiguras}[9]{%
+  \begin{figure}[H]
+    \MarkHasFiguras \centering \CaptionDinamico{#5}{#6} \label{#8}%
+    \sbox{\inserirbox}{#1\hspace{1em}#2}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \makebox[\linewidth][c]{%
+      \begin{minipage}{\lastinserirwidth}
+        #1\hfill #2\par\addvspace{0.5em}%
+        #3\hfill #4%
+      \end{minipage}%
+    }%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #7}}%
+  \end{figure}
+}
+
+\newcommand{\inserirQuatroSubfigurasL}[9]{%
+  \begin{figure}[H]
+    \MarkHasFiguras \centering \CaptionDinamico{#5}{#6} \label{#8}%
+    \setlength{\lastinserirwidth}{#9}%
+    \par\addvspace{0.5em}%
+    \begin{minipage}{\lastinserirwidth}
+      \centering
+      #1\hfil #2\hfil #3\hfil #4%
+    \end{minipage}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #7}%
+    }%
+  \end{figure}
+}
+
+% ==============================================================================
+% GRÁFICOS, FLUXOGRAMAS E ELEMENTOS GENÉRICOS
+% ==============================================================================
+
+\newcommand{\inserirgrafico}[6][]{%
+  \begin{grafico}[H]
+    \centering \CaptionDinamico{#3}{#4} \label{#6}\MarkHasGraficos
+    \AddContentsDinamico{lgr}{grafico}{#3}{#4}%
+    % --- REDIMENSIONAMENTO SEGURO CONTRA ESTOURO DE MARGEM ---
+    % O adjustbox mede o gráfico e garante que ele nunca ultrapasse a largura do texto (\textwidth)
+    \sbox{\inserirbox}{%
+      \begin{adjustbox}{max width=\textwidth}
+        \includegraphics[#1]{\figuracaminho/#2}%
+      \end{adjustbox}%
+    }%
+    % ---------------------------------------------------------
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{grafico}
+}
+\newcommand{\inserirDuasSubgraficos}[9]{%
+  \begin{grafico}[H]
+    \MarkHasGraficos \centering \CaptionDinamico{#5}{#6} 
+    \AddContentsDinamico{lgr}{grafico}{#5}{#6}%
+    \label{#8}%
+    \par\addvspace{0.5em}%
+    \sbox{\inserirbox}{%
+      \begin{minipage}[t]{#9}%
+        \centering
+        #1\\ \vspace{0.4em}%
+        {\fontsize{10}{12}\selectfont (a) #2}%
+      \end{minipage}%
+      \hfill%
+      \begin{minipage}[t]{#9}%
+        \centering
+        #3\\ \vspace{0.4em}%
+        {\fontsize{10}{12}\selectfont (b) #4}%
+      \end{minipage}%
+    }%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{2em}%
+    \noindent\makebox[\linewidth][c]{%
+      \makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #7}%
+    }%
+  \end{grafico}
+}
+
+\newcommand{\inserirDuasSubgraficosL}[7]{%
+  \begin{grafico}[H]
+    \MarkHasGraficos \centering \CaptionDinamico{#3}{#4} 
+    \AddContentsDinamico{lgr}{grafico}{#3}{#4}%
+    \label{#6}%
+    \setlength{\lastinserirwidth}{#7}%
+    \par\addvspace{0.5em}%
+    \begin{minipage}{\lastinserirwidth}
+      \centering
+      #1\hfil #2%
+    \end{minipage}%
+    \par\addvspace{2em}%
+    \noindent\makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}%
+    }%
+  \end{grafico}
+}
+
+\newcommand{\inserirTresSubgraficosL}[8]{%
+  \begin{grafico}[H]
+    \MarkHasGraficos \centering \CaptionDinamico{#4}{#5} \label{#7}%
+    \setlength{\lastinserirwidth}{#8}%
+    \par\addvspace{0.5em}%
+    \begin{minipage}{\lastinserirwidth}
+      \centering
+      #1\hfil #2\hfil #3%
+    \end{minipage}%
+    \par\addvspace{2em}%
+    \noindent\makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #6}%
+    }%
+  \end{grafico}
+}
+
+\newcommand{\inserirTresSubgraficos}[8]{%
+  \begin{grafico}[H]
+    \MarkHasGraficos \centering \CaptionDinamico{#4}{#5} \label{#7}%
+    \setlength{\lastinserirwidth}{#8}%
+    \makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][s]{#1\hfill #2\hfill #3}%
+    }%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #6}%
+    }%
+  \end{grafico}
+}
+
+\newcommand{\inserirQuatroSubgraficos}[9]{%
+  \begin{grafico}[H]
+    \MarkHasGraficos \centering \CaptionDinamico{#5}{#6} \label{#8}%
+    \sbox{\inserirbox}{#1\hspace{1em}#2}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \makebox[\linewidth][c]{%
+      \begin{minipage}{\lastinserirwidth}
+        #1\hfill #2\par\addvspace{0.5em}%
+        #3\hfill #4%
+      \end{minipage}%
+    }%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #7}}%
+  \end{grafico}
+}
+
+\newcommand{\inserirQuatroSubgraficosL}[9]{%
+  \begin{grafico}[H]
+    \MarkHasGraficos \centering \CaptionDinamico{#5}{#6} \label{#8}%
+    \setlength{\lastinserirwidth}{#9}%
+    \par\addvspace{0.5em}%
+    \begin{minipage}{\lastinserirwidth}
+      \centering
+      #1\hfil #2\hfil #3\hfil #4%
+    \end{minipage}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{%
+      \makebox[\lastinserirwidth][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #7}%
+    }%
+  \end{grafico}
+}   
+
+\newcommand{\inserirfluxograma}[6][]{%
+  \begin{fluxograma}[H]
+    \centering \MarkHasFluxogramas \CaptionDinamico{#3}{#4} \label{#6}%
+    \AddContentsDinamico{lfl}{fluxograma}{#3}{#4}%
+    \sbox{\inserirbox}{%
+      \begin{adjustbox}{max width=\textwidth}
+        \includegraphics[#1]{\figuracaminho/#2}%
+      \end{adjustbox}%
+    }%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{fluxograma}
+}
+
+\newcommand{\inserirdiagrama}[6][]{%
+  \begin{diagrama}[H]
+    \centering \MarkHasDiagramas \CaptionDinamico{#3}{#4} \label{#6}%
+    \AddContentsDinamico{lod}{diagrama}{#3}{#4}%
+    \sbox{\inserirbox}{%
+      \begin{adjustbox}{max width=\textwidth}
+        \includegraphics[#1]{\figuracaminho/#2}%
+      \end{adjustbox}%
+    }%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{diagrama}
+}
+
+\newcommand{\inseriresquema}[6][]{%
+  \begin{esquema}[H]
+    \centering \MarkHasEsquemas \CaptionDinamico{#3}{#4} \label{#6}%
+    \AddContentsDinamico{loe}{esquema}{#3}{#4}%
+    \sbox{\inserirbox}{%
+      \begin{adjustbox}{max width=\textwidth}
+        \includegraphics[#1]{\figuracaminho/#2}%
+      \end{adjustbox}%
+    }%
+    \makebox[\linewidth][c]{\usebox{\inserirbox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #5}}%
+  \end{esquema}
+}
+
+\newcommand{\inserirelementografico}[7][]{%
+  \begin{#2}[H]
+    \centering \CaptionDinamico{#4}{#5} \label{#7}%
+    \sbox{\inserirbox}{\includegraphics[#1]{\figuracaminho/#3}}%
+    \makebox[\linewidth][c]{\usebox{\usebox}}%
+    \setlength{\lastinserirwidth}{\wd\inserirbox}%
+    \par\addvspace{0.5em}%
+    \noindent\makebox[\linewidth][c]{\makebox[\wd\inserirbox][l]{\setstretch{1}\fontsize{10}{12}\selectfont Fonte: #6}}%
+  \end{#2}
+}
+
+% ==============================================================================
+% BLOCOS ESPECIAIS DE CÓDIGO (Algoritmos, Pseudocódigos e Saídas)
+% ==============================================================================
+
+\newcommand{\algoritmocaption}[3]{%
+  \par\refstepcounter{algoritmo}\MarkHasAlgoritmos
+  \AddContentsDinamico{loa}{algoritmo}{#1}{#2}%
+  \begin{center}\fontsize{10}{12}\selectfont\textbf{Algoritmo \thealgoritmo} --- #1\end{center}\label{#3}\par
+}
+
+\providecommand{\pseudocodocaption}[3]{%
+  \par\refstepcounter{pseudocodigo}\MarkHasPseudocodigos
+  \AddContentsDinamico{lop}{pseudocodigo}{#1}{#2}%
+  \begin{center}\fontsize{10}{12}\selectfont\textbf{Pseudocódigo \thepseudocodigo} --- #1\end{center}\label{#3}\par
+}
+
+\providecommand{\saidacaption}[3]{%
+  \par\refstepcounter{saida}\MarkHasSaidas
+  \AddContentsDinamico{loo}{saida}{#1}{#2}%
+  \begin{center}\fontsize{10}{12}\selectfont\textbf{Saída \thesaida} --- #1\end{center}\label{#3}\par
+}
+
+\newcommand{\destaque}[2]{%
+  \begingroup
+  \fboxsep=5pt%  Padding/Espaçamento interno da caixinha
+  \fboxrule=0.8pt% Espessura da borda da caixa
+  % Se o seu siunitx for o mais recente (v3+), o comando ideal é \qty{#1}{#2}
+  % Mantemos o \SI{#1}{#2} por compatibilidade com a sua solicitação
+  \fbox{\ensuremath{\SI{#1}{#2}}}%
+  \endgroup
+}
+
+% --- HELPER DE DESTAQUE CENTRALIZADO EM BLOCO (SIUNITX) ---
+\newcommand{\destaqueC}[2]{%
+  \begin{center}
+    \begingroup
+    \fboxsep=8pt%  Padding ligeiramente maior por ser um bloco isolado
+    \fboxrule=1pt% Borda sutilmente mais espessa para dar peso visual ao bloco
+    \fbox{\ensuremath{\displaystyle\SI{#1}{#2}}}%
+    \endgroup
+  \end{center}
+}
+
+% % ----------------------------------------
+% % Utilitários de Texto e Siglas/Símbolos
+% % ----------------------------------------
+
+% 2. Configura o tamanho da fonte (menor que o texto, ex: 10pt) e o recuo do expoente
+\@ifundefined{footnotemargin}{}{\renewcommand{\footnotemargin}{1.2em}} % Ajuste fino para destacar o expoente
+
+% 3. Redefine o espaçamento interno das notas para SIMPLES e define o espaçamento ENTRE notas como ZERO
+\setlength{\footnotesep}{0pt} % Sem espaço entre notas diferentes
+\let\oldfootnote\footnote
+\renewcommand{\footnote}[1]{%
+  \oldfootnote{\setstretch{1.0}\fontsize{10}{12}\selectfont #1}%
+}
+
+\newcommand{\notarodape}[1]{\footnote{\setstretch{1}\fontsize{10}{12}\selectfont #1.}}
+
+\newcommand{\notasemmarcador}[1]{%
+  \bgroup
+  \begin{NoHyper}% Isolamento estrito do hyperref
+    \renewcommand{\thefootnote}{}% Redefine o marcador para vazio
+    \footnotetext{#1}% Coloca o texto no rodapé
+  \end{NoHyper}% Restaura o funcionamento normal dos links imediatamente
+  \egroup
+}
+% =============================================================================
+% UTILITÁRIOS DE CAIXAS E AMBIENTES MATEMÁTICOS / PEDAGÓGICOS (VERSÃO BLINDADA)
+% =============================================================================
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsfonts}
+\RequirePackage{amsthm}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{xstring}
+\RequirePackage[framemethod=default]{mdframed}
+
+% Definição de cores básicas
+\definecolor{ocre}{RGB}{0, 130, 110}
+
+% Macros de atalho matemático
+\newcommand{\intoo}[2]{\mathopen{]}#1\,;#2\mathclose{[}}
+\newcommand{\ud}{\mathop{\mathrm{{}d}}\mathopen{}}
+\newcommand{\intff}[2]{\mathopen{[}#1\,;#2\mathclose{]}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+\makeatletter
+% --- Estilos de Teoremas ---
+\newtheoremstyle{ocrenumbox}% 
+{0pt}{0pt}{\normalfont}{}{\small\bfseries\sffamily\color{ocre}}{\;}{0.25em}% 
+{\small\sffamily\color{ocre}\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries\color{black}---\nobreakspace#3.}\par\smallskip}
+
+\newtheoremstyle{blacknumex}% 
+{5pt}{5pt}{\normalfont}{}{\small\bfseries\sffamily}{\;}{0.25em}% 
+{\small\sffamily{\tiny\ensuremath{\blacksquare}}\nobreakspace\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries---\nobreakspace#3.}\par\smallskip}
+
+\newtheoremstyle{blacknumbox}% 
+{0pt}{0pt}{\normalfont}{}{\small\bfseries\sffamily}{\;}{0.25em}% 
+{\small\sffamily\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries---\nobreakspace#3.}\par\smallskip}
+
+\newtheoremstyle{rednum}% 
+{5pt}{5pt}{\normalfont}{}{\small\bfseries\sffamily\color{red}}{\;}{0.25em}% 
+{\small\sffamily\color{red}\thmname{#1}\nobreakspace\thmnumber{\@ifnotempty{#1}{}\@upn{#2}}% 
+\thmnote{\nobreakspace\the\thm@notefont\sffamily\bfseries\color{black}---\nobreakspace#3.}\par\smallskip}
+
+\newif\ififf@isbeamer \iff@isbeamerfalse
+\@ifclassloaded{beamer}{\iff@isbeamertrue}{}
+\ififf@isbeamer
+\else
+% --- Switches Booleanos para as Amarrações (Evita o bug de label '') ---
+\newif\ifhasproblemlabel
+\newif\ifhasdesafiolabel
+\newif\ifhasexerciselabel
+
+% --- Configuração de Numeração Dinâmica baseada em \numeracaoPorSecao ---
+\ifdefstring{\numeracaoPorSecao}{sim}{%
+  \theoremstyle{blacknumbox}
+  \newtheorem{notation}{Notação}[section]
+  \newtheorem{theoremeT}{Teorema}[section]
+  \newtheorem{problem}{Problema}[section]
+  \newtheorem{vocabulary}{Vocabulário}[section]
+  \newtheorem{definitionT}{Definição}[section]
+  \newtheorem{corollaryT}{Corolário}[section]
+  \newtheorem{observationT}{Observação}[section]
+  \newtheorem{proposition}{Proposição}[section]
+  \newtheorem{axiomT}{Axioma}[section]
+  \newtheorem{lemmaT}{Lema}[section]
+  \newtheorem{conjectureT}{Conjectura}[section]
+  
+  \theoremstyle{ocrenumbox}
+  \newtheorem{exerciseT}{Exercício}[section]
+  
+  \theoremstyle{blacknumex}
+  \newtheorem{exampleT}{Exemplo}[section]
+  
+  \theoremstyle{rednum}
+  \newtheorem{respostaT}{Resposta}[section]
+  
+  \newcounter{desafio}[section]
+  \renewcommand{\thedesafio}{\thesection.\arabic{desafio}}
+}{%
+  \theoremstyle{blacknumbox}
+  \newtheorem{notation}{Notação}
+  \newtheorem{theoremeT}{Teorema}
+  \newtheorem{problem}{Problema}
+  \newtheorem{vocabulary}{Vocabulário}
+  \newtheorem{definitionT}{Definição}
+  \newtheorem{corollaryT}{Corolário}
+  \newtheorem{observationT}{Observação}
+  \newtheorem{proposition}{Proposição}
+  \newtheorem{axiomT}{Axioma}
+  \newtheorem{lemmaT}{Lema}
+  \newtheorem{conjectureT}{Conjectura}
+  
+  \theoremstyle{ocrenumbox}
+  \newtheorem{exerciseT}{Exercício}
+  
+  \theoremstyle{blacknumex}
+  \newtheorem{exampleT}{Exemplo}
+  
+  \theoremstyle{rednum}
+  \newtheorem{respostaT}{Resposta}
+  
+  \newcounter{desafio}
+  \renewcommand{\thedesafio}{\arabic{desafio}}
+}
+
+% Inicialização da variável de cor padrão
+\newcommand{\boxbackgroundcolor}{gray!6}
+
+% Variável de estado para controle de cor de fundo (Default: gray!6)
+\newcommand{\corfundo}[1]{\def\boxbackgroundcolor{#1}}
+\corfundo{gray!6} % Inicialização padrão
+
+% --- Definição das Caixas de Fundo (mdframed com nobreak para evitar bad breaks) ---
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{tBox}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=\boxbackgroundcolor,linewidth=0pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{problemBox}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=white,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{problemBoxBorder}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=white,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{exerciseBoxBorder}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=\boxbackgroundcolor,linewidth=0pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{exerciseBoxNoBorder}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=3pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=6pt,innerbottommargin=6pt]{exampleBox}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=3pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=6pt,innerbottommargin=6pt]{defBox}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=yellow!20,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{atencaoBox}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=red!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{importanteBox}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{listaAtBox}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=blue!6,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt]{saibaMaisBox}
+\newmdenv[nobreak=true,skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,leftmargin=0cm,rightmargin=0cm]{resolucaoBox}
+
+% Caixas que podem quebrar de página (Teoremas longos/Demonstrações), com travas de estabilização
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,splittopskip=0pt,splitbottomskip=0pt]{theoBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,splittopskip=0pt,splitbottomskip=0pt]{lemmaBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,splittopskip=0pt,splitbottomskip=0pt]{axiomBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,splittopskip=0pt,splitbottomskip=0pt]{corolBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,splittopskip=0pt,splitbottomskip=0pt]{propBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,splittopskip=0pt,splitbottomskip=0pt]{conjBox}
+\newmdenv[skipabove=8pt,skipbelow=8pt,backgroundcolor=\boxbackgroundcolor,linecolor=black,linewidth=0.8pt,roundcorner=4pt,innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,splittopskip=0pt,splitbottomskip=0pt]{demoBox}
+
+% --- Construção dos Ambientes Envelopados ---
+\newenvironment{atencao}{%
+	\begin{atencaoBox}\noindent\textbf{Atenção}\par\smallskip\ignorespaces
+}{%
+	\end{atencaoBox}%
+}
+
+\newenvironment{importante}{%
+	\begin{importanteBox}\noindent\textbf{Importante}\par\smallskip\ignorespaces
+}{%
+	\end{importanteBox}%
+}
+
+\newenvironment{axioma}[1]{%
+	\begin{axiomBox}\refstepcounter{axiomT}\noindent\textbf{Axioma \theaxiomT\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{axiomBox}%
+}
+
+\newenvironment{lema}[1]{%
+	\begin{lemmaBox}\refstepcounter{lemmaT}\noindent\textbf{Lema \thelemmaT\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{lemmaBox}%
+}
+
+\newenvironment{proposicao}[1]{%
+	\begin{propBox}\refstepcounter{proposition}\noindent\textbf{Proposição \theproposition\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{propBox}%
+}
+
+\newenvironment{conjectura}[1]{%
+	\begin{tBox}\refstepcounter{conjectureT}\noindent\textbf{Conjectura \theconjectureT\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{tBox}%
+}
+
+\newenvironment{definicao}[1]{%
+	\begin{defBox}\refstepcounter{definitionT}\noindent\textbf{Definição \thedefinitionT\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{defBox}%
+}
+
+\newenvironment{listaatividade}[1]{%
+	\begin{listaAtBox}\noindent\textbf{#1}\par\smallskip\ignorespaces
+}{%
+	\end{listaAtBox}%
+}
+
+\newenvironment{listatividades}[1]{%
+	\begin{listaAtBox}\noindent\textbf{#1}\par\smallskip\ignorespaces
+}{%
+	\end{listaAtBox}%
+}
+
+% --- Sistema Union / Cross-Linking de Problemas e Desafios ---
+\gdef\nexproblemlabel{}
+\newcommand{\problemlabellink}[1]{%
+	\gdef\nexproblemlabel{#1}%
+	\global\hasproblemlabeltrue
+	\StrSubstitute{#1}{:}{-}[\@tmpa]%
+	\StrSubstitute{\@tmpa}{.}{-}[\@tmpb]%
+	\gdef\nexproblemsanitized{\@tmpb}%
+}
+
+\gdef\nexdesafiolabel{}
+\newcommand{\desafiolabellink}[1]{%
+	\gdef\nexdesafiolabel{#1}%
+	\global\hasdesafiolabeltrue
+	\StrSubstitute{#1}{:}{-}[\@tmpa]%
+	\StrSubstitute{\@tmpa}{.}{-}[\@tmpb]%
+	\gdef\nexdesafiosanitized{\@tmpb}%
+}
+
+\renewenvironment{problem}[1][]{%
+	\begin{problemBox}\refstepcounter{problem}%
+	\ifhasproblemlabel\phantomsection\label{\nexproblemlabel}\fi%
+	\noindent\textbf{Problema \theproblem\ \ifx\relax#1\relax\else#1\fi}%
+	\ifhasproblemlabel\hfill\hyperref[ans:\nexproblemlabel]{\(\square\)}\global\hasproblemlabelfalse\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\end{problemBox}%
+}
+
+\newenvironment{problemBorder}[1][]{%
+	\begin{problemBoxBorder}\refstepcounter{problem}%
+	\ifhasproblemlabel\phantomsection\label{\nexproblemlabel}\fi%
+	\noindent\textbf{Problema \theproblem\ \ifx\relax#1\relax\else#1\fi}%
+	\ifhasproblemlabel\hfill\hyperref[ans:\nexproblemlabel]{\(\square\)}\global\hasproblemlabelfalse\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\end{problemBoxBorder}%
+}
+
+\newenvironment{desafio}[1][]{%
+	\begin{problemBox}\refstepcounter{desafio}%
+	\ifhasdesafiolabel\phantomsection\label{\nexdesafiolabel}\fi%
+	\noindent\textbf{Desafio \thedesafio\ \ifx\relax#1\relax\else#1\fi}%
+	\ifhasdesafiolabel\hfill\hyperref[ans:\nexdesafiolabel]{\(\square\)}\global\hasdesafiolabelfalse\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\end{problemBox}%
+}
+
+\newenvironment{desafioBorder}[1][]{%
+	\begin{problemBoxBorder}\refstepcounter{desafio}%
+	\ifhasdesafiolabel\phantomsection\label{\nexdesafiolabel}\fi%
+	\noindent\textbf{Desafio \thedesafio\ \ifx\relax#1\relax\else#1\fi}%
+	\ifhasdesafiolabel\hfill\hyperref[ans:\nexdesafiolabel]{\(\square\)}\global\hasdesafiolabelfalse\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\end{problemBoxBorder}%
+}
+
+\newenvironment{example}[1]{%
+	\begin{exampleBox}\refstepcounter{exampleT}\noindent\textbf{Exemplo \theexampleT\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{exampleBox}%
+}
+
+\newenvironment{corollary}[1]{%
+	\begin{corolBox}\refstepcounter{corollaryT}\noindent\textbf{Corolário \thecorollaryT\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{corolBox}%
+}
+
+\newenvironment{teorema}[1]{%
+    \begin{theoBox}\refstepcounter{theoremeT}\noindent\textbf{Teorema \thetheoremeT\ #1}\par\smallskip\ignorespaces
+}{%
+    \end{theoBox}%
+}
+
+\newenvironment{exercise}[1][]{%
+	\begin{exerciseBoxNoBorder}\refstepcounter{exerciseT}%
+	\ifhasexerciselabel\phantomsection\label{\nextexerciselabel}\fi%
+	\noindent\textbf{Exercício \theexerciseT\ \ifx\relax#1\relax\else#1\fi}%
+	\ifhasexerciselabel\hfill\hyperref[ans:\nextexerciselabel]{\(\square\)}\global\hasexerciselabelfalse\fi%
+	\par\smallskip\ignorespaces
+}{%
+	\end{exerciseBoxNoBorder}%
+}
+
+\newenvironment{exerciseBorder}[1][]{%
+	\begin{exerciseBoxBorder}\refstepcounter{exerciseT}%
+	\ifhasexerciselabel\phantomsection\label{\nextexerciselabel}\fi%
+	\noindent\textbf{Exercício \theexerciseT\ \ifx\relax#1\relax\else#1\fi}%
+	\par\smallskip\ignorespaces
+}{%
+	\end{exerciseBoxBorder}%
+}
+
+\newenvironment{corolario}[1]{%
+	\begin{corolBox}\refstepcounter{corollaryT}\noindent\textbf{Corolário \thecorollaryT\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{corolBox}%
+}
+
+\newenvironment{exemplo}[1]{%
+	\begin{exampleBox}\refstepcounter{exampleT}\noindent\textbf{Exemplo \theexampleT\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{exampleBox}%
+}
+
+\newenvironment{observacao}[1]{%
+	\begin{corolBox}\refstepcounter{observationT}\noindent\textbf{Observação \theobservationT\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{corolBox}%
+}
+
+\newenvironment{prova}{%
+	\begin{demoBox}\noindent\textbf{Demonstração}\par\smallskip\ignorespaces
+}{%
+	\end{demoBox}%
+}
+
+\newenvironment{resposta}[1]{%
+	\begin{theoBox}\refstepcounter{respostaT}\noindent\textbf{Resposta {\color{red}\therespostaT}\ #1}\par\smallskip\ignorespaces
+}{%
+	\end{theoBox}%
+}
+
+\gdef\nextexerciselabel{}
+\newcommand{\exerciselabellink}[1]{% 
+	\gdef\nextexerciselabel{#1}%
+	\global\hasexerciselabeltrue
+	\StrSubstitute{#1}{:}{-}[\@tmpa]%
+	\StrSubstitute{\@tmpa}{.}{-}[\@tmpb]%
+	\gdef\nextexercisesanitized{\@tmpb}% 
+}
+
+\newenvironment{respostaTo}[1]{%
+	\begin{tBox}\phantomsection\label{ans:#1}%
+	\noindent\textbf{\color{red}Resposta~{\hyperref[#1]{\ref*{#1}}}}\par\smallskip\ignorespaces
+}{%
+	\end{tBox}%
+}
+
+\newenvironment{saibamais}{%
+	\begin{saibaMaisBox}\noindent\textbf{Saiba mais}\par\smallskip\ignorespaces
+}{%
+	\end{saibaMaisBox}%
+}
+
+\newenvironment{generico}[2]{%
+	\begin{tBox}\noindent\textbf{#1\ #2}\par\smallskip\ignorespaces
+}{%
+	\end{tBox}%
+}
+
+\newenvironment{resolucao}[1]{%
+	\begin{resolucaoBox}\phantomsection\label{res:#1}%
+    \phantomsection\label{ans:#1}% <--- ADICIONADO: Garante que os Desafios/Problemas achem o link!
+	\def\resotype{}%
+	\IfBeginWith{#1}{des:}{\def\resotype{Desafio}}{%
+		\IfBeginWith{#1}{prob:}{\def\resotype{Problema}}{%
+			\IfBeginWith{#1}{ex:}{\def\resotype{Exercício}}{}%
+		}%
+	}%
+	\noindent\begin{center}\textbf{\hyperref[#1]{Resolução\ifx\resotype\@empty\else\ do~\resotype\fi~\ref*{#1}}}\end{center}\par\smallskip\ignorespaces
+}{%
+	\end{resolucaoBox}%
+}
+\fi
+\makeatother
+
+
+% =============================================================================
+% MACROS DE SLIDES E DESTAQUE PEDAGÓGICO (COMPATIBILIDADE CONEPE & TRANSCRIÇÃO)
+% =============================================================================
+\providecolor{iffprimary}{RGB}{30, 130, 60}
+\providecolor{iffred}{RGB}{180, 30, 30}
+\providecommand{\sliderelatedP}[1]{{\color{iffprimary}#1}}
+\providecommand{\sliderelatedR}[1]{{\color{iffred}#1}}
+\providecommand{\slidehl}[1]{{\color{iffprimary}\textbf{#1}}}
+\providecommand{\slidequote}[1]{\textit{“#1”}}

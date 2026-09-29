@@ -1,0 +1,46 @@
+\section{Resultados e Discussão}
+\label{sec:resultados}
+
+Esta seção apresenta os resultados obtidos, acompanhados de suas respectivas ilustrações técnicas, gráficos analíticos, tabelas de dados empíricos e quadros comparativos.
+
+\subsection{Evidências Visuais e Análise Gráfica}
+\label{sec:evidencias-visuais}
+
+A Figura~\ref{fig:amostra_visual} apresenta a resposta visual do protótipo construído durante a fase experimental.
+
+\inserirfigura[width=0.7\textwidth]{exemplo.png}{Inspeção visual da interface gráfica gerada em tempo de execução}{Interface Gráfica}{Elaborado pelo autor (2026)}{fig:amostra_visual}
+
+O comportamento dinâmico de convergência da função de custo ao longo das iterações é sintetizado no Gráfico~\ref{gr:convergencia}.
+
+\inserirgrafico[width=0.75\textwidth]{exemplo.png}{Curva de convergência do algoritmo de otimização estocástica}{Convergência do Algoritmo}{Registros experimentais (2026)}{gr:convergencia}
+
+\subsection{Comparativo Conceitual e Dados Numéricos}
+\label{sec:tabelas-quadros}
+
+Para elucidar a diferença canônica entre dados conceituais e numéricos, o Quadro~\ref{qd:comparativo_sistemas} apresenta uma comparação qualitativa entre abordagens tipográficas.
+
+\inserirquadro{Comparativo qualitativo entre paradigmas de formatação documental}{Comparativo Tipográfico}{qd:comparativo_sistemas}{%
+  \begin{tabular}{|l|p{4.5cm}|p{4.5cm}|}
+    \hline
+    \textbf{Critério} & \textbf{Paradigma WYSIWYG} & \textbf{Paradigma WYSIWYM (IFF)} \\ \hline
+    Separação de conteúdo & Baixa (mistura visual com texto) & Total (código semântico puro) \\ \hline
+    Padronização ABNT & Manual e propensa a falhas & Automática e matematicamente rigorosa \\ \hline
+    Controle de Versão & Complexo em arquivos binários & Transparente com Git e texto plano \\ \hline
+    Automação de Listas & Frágil & Nativa com filtros dinâmicos de ToC \\ \hline
+  \end{tabular}
+}{Os autores (2026)}
+
+Em contrapartida, a Tabela~\ref{tb:metricas_desempenho} ilustra dados puramente quantitativos, aderindo estritamente às normas de apresentação tabular do IBGE (sem linhas verticais).
+
+\inserirtabela{Métricas quantitativas de desempenho e tempo de compilação}{Métricas de Desempenho}{tb:metricas_desempenho}{%
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Módulo de Processamento} & \textbf{Amostras ($N$)} & \textbf{Tempo Médio (ms)} & \textbf{Acurácia (\%)} \\
+    \midrule
+    Pré-processamento & 1\,000 & 14,2 & 99,8 \\
+    Inferência Direta & 1\,000 & 38,7 & 98,4 \\
+    Validação Cruzada & 1\,000 & 102,1 & 98,1 \\
+    Pós-filtragem & 1\,000 & 5,4 & 99,9 \\
+    \bottomrule
+  \end{tabular}
+}{Dados laboratoriais coletados pelo autor (2026)}
