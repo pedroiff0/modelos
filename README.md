@@ -100,6 +100,13 @@ As classes preservam flexibilidade total através de opções configuráveis tan
 
 ---
 
+## Tecnologias
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=flat&logo=latex&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
+![Make](https://img.shields.io/badge/Make-6D00CC?style=flat&logo=gnu&logoColor=white)
+
 ## Autoria e Licença
 
 Desenvolvido por **Pedro Henrique Rocha de Andrade** no âmbito do **Instituto Federal Fluminense (IFFlu)**, Campus Bom Jesus do Itabapoana.
