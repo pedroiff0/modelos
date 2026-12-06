@@ -1,0 +1,29 @@
+% Opções: perfil=profissional|empresarial|academico, capa, cabecalho, rodape,
+% confidencial, versionamento, corlink, frenteVerso, tema, cor (sim/nao).
+\documentclass[perfil=profissional,confidencial=nao]{iffdoc}
+
+\titulo{Documentação do Projeto}
+\projeto{Nome do Projeto}
+\responsavel{Nome do Responsável}
+\revisor{Nome do Revisor}
+\cliente{Cliente (perfil empresarial)}
+\versao{1.0}
+\statusdoc{Rascunho}
+\classificacao{Interno}
+\datadoc{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\input{capitulos/visao-geral}
+\input{capitulos/arquitetura}
+\input{capitulos/estrutura}
+\input{capitulos/contribuicao}
+\input{capitulos/seguranca}
+\input{capitulos/testes}
+\input{capitulos/deploy}
+\input{capitulos/historico}
+\input{capitulos/roadmap}
+\input{capitulos/licenca}
+\end{document}

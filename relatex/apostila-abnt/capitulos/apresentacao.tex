@@ -1,0 +1,37 @@
+\section{COMO LER OS EXEMPLOS DA ABNT}
+
+A partir deste capítulo cada capítulo traz uma norma da ABNT em exemplos prontos para copiar: a entrada BibTeX, o comando de citação e o resultado impresso.
+
+\subsection{Como ler cada exemplo}
+
+Todo exemplo segue o mesmo desenho: o título descritivo e o item da norma ficam no topo; depois vêm a \textbf{entrada BibTeX} (a que você copia para o seu \texttt{.bib}), a \textbf{citação no texto} (\verb|\cite| e \verb|\citeonline|) e a \textbf{referência} como a norma pede. A lista completa, gerada pelo estilo \texttt{abntex2-alf}, está em \emph{Referências}, ao final.
+
+Cada exemplo existe em duas versões quando a norma as traz: \textbf{elementos essenciais} (o mínimo para identificar o documento) e \textbf{elementos complementares} (acrescentam páginas, ISBN, notas etc.). As chaves das entradas dizem isso: \texttt{monografia-no-todo-ess-01}, \texttt{monografia-no-todo-comp-01}.
+
+\begin{dica}
+Copie a entrada BibTeX para o seu \texttt{.bib}, troque os dados e mantenha o tipo (\verb|@book|, \verb|@article|...) e os campos: é isso que o estilo usa para montar a referência.
+\end{dica}
+
+\subsection{Convenções do estilo}
+
+\begin{itemize}
+  \item Na lista de referências o sobrenome sai em MAIÚSCULAS; no texto, \verb|\cite| e \verb|\citeonline| usam Pascal case (por exemplo, \textit{Instituto Nacional do Câncer, 2011}).
+  \item Autor pessoal: \texttt{Sobrenome, Prenome}. Sobrenome composto hispânico entre chaves: \verb|{Sahelices González}, Paulino|. \textit{Filho}, \textit{Neto}, \textit{Sobrinho} e \textit{Júnior} acompanham o sobrenome anterior.
+  \item Autor institucional: \verb|author = {BRASIL}|. Sem autor, a entrada começa pelo título (a primeira palavra sai em maiúsculas).
+  \item Palavras do título com maiúscula própria (nomes, siglas) vão entre chaves: \verb|{Tucujús}|.
+  \item Local ou editora desconhecidos: omita \texttt{address} ou \texttt{publisher} e o estilo imprime \textit{[S. l.]} e \textit{[s. n.]}.
+  \item \verb|urlaccessdate = {2017-09-21}| vira \textit{Acessado em: 21 de setembro de 2017}; as URLs saem sem \verb|<>|.
+  \item Mais de quatro autores saem abreviados com \textit{et al.} (opção das classes IFF; a norma admite listar todos).
+\end{itemize}
+
+\subsection{Tipos e campos além do BibTeX padrão}
+
+O estilo acrescenta os tipos \verb|@periodical|, \verb|@legislation|, \verb|@jurisprudence|, \verb|@audiovisual| e \verb|@patent|, e os campos \texttt{furtherresp}, \texttt{paralleltitle}, \texttt{bookauthor}, \texttt{bookresp}, \texttt{booknote}, \texttt{inlabel}, \texttt{legtype}, \texttt{legsummary}, \texttt{legnote}, \texttt{court}, \texttt{journalsubtitle}, \texttt{applicant}, \texttt{attorney}, \texttt{holder}, \texttt{filed}, \texttt{granted}, \texttt{ipc}, \texttt{doi} e \texttt{urlaccessdate}. Os acentos vão em notação \TeX{} (\verb|{\~a}|) porque o \texttt{bibtex8} não lê UTF-8.
+
+\begin{cuidado}
+Uma citação com chave inexistente aparece como \textbf{?} no PDF e gera aviso no log. Confira a grafia da chave e rode o BibTeX de novo.
+\end{cuidado}
+
+\subsection{Como esta apostila é gerada}
+
+Os exemplos vêm da transcrição da norma (\texttt{scripts/nbr6023} no repositório do ReLaTeX). Um verificador compila todas as entradas e compara cada referência com o texto da norma; os 286 exemplos conferem.

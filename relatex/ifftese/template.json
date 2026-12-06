@@ -1,0 +1,8 @@
+{
+  "label": "Tese / TCC",
+  "labelEn": "Thesis",
+  "category": "institucional",
+  "order": 1,
+  "description": "Trabalho de conclusão de curso, dissertação ou tese (classe ifftese, ABNT).",
+  "descriptionEn": "Undergraduate thesis, dissertation or doctoral thesis (ifftese class, ABNT)."
+}

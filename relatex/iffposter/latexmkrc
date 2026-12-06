@@ -1,0 +1,4 @@
+# O estilo bibliográfico abntex2-alf.bst contém caracteres não-ASCII que o
+# `bibtex` padrão (7-bit) não processa corretamente, causando erros do tipo
+# "128 isn't valid ASCII" e "Repeated entry". O `bibtex8` (8-bit) resolve.
+$bibtex = "bibtex8 %O %S";

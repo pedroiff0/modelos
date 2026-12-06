@@ -1,0 +1,24 @@
+% Resumo de estudo (classe resumoestudo, sobre estudo.sty). Sem regras da ABNT.
+% Opções da classe: gabaritofim (padrão) | gabaritojunto | gabaritooculto ; semsumario ; 10pt | 11pt | 12pt
+% Ambientes: definicao, formula, dica, pegadinha, resumo, exemplo (+ \resolucao, \resposta),
+% formulario[colunas] (com \item[Nome]), questao + gabarito (+ \imprimirgabarito),
+% lstlisting[language=...], ondas{bits} com \onda{rótulo}{níveis por bit}{níveis}.
+\documentclass[gabaritofim]{resumoestudo}
+
+\titulo{Resumo de estudo}
+\subtitulo{Assunto ou capítulos cobertos}
+\disciplina{Disciplina}
+\professor{Prof. Nome}
+\periodo{6º período}
+\data{Prova de DD/MM/AAAA}
+\autor{Nome do aluno}
+\origem{Material de estudo gerado com apoio de IA a partir das aulas e do livro-texto.}
+
+\begin{document}
+\cabecalhoestudo
+
+\input{secoes/01-conteudo}
+\input{secoes/02-exercicios}
+
+\imprimirgabarito
+\end{document}

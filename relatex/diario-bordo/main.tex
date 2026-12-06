@@ -1,0 +1,45 @@
+% Diário de Bordo (classe diariobordo embutida no sistema). Livre das regras da ABNT.
+% Opções da classe (compatíveis com ifftese):
+%   Papel ........... a4 (padrão) | b5 | a5
+%   Frente e verso .. oneside (padrão) | twoside | frenteVerso=sim|nao
+%   Cabeçalho ....... cabecalho=sim (padrão) | nao  (ou header | noheader)
+%   Rodapé .......... rodape=sim (padrão) | nao     (ou footer | nofooter)
+%   Sumário ......... sumario=sim (padrão) | nao    (ou sumario | nosumario)
+%   Tema ............ tema=roxo (padrão) | verde | azul | escuro
+%   IA .............. ocultarparagrafoia (oculta marcações de iaparagrafo)
+%   Espaçamento ..... compacto | 10pt | 11pt (padrão) | 12pt
+\documentclass[
+  a4,
+  tema=roxo,
+  frenteVerso=nao,
+  cabecalho=sim,
+  rodape=sim,
+  sumario=sim
+]{diariobordo}
+
+% Descomente para ocultar o marcador visual de parágrafos gerados por IA:
+% \iaparagrafoocultar
+
+\titulo{Projeto de Pesquisa / Desenvolvimento}
+\subtitulo{Diário de bordo, entregas, reuniões e decisões técnicas}
+
+% Integrantes com ORCID nativo e afiliação numerada (ordem de artigo):
+\integrante[0000-0000-0000-0000]{Pedro Henrique Rocha de Andrade$^1$}
+\instituto[1]{Instituto Federal Fluminense (IFF)}
+
+% Orientadores separados:
+\orientador{Prof. Orientador$^1$}
+
+\periodo{2026.2}
+\datainicio{01/03/2026}
+\datafim{\today}
+\repositorio{github.com/usuario/projeto}
+
+\begin{document}
+\cabecalhodiario
+
+\input{secoes/01-visao-geral}
+\input{secoes/02-registros}
+\input{secoes/03-changelog}
+
+\end{document}

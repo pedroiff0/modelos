@@ -1,0 +1,22 @@
+% Folha de fórmulas em A4 paisagem (classe formulario, sobre forms.sty).
+%   \documentclass[detalhado]{formulario}  caixas com descrição, exemplos e deduções (5 colunas)
+%   \documentclass[compacto]{formulario}   uma página, só título e fórmula (6 colunas)
+% Macros: \formulabox[cor][título]{fórmula}{descrição}, \subformulabox, \calcbox, \constbox,
+% ambiente deducao com \deducaostep; \detalhe{...} só aparece no modo detalhado.
+\documentclass[compacto]{formulario}
+\usepackage{iaparagrafo}
+% O quadro do iaparagrafo não quebra entre colunas; em formulário o aviso de IA
+% vai como primeira linha do conteúdo, e não no quadro lateral.
+\iaparagrafoocultar
+
+\begin{document}
+
+\noindent{\large\bfseries Formulário}\hfill{\small Disciplina \textbullet{} Referência}
+\par\medskip
+
+\begin{multicols*}{\colunasformulario}
+\raggedcolumns
+% CONTEUDO-FORMULARIO
+\end{multicols*}
+
+\end{document}

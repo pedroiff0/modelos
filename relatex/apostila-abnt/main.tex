@@ -1,0 +1,141 @@
+% =============================================================================
+% Template: Apostila ABNT para LaTeX (ifftese.cls)
+% Instituição: Instituto Federal Fluminense
+% =============================================================================
+
+\documentclass[
+  tcc,
+  % --- Opções (sim | nao). Valem sobre o metadados.sty; apague a linha para usar o padrão dele ---
+  sumarioescada=nao,      % sumário em escada (indentação hierárquica)
+  numeracaoPorSecao=nao,  % figuras/tabelas numeradas por seção (2.1, 2.2...)
+  cabecalho=sim,          % cabeçalho das páginas
+  rodape=sim,             % rodapé das páginas
+  corlink=sim,            % links e citações coloridos
+  legendacurta=nao,       % legenda curta nas listas de figuras/tabelas
+  capaiff=sim,            % capa padrão do IFF
+  figuracaminho=img,      % pasta das imagens
+  frenteVerso=sim         % impressão frente e verso
+]{ifftese}
+\usepackage{iaparagrafo}
+\usepackage{macros}
+\usepackage{apostila}
+
+% =============================================================================
+% METADADOS DO TRABALHO ACADÊMICO
+% =============================================================================
+% Imagens: pasta img/ (veja img/LEIAME.md). Código-fonte de exemplo: pasta codes/.
+
+% --- Informações do Estudante ---
+\aluno{Pedro Henrique Rocha de Andrade}
+\abreviaturanome{P.H.R.A.}
+\abreviaturanomecompleto{Pedro Henrique Rocha de Andrade}
+\email{pedroiff0@gmail.com}
+
+% --- Informações Institucionais ---
+\instituicao{Instituto Federal de Ciência, Tecnologia e Educação Fluminense}
+\shortinstituicao{Instituto Federal Fluminense}
+\siglainstituicao{IFF}
+\campus{\textit{Campus} Bom Jesus do Itabapoana}
+\local{Bom Jesus do Itabapoana}
+\estado{RJ}
+\estadocompleto{Rio de Janeiro}
+\curso{Curso de LaTeX e Escrita Acadêmica}
+\areaconcentracao{Escrita Acadêmica}
+\ano{2026}
+
+% --- Título e Subtítulo ---
+\titulo{Apostila ABNT para LaTeX}
+\subtitulo{Referências, citações e trabalhos acadêmicos no ReLaTeX}
+\tituloingles{ABNT Handbook for LaTeX}
+\subtituloingles{References, citations and academic papers in ReLaTeX}
+\shortitulo{Apostila ABNT para LaTeX}
+\shortitle{ABNT Handbook for LaTeX}
+
+% --- Natureza do trabalho (folha de rosto) ---
+\naturezatrabalho{%
+Material didático do Curso de \LaTeX{} e Escrita Acadêmica do Instituto Federal de Ciência, Tecnologia e Educação Fluminense, \textit{Campus} Bom Jesus do Itabapoana, para apoiar a elaboração de trabalhos acadêmicos conforme as normas da ABNT.
+}
+
+% --- Resumo e Palavras-chave ---
+\resumotexto{%
+Esta apostila é o material de aula do curso de \LaTeX{} e Escrita Acadêmica do Instituto Federal Fluminense, \textit{Campus} Bom Jesus do Itabapoana, e ensina a escrever trabalhos acadêmicos segundo as normas da ABNT no ReLaTeX. O primeiro capítulo trata da ABNT NBR 6023:2025 (referências): são 286 exemplos, organizados por tipo de documento, em que cada um mostra a entrada BibTeX para copiar, os comandos de citação no texto (\texttt{\textbackslash cite} e \texttt{\textbackslash citeonline}) e a referência impressa pelo estilo \texttt{abntex2-alf}. O estilo foi verificado automaticamente contra o texto da norma: todas as referências geradas coincidem com os modelos publicados. Também se explicam as convenções adotadas, como o sobrenome em maiúsculas na lista e a citação em caixa alta e baixa no texto, e os tipos e campos acrescentados ao BibTeX. As demais normas (citações, trabalhos acadêmicos, numeração das seções, sumário, resumo, projeto de pesquisa e artigo) entram nos próximos capítulos, com o mesmo formato.
+}
+
+\palavraschave{ABNT, NBR 6023, referências, BibTeX, LaTeX, ReLaTeX}
+
+% Keywords for English abstract
+\keywords{ABNT, NBR 6023, references, BibTeX, LaTeX, ReLaTeX}
+
+% --- Abstract (inglês) ---
+\abstracttexto{%
+This handbook is the class material for the \LaTeX{} and Academic Writing course at the Instituto Federal Fluminense, Bom Jesus do Itabapoana campus, and teaches how to write academic papers following the Brazilian ABNT standards in ReLaTeX. The first chapter covers ABNT NBR 6023:2025 (references): 286 examples, organized by document type, each showing the BibTeX entry to copy, the in-text citation commands (\texttt{\textbackslash cite} and \texttt{\textbackslash citeonline}) and the reference typeset by the \texttt{abntex2-alf} style. The style was checked automatically against the text of the standard, and every generated reference matches the published models. The handbook also explains the adopted conventions, such as upper-case surnames in the list and title-case citations in the text, and the entry types and fields added to BibTeX. The remaining standards (citations, academic papers, section numbering, table of contents, abstracts, research projects and journal articles) will follow in later chapters, in the same format.
+}
+
+% --- Elementos opcionais (preencha só os que quiser; vazio = não aparece) ---
+% Dedicatória, agradecimentos e epígrafe: escreva o texto entre as chaves.
+\dedicatoriatexto{}
+\agradecimentostexto{}
+\epigrafetexto{}
+\epigrafeautor{}
+% Errata: uma linha por correção, no formato  folha & linha & onde se lê & leia-se \\ \hline
+\erratatexto{}
+
+% --- Orientação Acadêmica ---
+\orientador{}
+\abreviaturaorientador{}
+\siglainstituicaoorientador{IFF}
+
+% Coorientador (opcional)
+\coorientador{}
+\siglainstituicaocoorientador{}
+
+% --- Banca Examinadora (opcional) ---
+\membrobancaum{}
+\siglainstituicaomembroum{}
+
+\membrobancadois{}
+\siglainstituicaomembrodois{}
+
+\dataaprovacao{\today}
+
+% --- Ficha Catalográfica ---
+\tccBiblioteca{Biblioteca Anton Dakitsch}
+\tccBib{CIP -- Catalogação na Publicação}
+\tccCodigo{IFF.XXX}
+\tccSistema{Elaborada pelo Sistema de Geração Automática de Ficha Catalográfica}
+
+% =============================================================================
+% DOCUMENTO
+% =============================================================================
+
+\begin{document}
+
+\preTextuais{%
+  ficha=nao,            % ficha catalográfica (verso da folha de rosto)
+  errata=nao,          % só se o trabalho já foi impresso e tem erro a corrigir
+  banca=nao,            % folha de aprovação (banca examinadora)
+  dedicatoria=nao,
+  agradecimentos=nao,
+  epigrafe=nao,
+  resumo=sim,
+  abstract=sim,
+  listas=nao,          % figuras, tabelas, quadros, siglas... só imprimem se houver itens
+  sumario=sim
+}
+
+\input{capitulos/introducao}
+\input{capitulos/apresentacao}
+\input{capitulos/nbr6023/modelos}
+\input{capitulos/nbr6023/elementos}
+\input{capitulos/nbr6023/ordenacao}
+\input{capitulos/proximas-normas}
+
+\posTextuais{%
+  referencias={bib/07-01-monografia-no-todo,bib/07-02-monografia-no-todo-em-meio-eletronico,bib/07-03-parte-de-monografia,bib/07-04-parte-de-monografia-em-meio-eletronico,bib/07-05-correspondencia,bib/07-06-correspondencia-disponivel-em-meio-eletronic,bib/07-07-publicacao-periodica,bib/07-08-evento,bib/07-09-patente,bib/07-10-patente-em-meio-eletronico,bib/07-11-documento-juridico,bib/07-12-documentos-civis-e-de-cartorios,bib/07-13-documento-audiovisual,bib/07-14-partitura,bib/07-15-documento-iconografico,bib/07-16-documento-iconografico-em-meio-eletronico,bib/07-17-documento-cartografico,bib/07-18-documento-cartografico-em-meio-eletronico,bib/07-19-documento-tridimensional,bib/07-20-documento-de-acesso-exclusivo-em-meio-eletro,bib/08-01-indicacao-de-responsabilidade,bib/08-02-titulo-e-subtitulo,bib/08-03-edicao,bib/08-04-local,bib/08-05-editora,bib/08-06-data,bib/08-07-descricao-fisica,bib/08-08-ilustracoes,bib/08-09-dimensoes,bib/08-10-series-e-colecoes,bib/08-11-notas,bib/09-01-sistema-alfabetico},
+  glossario=nao,
+  apendices=nao,
+  anexos=nao,
+  indice=nao
+}
+
+\end{document}

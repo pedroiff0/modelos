@@ -1,0 +1,8 @@
+{
+  "label": "Modelagem de sistema (ASOO)",
+  "labelEn": "System modeling (OO analysis)",
+  "category": "ensino",
+  "order": 4,
+  "description": "Documentação de modelagem de sistema: negócio, legado, casos de uso, diagramas UML em TikZ, decisões e validação (classe iffdoc).",
+  "descriptionEn": "System modeling documentation: business, legacy, use cases, TikZ UML diagrams, decisions and validation (iffdoc class)."
+}

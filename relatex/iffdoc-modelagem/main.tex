@@ -1,0 +1,28 @@
+% Modelagem de sistema com a classe iffdoc (visual do diário de bordo, bordas de 1,5 cm).
+% Diagramas: pacote iff-doc-uml (casos de uso, atividades e estados em TikZ).
+\documentclass[perfil=profissional,confidencial=nao]{iffdoc}
+
+\titulo{Modelagem do Sistema}
+\projeto{Nome do Sistema}
+\responsavel{Nome do Responsável}
+\revisor{Nome do Revisor}
+\cliente{Cliente}
+\versao{0.1}
+\statusdoc{Rascunho}
+\classificacao{Interno}
+\datadoc{\hojebr}
+
+\begin{document}
+\maketitle
+
+\input{capitulos/visao-geral}
+\input{capitulos/negocio}
+\input{capitulos/legado}
+\input{capitulos/casos-de-uso}
+\input{capitulos/diagramas}
+\input{capitulos/novo}
+\input{capitulos/decisoes}
+\input{capitulos/validacao}
+\input{capitulos/glossario}
+\input{capitulos/historico}
+\end{document}

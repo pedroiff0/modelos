@@ -1,0 +1,21 @@
+{
+  "label": "Resumo HPC (ESD)",
+  "labelEn": "HPC abstract (ESD)",
+  "category": "evento",
+  "order": 12,
+  "description": "Resumo no modelo HPC, usado na ESD 2026.",
+  "descriptionEn": "HPC-style abstract, used at ESD 2026.",
+  "fields": [
+    {
+      "macro": "title",
+      "label": "Título do trabalho",
+      "labelEn": "Work title",
+      "targets": [
+        [
+          "title",
+          0
+        ]
+      ]
+    }
+  ]
+}

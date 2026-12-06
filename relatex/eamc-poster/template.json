@@ -1,0 +1,24 @@
+{
+  "label": "Pôster EAMC",
+  "labelEn": "EAMC poster",
+  "category": "evento",
+  "order": 10,
+  "description": "Pôster do Encontro Acadêmico de Modelagem Computacional (LNCC), tema Gemini.",
+  "descriptionEn": "Poster for the EAMC meeting (LNCC), Gemini theme.",
+  "fields": [
+    {
+      "macro": "titulo",
+      "label": "Título do pôster",
+      "labelEn": "Poster title",
+      "literal": "\\selectfont Your title here}",
+      "replace": "\\selectfont $VALUE}"
+    },
+    {
+      "macro": "autores",
+      "label": "Autores",
+      "labelEn": "Authors",
+      "literal": "\\selectfont First author$^{1}$ \\quad Second author $^{2}$ \\quad Third author$^{2}$}",
+      "replace": "\\selectfont $VALUE}"
+    }
+  ]
+}

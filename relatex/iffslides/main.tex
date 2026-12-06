@@ -1,0 +1,246 @@
+% =============================================================================
+% Template: Apresentação em Slides (iffslides.cls)
+% Instituição: Instituto Federal Fluminense
+% Padrão CONEPE 2026
+% =============================================================================
+
+% Opções disponíveis da classe (descomente/ajuste dentro do \documentclass):
+%   Proporção ....... aspectratio=169 | 1610 | 43 | 54 | 141 | 149 | 32
+%   Modo ............ rascunho (padrão; marca RASCUNHO e mostra \dado/\nota) | entrega (limpo)
+%   Tema ............ claro | escuro
+%   Idioma .......... portuguese (padrão) | english
+%   Layout .......... noheader (sem cabeçalho) · nofooter (sem rodapé)
+%   Transição ....... transicao=fade (padrão) | dissolve | wipe | split | blinds | box | glitter | nenhuma
+%   Duração ......... duracao=0.4 (segundos)
+%   Listas .......... elementos=estatico (padrão) | progressivo (item a item)
+%   Handout ......... handout (uma página por slide, sem overlays)
+%   Estilo .......... estilo=mostra
+\documentclass[aspectratio=169]{iffslides}
+\usepackage{iaparagrafo}
+
+% =============================================================================
+% METADADOS DA APRESENTAÇÃO
+% =============================================================================
+
+\title{Título da Apresentação}
+\subtitle{Subtítulo ou Tema Específico}
+\author{Nome do Apresentador}
+\institute{Instituto Federal Fluminense \\ Campus Bom Jesus do Itabapoana}
+\date{\today}
+
+% Email do autor (opcional)
+\email{autor@iff.edu.br}
+
+% Link do projeto (opcional)
+\linkprojeto{https://www.iff.edu.br}
+
+% Imagem de cabeçalho (opcional)
+% Descomente e forneça um caminho válido:
+% \banner{path/to/your/banner.png}
+
+% =============================================================================
+% DOCUMENTO
+% =============================================================================
+
+\begin{document}
+
+% --- Slide de Capa ---
+\framecapa
+
+% --- Slide de Sumário ---
+\begin{frame}
+  \frametitle{Sumário}
+  \tableofcontents
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 1
+% =============================================================================
+
+\section{Seção 1: Introdução}
+
+\begin{frame}
+  \frametitle{Introdução}
+  \framesubtitle{Contexto e Motivação}
+
+  \begin{itemize}
+    \item \slidehl{Ponto Principal 1}: Descrição do primeiro ponto importante
+    \item \slidehl{Ponto Principal 2}: Descrição do segundo ponto importante
+    \item \slidehl{Ponto Principal 3}: Descrição do terceiro ponto importante
+  \end{itemize}
+
+  \vspace{1em}
+
+  \begin{center}
+    \textit{\slidequote{Uma citação importante que reforça a mensagem}}
+  \end{center}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Objetivos}
+
+  \begin{block}{Objetivo Geral}
+    Descrever de forma clara e concisa o objetivo geral da pesquisa ou apresentação.
+  \end{block}
+
+  \vspace{1em}
+
+  \begin{exampleblock}{Objetivos Específicos}
+    \begin{enumerate}
+      \item Primeiro objetivo específico
+      \item Segundo objetivo específico
+      \item Terceiro objetivo específico
+    \end{enumerate}
+  \end{exampleblock}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 2
+% =============================================================================
+
+\section{Seção 2: Desenvolvimento}
+
+\begin{frame}
+  \frametitle{Conceitos Fundamentais}
+
+  \begin{block}{Conceito 1}
+    Explicar o primeiro conceito fundamental com exemplos práticos.
+  \end{block}
+
+  \vspace{0.5em}
+
+  \begin{block}{Conceito 2}
+    Explicar o segundo conceito fundamental e sua relação com o tema principal.
+  \end{block}
+
+  \vspace{0.5em}
+
+  \begin{alertblock}{Conceito Crítico}
+    Destacar um conceito importante que merece atenção especial.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Metodologia}
+
+  \begin{enumerate}
+    \item \slidehl{Abordagem}: Descrever a abordagem adotada
+    \item \slidehl{Ferramentas}: Listar ferramentas e tecnologias utilizadas
+    \item \slidehl{Procedimentos}: Detalhar os procedimentos seguidos
+    \item \slidehl{Validação}: Explicar como os resultados foram validados
+  \end{enumerate}
+
+  \vspace{1em}
+
+  \begin{center}
+    \sliderelatedP{Aspecto positivo: resultado esperado}
+  \end{center}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 3
+% =============================================================================
+
+\section{Seção 3: Resultados}
+
+\begin{frame}
+  \frametitle{Resultados Principais}
+
+  \begin{columns}
+    \column{0.5\textwidth}
+    \begin{itemize}
+      \item \slidehl{Resultado 1}: Descrição do primeiro resultado
+      \item \slidehl{Resultado 2}: Descrição do segundo resultado
+      \item \slidehl{Resultado 3}: Descrição do terceiro resultado
+    \end{itemize}
+
+    \column{0.5\textwidth}
+    \begin{center}
+      \textbf{Impacto:}\\
+      Os resultados demonstram a eficácia da abordagem proposta e contribuem
+      significativamente para o avanço da área.
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Análise de Dados}
+
+  \begin{columns}
+    \column{0.6\textwidth}
+    \small
+    \begin{itemize}
+      \item Métrica 1: 95\% de eficiência
+      \item Métrica 2: Redução de 40\% em tempo
+      \item Métrica 3: Melhoria de 60\% em qualidade
+    \end{itemize}
+
+    \column{0.4\textwidth}
+    \begin{center}
+      \sliderelatedP{Resultado Positivo}\\
+      \small Superou as expectativas iniciais
+    \end{center}
+  \end{columns}
+
+  \vspace{1em}
+
+  \begin{center}
+    {\textcolor{iffred}{Nota Importante}: Validação estatística confirma significância}
+  \end{center}
+\end{frame}
+
+% =============================================================================
+% SEÇÃO 4
+% =============================================================================
+
+\section{Seção 4: Conclusões}
+
+\begin{frame}
+  \frametitle{Conclusões}
+
+  \begin{itemize}
+    \item \slidehl{Achado 1}: Síntese da primeira conclusão importante
+    \item \slidehl{Achado 2}: Síntese da segunda conclusão importante
+    \item \slidehl{Achado 3}: Síntese da terceira conclusão importante
+  \end{itemize}
+
+  \vspace{1.5em}
+
+  \begin{exampleblock}{Contribuições}
+    Este trabalho contribui para o campo ao demonstrar uma nova abordagem
+    viável e eficaz que pode ser aplicada em contextos similares.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Trabalhos Futuros}
+
+  \begin{block}{Próximos Passos}
+    \begin{itemize}
+      \item Expandir a pesquisa para incluir mais casos de uso
+      \item Validar resultados em ambientes produtivos
+      \item Integrar feedback de pesquisadores da comunidade
+    \end{itemize}
+  \end{block}
+
+  \vspace{1em}
+
+  \begin{center}
+    \slidehl{Oportunidades de colaboração e parcerias são bem-vindas!}
+  \end{center}
+\end{frame}
+
+% --- Slide de Encerramento ---
+% \frameencerramento[fundo]{email}{link}{qrcode} — o primeiro argumento (fundo)
+% é OPCIONAL e usa colchetes [ ], não chaves { }; se omitido, usa o fundo
+% padrão da classe. Os 3 seguintes são obrigatórios (email, link, caminho do
+% QR code) — deixe {} no 3º para gerar automaticamente o QR em estilo astronomia
+% a partir do link (ou passe o caminho de uma imagem de QR própria).
+% Nota: Substitua os valores abaixo pelos seus reais:
+% - images/qrcode.png: código QR (opcional, {} = sem QR code)
+\frameencerramento
+  {autor@iff.edu.br}
+  {https://www.iff.edu.br}
+  {}   % {} = o QR em estilo astronomia é gerado automaticamente da URL acima (iffqr)
+
+\end{document}

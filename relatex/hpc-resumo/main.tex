@@ -1,0 +1,33 @@
+%% Resumo para eventos de HPC (ex.: Escola Supercomputador Santos Dumont - ESD).
+%% Todo o layout (fonte, espacamentos, cabecalho, regua, bibliografia) vive em hpc-class.cls.
+\documentclass{hpc-class}
+
+\title{Título do trabalho}
+\shorttitle{Título curto para o cabeçalho}
+
+\author[1]{Nome do Autor}
+\affil[1]{Instituição, cidade, país}
+
+\firstauthor{Sobrenome}
+\contactauthor{Nome do Autor}
+\email{autor@exemplo.br}
+
+\eventheader{Nome do evento}{Local e datas do evento}
+
+\begin{document}
+
+% Resumo estruturado: os rotulos nao aparecem no PDF, so a ordem importa.
+\begin{resumo}
+\contexto{Contexto e lacuna que motiva o trabalho.}
+\objetivos{Objetivo (pergunta ou hipótese) do trabalho.}
+\metodos{Dados, algoritmos e infraestrutura de HPC usados.}
+\resultados{O que foi efetivamente obtido, com números.}
+\conclusoes{Conclusão ou resultado preliminar e o que é trabalho futuro.}
+\end{resumo}
+\keywords{palavra um, palavra dois, palavra três}
+
+\maketitle
+
+\insertbibliography{hpc-ref}
+
+\end{document}

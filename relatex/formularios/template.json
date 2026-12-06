@@ -1,0 +1,24 @@
+{
+  "label": "Formulário (folha de fórmulas)",
+  "labelEn": "Formula sheet",
+  "category": "ensino",
+  "order": 21,
+  "description": "Folha de fórmulas em A4 paisagem, compacta ou detalhada, com caixas e deduções.",
+  "descriptionEn": "Landscape A4 formula sheet, compact or detailed, with boxes and derivations.",
+  "fields": [
+    {
+      "macro": "titulo",
+      "label": "Título",
+      "labelEn": "Title",
+      "literal": "{\\large\\bfseries Formulário}",
+      "replace": "{\\large\\bfseries $VALUE}"
+    },
+    {
+      "macro": "disciplina",
+      "label": "Disciplina e referência",
+      "labelEn": "Course and reference",
+      "literal": "{\\small Disciplina \\textbullet{} Referência}",
+      "replace": "{\\small $VALUE}"
+    }
+  ]
+}

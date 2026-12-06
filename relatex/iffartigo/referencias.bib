@@ -1,0 +1,12 @@
+% IMPORTANTE: este projeto compila a bibliografia com bibtex8 (ver latexmkrc),
+% que usa uma tabela de caracteres Latin-1 de byte único — NÃO entende acentos
+% em UTF-8 multibyte digitados direto (ex: "recomendação" quebra a compilação
+% com "Invalid UTF-8 byte sequence"). Escreva acentos como macros TeX:
+%   ã -> \~a   á -> \'a   â -> \^a   ç -> \c{c}   õ -> \~o   é -> \'e
+% Exemplo: title = {Sistema de recomenda\c{c}\~ao de acervo}
+@book{Knuth1984,
+  author = {Knuth, Donald E.},
+  title = {The TeXbook},
+  publisher = {Addison-Wesley},
+  year = {1984}
+}

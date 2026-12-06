@@ -1,0 +1,8 @@
+{
+  "label": "Slides",
+  "labelEn": "Slides",
+  "category": "institucional",
+  "order": 5,
+  "description": "Apresentação de slides em Beamer (classe iffslides).",
+  "descriptionEn": "Beamer slide presentation (iffslides class)."
+}

@@ -1,0 +1,120 @@
+% =============================================================================
+% Template: Pôster Científico (iffposter.cls)
+% Instituição: Instituto Federal Fluminense
+% =============================================================================
+
+% Opções disponíveis da classe (descomente/ajuste dentro do \documentclass):
+%   Tamanho ......... (padrão 70x100 cm) | maior = 90x120 cm
+%   Demais opções são repassadas à classe extarticle
+\documentclass{iffposter}
+\usepackage{iaparagrafo}
+
+% =============================================================================
+% CONFIGURAÇÕES DO PÔSTER
+% =============================================================================
+
+% Título, Autor e Instituição
+\title{Título do Pôster Científico}
+\author{Nome do Autor}
+\institute{Instituto Federal Fluminense \\ Campus Bom Jesus do Itabapoana}
+
+% Definir imagem de cabeçalho (opcional)
+% \setheader{images/header.png}
+
+% Definir cores personalizadas (opcional)
+% \setBgColor{white}
+% \setTextColor{black}
+% \setSectionBoxColor{PosterGreen}
+% \setSectionTextColor{white}
+
+% Adicionar logos nos cantos (opcional)
+% \lefttoplogo[0.15]{path/to/logo1.png}
+% \righttoplogo[0.15]{path/to/logo2.png}
+% \leftbottomlogo[0.12]{path/to/logo3.png}
+% \rightbottomlogo[0.12]{path/to/logo4.png}
+
+% =============================================================================
+% DOCUMENTO DO PÔSTER
+% =============================================================================
+
+\begin{document}
+
+\maketitle
+
+% Usar multicols para layout em colunas (padrão para pôsteres)
+\begin{multicols}{2}
+
+\section*{Introdução}
+
+O pôster científico é um formato de comunicação visual que combina texto, imagens
+e gráficos para apresentar resultados de pesquisa de forma clara e atraente.
+Este template fornece uma estrutura básica para criar um pôster profissional.
+
+\section*{Objetivos}
+
+\begin{itemize}
+  \item Objetivo 1: Descrever o primeiro objetivo da pesquisa
+  \item Objetivo 2: Descrever o segundo objetivo da pesquisa
+  \item Objetivo 3: Descrever o terceiro objetivo da pesquisa
+\end{itemize}
+
+\section*{Metodologia}
+
+A metodologia descreve os procedimentos, técnicas e ferramentas utilizadas na
+pesquisa. Deve ser clara e permitir que outros pesquisadores repliquem o estudo
+se necessário.
+
+\section*{Resultados}
+
+\begin{itemize}
+  \item Resultado 1: Primeiro resultado importante da pesquisa
+  \item Resultado 2: Segundo resultado que contribui para as conclusões
+  \item Resultado 3: Terceiro resultado com implicações práticas
+\end{itemize}
+
+% Inserir imagem/figura (opcional)
+% \inserirfigura[0.8\columnwidth]{figura.png}
+%   {Legenda longa descrevendo a figura e seu contexto}
+%   {Legenda}
+%   {Fonte: Autor, 2026}
+%   {fig:exemplo}
+
+% Inserir tabela (opcional)
+% \inserirtabela
+%   {Legenda da Tabela}
+%   {Legenda Curta}
+%   {Fonte: Autor, 2026}
+%   {tbl:exemplo}
+%   {\begin{tabular}{|c|c|} \hline Coluna 1 & Coluna 2 \\ \hline \end{tabular}}
+
+\section*{Discussão}
+
+Os resultados obtidos demonstram que a abordagem proposta é eficaz e pode ser
+aplicada em contextos semelhantes. As descobertas contribuem para o avanço do
+conhecimento na área e abrem novas possibilidades para pesquisas futuras.
+
+\section*{Conclusões}
+
+\begin{itemize}
+  \item Conclusão 1: Síntese do primeiro achado principal
+  \item Conclusão 2: Síntese do segundo achado principal
+  \item Conclusão 3: Direção para trabalhos futuros
+\end{itemize}
+
+\section*{Saiba mais}
+
+% QR code em estilo astronomia, gerado so a partir da URL (iffqr). Troque a URL abaixo.
+\setqrurl{https://www.phrandrade.com}
+\begin{center}
+  \astroqr[size=8cm]
+\end{center}
+
+\section*{Referências}
+
+[1] Autor, A. (2026). Título do trabalho referenciado. \textit{Revista Científica}, 10(2), 45-62.
+
+[2] Pesquisador, B. (2025). Contribuição importante para o campo. \textit{Journal Name}, 5(1), 12-28.
+
+\end{multicols}
+
+\end{document}

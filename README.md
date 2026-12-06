@@ -58,6 +58,30 @@ make
 
 ---
 
+## Modelos do ReLaTeX (`relatex/`)
+
+A pasta `relatex/` traz, diretamente, os modelos usados pelo sistema ReLaTeX (cada um com `main.tex`, classe/estilos e `template.json` com nome, categoria e descrição). Servem também fora do sistema: copie a pasta e compile com `latexmk -pdf main.tex`.
+
+| Pasta | Modelo |
+|---|---|
+| `relatex/iffdoc/` | Documentação de projeto |
+| `relatex/iffdoc-modelagem/` | Modelagem de sistema (ASOO) |
+| `relatex/iffrelatorio/` | Relatório |
+| `relatex/ifftese/` | Tese / TCC |
+| `relatex/iffartigo/` | Artigo |
+| `relatex/iffslides/` e `relatex/iffslides-filosofia/` | Slides |
+| `relatex/iffposter/` | Pôster |
+| `relatex/apostila-abnt/` | Apostila ABNT |
+| `relatex/resumo-estudo/` | Resumo de estudo |
+| `relatex/flashcards/` | Flashcards (revisão) |
+| `relatex/formularios/` | Formulário (folha de fórmulas) |
+| `relatex/diario-bordo/` | Diário de bordo |
+| `relatex/cartamotivacaoon/` | Carta de motivação |
+| `relatex/eamc-poster/` e `relatex/eamc-resumo/` | Pôster e resumo EAMC |
+| `relatex/hpc-resumo/` | Resumo HPC (ESD) |
+
+---
+
 ## Diferenciação e Listas de Ilustrações Técnicas
 
 O ecossistema implementa separação taxonômica e catalográfica estrita para cada modalidade de elemento visual, garantindo a geração de listas sumárias (**ToC**) dedicadas e condicionais (impressas automaticamente apenas quando o elemento existe no trabalho):

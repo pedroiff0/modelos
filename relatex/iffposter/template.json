@@ -1,0 +1,8 @@
+{
+  "label": "Pôster",
+  "labelEn": "Poster",
+  "category": "institucional",
+  "order": 4,
+  "description": "Pôster científico para apresentação em eventos (classe iffposter).",
+  "descriptionEn": "Scientific poster for events (iffposter class)."
+}

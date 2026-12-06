@@ -1,0 +1,67 @@
+\NeedsTeXFormat{LaTeX2e}
+\makeatletter
+\ProvidesPackage{apostila}[2026/10/09 Blocos de exemplo da apostila ABNT para LaTeX - IFFlu]
+
+\RequirePackage{needspace}
+\RequirePackage{setspace}
+\RequirePackage{fvextra}
+\RequirePackage{xcolor}
+
+\definecolor{apostilaverde}{RGB}{29,152,66}
+\definecolor{apostilaverdeescuro}{RGB}{14,69,31}
+\definecolor{apostilaazul}{RGB}{0,94,184}
+\definecolor{apostilalaranja}{RGB}{214,106,16}
+\definecolor{apostilavinho}{RGB}{142,36,70}
+\definecolor{apostilafundoverde}{RGB}{237,247,240}
+\definecolor{apostilafundoazul}{RGB}{232,241,251}
+\definecolor{apostilafundolaranja}{RGB}{254,243,230}
+\definecolor{apostilafundoareia}{RGB}{250,247,238}
+
+\newenvironment{entradabib}{\hyphenpenalty=50 \exhyphenpenalty=50 \VerbatimEnvironment
+  \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize,frame=single,framesep=3pt,rulecolor=\color{apostilaazul!55},formatcom=\color{apostilaazul!40!black},bgcolor=apostilafundoazul!45]}%
+  {\end{Verbatim}}
+
+\newenvironment{exemploabnt}[3]{%
+  \Needspace{16\baselineskip}\par\addvspace{1.8ex}%
+  \noindent\textcolor{apostilaverde}{\rule{\linewidth}{1.2pt}}\par\nopagebreak
+  \begin{singlespace}\small\emergencystretch=3em
+  \noindent{\bfseries\normalsize\color{apostilaverdeescuro} #1}\hfill{\footnotesize\itshape\color{apostilaverdeescuro!70} NBR 6023:2025, item #2 \textperiodcentered\ #3}\par\nobreak\vspace{0.6ex}}%
+ {\end{singlespace}\par}
+
+\newcommand{\grupoabnt}[1]{\par\addvspace{2ex}\Needspace{20\baselineskip}\noindent\colorbox{apostilafundoverde}{\parbox{\dimexpr\linewidth-2\fboxsep}{\bfseries\itshape\color{apostilaverdeescuro} #1}}\par\nobreak}
+
+\newcommand{\rotulo}[2][apostilaazul]{\par\noindent{\bfseries\footnotesize\color{#1} #2}\par\nobreak}
+
+\newcommand{\citacao}[1]{\rotulo[apostilalaranja]{Citação no texto}%
+  \begingroup\raggedright\noindent\texttt{\textbackslash cite\{\detokenize{#1}\}} $\rightarrow$ \cite{#1}\par
+  \noindent\texttt{\textbackslash citeonline\{\detokenize{#1}\}} $\rightarrow$ \citeonline{#1}\par\endgroup}
+
+\newenvironment{refnorma}{\rotulo[apostilaverde]{Referência na lista final}%
+  \begingroup\raggedright\leftskip=1.2em\noindent\ignorespaces}{\par\endgroup}
+
+\RequirePackage{framed}
+\RequirePackage{booktabs}
+\newenvironment{caixaapostila}[3]{%
+  \par\addvspace{1ex}%
+  \def\FrameCommand{\setlength{\fboxrule}{0.9pt}\setlength{\fboxsep}{7pt}\fcolorbox{#1}{#2}}%
+  \MakeFramed{\advance\hsize-\width\FrameRestore}\small
+  \noindent{\bfseries\color{#1}#3}\par\vspace{2pt}\ignorespaces}%
+ {\endMakeFramed\par\addvspace{1ex}}
+\newenvironment{dica}{\begin{caixaapostila}{apostilaverde}{apostilafundoverde}{Dica}}{\end{caixaapostila}}
+\newenvironment{cuidado}{\begin{caixaapostila}{apostilalaranja}{apostilafundolaranja}{Aten\c{c}\~ao}}{\end{caixaapostila}}
+\newenvironment{nota}{\begin{caixaapostila}{apostilaazul}{apostilafundoazul}{Nota}}{\end{caixaapostila}}
+
+\AtBeginDocument{%
+  \renewcommand{\headrule}{{\color{apostilaverde}\hrule\@width\headwidth\@height1pt}}%
+  \renewcommand{\footrule}{{\color{apostilaverde}\hrule\@width\headwidth\@height1pt}}%
+  \def\apostila@hf{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{1pt}\renewcommand{\footrulewidth}{1pt}%
+    \fancyhead[L]{\scriptsize\color{apostilaverdeescuro}\textbf{\tcc@siglainstituicao}\ \textperiodcentered\ \tcc@shortitulo}%
+    \fancyhead[R]{\small\bfseries\color{apostilaazul}\thepage}%
+    \fancyfoot[C]{\scriptsize\color{apostilaverdeescuro}\tcc@shortinstituicao\ \textperiodcentered\ \tcc@curso\ \textperiodcentered\ \tcc@campus}%
+  }%
+  \fancypagestyle{textualbar}{\apostila@hf\fancyhead[C]{\scriptsize\slshape\color{apostilalaranja}\rightmark}}%
+  \fancypagestyle{posttextualfinal}{\apostila@hf}%
+}
+\makeatother

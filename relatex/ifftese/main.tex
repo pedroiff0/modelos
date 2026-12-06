@@ -1,0 +1,165 @@
+% =============================================================================
+% Template: Trabalho de Conclusão de Curso (ifftese.cls)
+% Instituição: Instituto Federal Fluminense
+% =============================================================================
+
+% Opções disponíveis da classe (descomente/ajuste dentro do \documentclass):
+%   Tipo ............ tcc
+%   Modo ............ rascunho (padrão; marca RASCUNHO e mostra \dado/\nota) | entrega (PDF limpo)
+%   Tema ............ claro | escuro
+%   Layout .......... header | noheader · footer | nofooter · oneside | twoside
+%   Links/sumário ... corlink | nocorlink · sumarioescada | nosumarioescada
+%   Chave=valor ..... sumarioescada, numeracaoPorSecao, cabecalho, rodape, corlink,
+%                     legendacurta, capaiff, figuracaminho, frenteVerso (sim | nao)
+\documentclass[
+  tcc,
+  % --- Opções (sim | nao). Valem sobre o metadados.sty; apague a linha para usar o padrão dele ---
+  sumarioescada=nao,      % sumário em escada (indentação hierárquica)
+  numeracaoPorSecao=nao,  % figuras/tabelas numeradas por seção (2.1, 2.2...)
+  cabecalho=nao,          % cabeçalho das páginas
+  rodape=nao,             % rodapé das páginas
+  corlink=sim,            % links e citações coloridos
+  legendacurta=nao,       % legenda curta nas listas de figuras/tabelas
+  capaiff=nao,            % capa padrão do IFF
+  figuracaminho=img,      % pasta das imagens
+  frenteVerso=sim         % impressão frente e verso
+]{ifftese}
+\usepackage{iaparagrafo}
+\usepackage{macros}
+
+% =============================================================================
+% METADADOS DO TRABALHO ACADÊMICO
+% =============================================================================
+% Imagens: pasta img/ (veja img/LEIAME.md). Código-fonte de exemplo: pasta codes/.
+
+% --- Informações do Estudante ---
+\aluno{Nome Completo do Aluno}
+\abreviaturanome{N.C.A.}
+\abreviaturanomecompleto{Nome Completo do Aluno}
+\email{aluno@iff.edu.br}
+
+% --- Informações Institucionais ---
+\instituicao{Instituto Federal de Ciência, Tecnologia e Educação Fluminense}
+\shortinstituicao{Instituto Federal Fluminense}
+\siglainstituicao{IFF}
+\campus{\textit{Campus} Bom Jesus do Itabapoana}
+\local{Bom Jesus do Itabapoana}
+\estado{RJ}
+\estadocompleto{Rio de Janeiro}
+\curso{Bacharelado em Engenharia de Computação}
+\areaconcentracao{Engenharia de Computação}
+\ano{2026}
+
+% --- Título e Subtítulo ---
+\titulo{Título do Trabalho de Conclusão de Curso}
+\subtitulo{Subtítulo que complementa e detalha o tema}
+\tituloingles{Title of the Thesis in English}
+\subtituloingles{Subtitle that complements and details the theme}
+\shortitulo{Título Abreviado}
+\shortitle{Abbreviated Title}
+
+% --- Resumo e Palavras-chave ---
+\resumotexto{%
+Este trabalho aborda o tema específico proposto no título. O resumo deve apresentar
+de forma concisa os objetivos, metodologia, principais resultados e conclusões do
+trabalho. Deve ter entre 150 e 250 palavras e ser atrativo para leitores que
+consultarem bases de dados acadêmicas.
+}
+
+\palavraschave{palavra-chave 1, palavra-chave 2, palavra-chave 3, palavra-chave 4}
+
+% Keywords for English abstract
+\keywords{keyword 1, keyword 2, keyword 3, keyword 4}
+
+% --- Abstract (inglês) ---
+\abstracttexto{%
+This work addresses the specific theme proposed in the title. The abstract should present concisely the objectives, methodology, main results and conclusions.
+}
+
+% --- Elementos opcionais (preencha só os que quiser; vazio = não aparece) ---
+% Dedicatória, agradecimentos e epígrafe: escreva o texto entre as chaves.
+\dedicatoriatexto{}
+\agradecimentostexto{}
+\epigrafetexto{}
+\epigrafeautor{}
+% Errata: uma linha por correção, no formato  folha & linha & onde se lê & leia-se \\ \hline
+\erratatexto{}
+
+% --- Orientação Acadêmica ---
+\orientador{Prof. Dr. Nome do Orientador}
+\abreviaturaorientador{N.O.}
+\siglainstituicaoorientador{IFF}
+
+% Coorientador (opcional)
+\coorientador{}
+\siglainstituicaocoorientador{}
+
+% --- Banca Examinadora (opcional) ---
+\membrobancaum{}
+\siglainstituicaomembroum{}
+
+\membrobancadois{}
+\siglainstituicaomembrodois{}
+
+\dataaprovacao{\today}
+
+% --- Ficha Catalográfica ---
+\tccBiblioteca{Biblioteca Anton Dakitsch}
+\tccBib{CIP -- Catalogação na Publicação}
+\tccCodigo{IFF.XXX}
+\tccSistema{Elaborada pelo Sistema de Geração Automática de Ficha Catalográfica}
+
+% =============================================================================
+% DOCUMENTO
+% =============================================================================
+
+\begin{document}
+
+% =============================================================================
+% PÁGINAS PRÉ-TEXTUAIS (ordem e formatação ABNT feitas pela classe)
+% =============================================================================
+% Cada elemento aceita: sim = imprime | nao = não imprime | auto = imprime só se o campo
+% correspondente (lá em cima, em "Elementos opcionais") estiver preenchido.
+% Capa, folha de rosto, resumo, abstract e sumário são obrigatórios pela ABNT (NBR 14724).
+% Não mude a ordem: a classe já coloca cada página no lugar certo.
+\preTextuais{%
+  ficha=sim,            % ficha catalográfica (verso da folha de rosto)
+  errata=auto,          % só se o trabalho já foi impresso e tem erro a corrigir
+  banca=sim,            % folha de aprovação (banca examinadora)
+  dedicatoria=auto,
+  agradecimentos=auto,
+  epigrafe=auto,
+  resumo=sim,
+  abstract=sim,
+  listas=auto,          % figuras, tabelas, quadros, siglas... só imprimem se houver itens
+  sumario=sim
+}
+
+% =============================================================================
+% CORPO DO TRABALHO
+% =============================================================================
+% Para adicionar um novo capítulo: crie um arquivo em capitulos/nome-do-capitulo.tex
+% e adicione uma linha \input{capitulos/nome-do-capitulo} aqui, na ordem que quiser.
+
+\input{capitulos/introducao}
+\input{capitulos/metodologia}
+\input{capitulos/desenvolvimento}
+\input{capitulos/conclusao}
+
+% =============================================================================
+% PÁGINAS PÓS-TEXTUAIS
+% =============================================================================
+% referencias = nome do arquivo .bib (sem extensão); toda citação do texto precisa estar nele.
+% glossario   = sim | nao  (use \addtoGlossario{termo}{definição} em qualquer lugar do texto)
+% apendices / anexos = nome de um arquivo em capitulos/ (sem .tex), por exemplo capitulos/apendices;
+%                      dentro dele use \capituloapendice{Título} / \capituloanexo{Título}
+% indice      = auto | nao (auto: só imprime se houver \addindice{termo} no texto)
+\posTextuais{%
+  referencias=referencias,
+  glossario=nao,
+  apendices=nao,
+  anexos=nao,
+  indice=auto
+}
+
+\end{document}

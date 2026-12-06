@@ -1,0 +1,95 @@
+% =============================================================================
+% Template: Artigo Científico (iffartigo.cls)
+% Instituição: Instituto Federal Fluminense
+% =============================================================================
+
+% Opções disponíveis da classe (descomente/ajuste dentro do \documentclass):
+%   Colunas ......... onecolumn | twocolumn
+%   Links ........... corlink | nocorlink
+%   Layout .......... noheader (sem cabeçalho) · nofooter (sem rodapé)
+%   Demais opções são repassadas à classe article (ex.: 11pt, 12pt, a4paper)
+\documentclass[twocolumn]{iffartigo}
+\usepackage{iaparagrafo}
+
+% =============================================================================
+% METADADOS DO ARTIGO
+% =============================================================================
+
+\title{Título do Artigo Científico}
+\author{Nome do Autor}
+\instituicao{Instituto Federal Fluminense}
+\email{autor@iff.edu.br}
+\evento{Evento Acadêmico --- IFF}
+
+\resumotexto{%
+Este é o resumo do artigo. Deve ser conciso e apresentar os principais objetivos,
+metodologia e conclusões do trabalho em poucas linhas. O resumo é fundamental para
+indexação em bases de dados acadêmicas.
+}
+
+\palavraschave{palavra-chave 1, palavra-chave 2, palavra-chave 3}
+
+\abstractexto{%
+This is the abstract in English. It should be a translation or equivalent summary
+of the main content. The abstract helps international readers understand the scope
+and contribution of the work.
+}
+
+\keywords{keyword 1, keyword 2, keyword 3}
+
+% =============================================================================
+% DOCUMENTO
+% =============================================================================
+
+\begin{document}
+
+\maketitle
+
+\section{Introdução}
+
+O artigo deve começar com uma introdução clara que apresenta o contexto, o problema
+de pesquisa e a justificativa. Esta seção motiva o leitor e apresenta as contribuições
+do trabalho.
+
+\section{Fundamentação Teórica}
+
+Nesta seção, apresentam-se os conceitos fundamentais e trabalhos relacionados que
+embasam a pesquisa. É importante citar referências relevantes para demonstrar
+conhecimento do estado da arte.
+% Exemplo de citação (formato ABNT via abntex2cite) — apague/substitua pelas
+% suas próprias referências. A chave "Knuth1984" corresponde à entrada em
+% referencias.bib.
+A composição tipográfica de qualidade é um problema estudado há décadas
+\cite{Knuth1984}.
+
+\subsection{Conceito Fundamental}
+
+Descreva conceitos importantes que serão utilizados no desenvolvimento do artigo.
+
+\section{Metodologia}
+
+Explicar a metodologia utilizada, incluindo:
+\begin{itemize}
+  \item Abordagem adotada
+  \item Ferramentas e técnicas
+  \item Procedimentos de validação
+  \item Limitações do estudo
+\end{itemize}
+
+\section{Resultados e Discussão}
+
+Apresentar os resultados obtidos e discuti-los à luz da literatura. Comparar com
+trabalhos anteriores e explicar as implicações dos achados.
+
+\section{Conclusão}
+
+Resumir as principais descobertas, contribuições para o campo e sugerir trabalhos
+futuros que podem expandir esta pesquisa.
+
+% =============================================================================
+% [OBRIGATÓRIO — NBR 6022] REFERÊNCIAS
+% =============================================================================
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+
+\end{document}

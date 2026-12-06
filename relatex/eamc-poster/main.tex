@@ -1,0 +1,234 @@
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[orientation=portrait,size=a2,scale=1.15]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{nott}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{anyfontsize}
+\usepackage{lipsum}
+\geometry{top=0cm, bottom=0cm, left=0cm, right=0cm, papersize={90cm,120cm}}
+
+% ====================
+% Lengths
+% ====================
+
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.45\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% ====================
+% Footer
+% ====================
+
+\footercontent{
+  \href{https://verao.lncc.br}{verao.lncc.br} \hfill
+  XX Encontro Acadêmico de Modelagem Computacional \hfill
+  \href{https://www.instagram.com/eamc.lncc/}{@eamc.lncc}}
+  
+% ====================
+% Body
+% ====================
+
+\begin{document}
+
+\fontsize{32pt}{40pt}\selectfont
+
+% ====================
+% Title
+% ====================
+
+% ====================
+% If your title has only one line 
+% ====================
+
+\begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (image) at (0,0) {\includegraphics[width=\paperwidth]{logos/titulo_poster.png}};
+    \node[anchor=south west, bluelogo] at (23,9){{\fontsize{55pt}{30pt}\selectfont Your title here}};
+    \node[anchor=south west, bluelogo] at (23,6.0){{\fontsize{40pt}{30pt}\selectfont First author$^{1}$ \quad Second author $^{2}$ \quad Third author$^{2}$}};
+    \node[anchor=south west, bluelogo] at (23,4.1){{\fontsize{30pt}{30pt}\selectfont $^{1}$Some Institute \quad $^{2}$Another Institute}};
+\end{tikzpicture}
+
+% ====================
+% If your title has more than one line"
+% ====================
+
+%\begin{tikzpicture}
+%    \node[anchor=south west,inner sep=0] (image) at (0,0) {\includegraphics[width=\paperwidth]{logos/title.png}};
+%    \node[anchor=south west, white] at (23,10){{\fontsize{55pt}{30pt}\selectfont Your title here - line 1}};
+%    \node[anchor=south west, white] at (23,7.5){{\fontsize{55pt}{30pt}\selectfont line 2}};
+%    \node[anchor=south west, white] at (23,5.0){{\fontsize{40pt}{30pt}\selectfont First author$^{1}$ \quad Second author $^{2}$ \quad Third author$^{2}$}};
+%    \node[anchor=south west, white] at (23,3.1){{\fontsize{30pt}{30pt}\selectfont $^{1}$Some Institute \quad $^{2}$Another Institute}};
+%\end{tikzpicture}
+
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{INTRODUCTION}
+
+    Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat.
+
+    \begin{figure}
+      \centering
+      \begin{tikzpicture}[scale=3]
+        \draw[step=0.25cm,color=gray] (-1,-1) grid (1,1);
+        \draw (1,0) -- (0.2,0.2) -- (0,1) -- (-0.2,0.2) -- (-1,0)
+          -- (-0.2,-0.2) -- (0,-1) -- (0.2,-0.2) -- cycle;
+      \end{tikzpicture}
+      \caption{A figure caption.}
+    \end{figure}
+    Nam dui ligula, fringilla a, euismod sodales, sollicitudin vel, wisi. Morbi auctor lorem non justo. Nam lacus libero, pretium at, lobortis vitae, ultricies et, tellus. 
+    
+  \end{block}
+
+  \begin{block}{OBJECTIVES}
+
+    Nam vulputate nunc felis, non condimentum lacus porta ultrices. Nullam sed
+    sagittis metus. Etiam consectetur gravida urna quis suscipit.
+
+    \begin{itemize}
+      \item \textbf{Mauris tempor} risus nulla, sed ornare
+      \item \textbf{Libero tincidunt} a duis congue vitae
+      \item \textbf{Dui ac pretium} morbi justo neque, ullamcorper
+    \end{itemize}
+    
+    Nam dui ligula, fringilla a, euismod sodales, sollicitudin vel, wisi. Morbi auctor lorem non justo.
+
+  \end{block}
+
+ \begin{block}{METHODS}
+
+    Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
+    inceptos himenaeos. Phasellus libero enim, gravida sed erat sit amet,
+    scelerisque congue diam. Fusce dapibus dui ut augue pulvinar iaculis.
+
+    \begin{table}
+      \centering
+      \begin{tabular}{l r r c}
+        \toprule
+        \textbf{First column} & \textbf{Second column} & \textbf{Third column} & \textbf{Fourth} \\
+        \midrule
+        Foo & 13.37 & 384,394 & $\alpha$ \\
+        Bar & 2.17 & 1,392 & $\beta$ \\
+        Baz & 3.14 & 83,742 & $\delta$ \\
+        Qux & 7.59 & 974 & $\gamma$ \\
+        \bottomrule
+      \end{tabular}
+      \caption{A table caption.}
+    \end{table}
+
+    Nulla varius finibus volutpat. Mauris molestie lorem tincidunt, iaculis
+    libero at, gravida ante. Phasellus at felis eu neque suscipit suscipit.
+    Integer ullamcorper, dui nec pretium ornare, urna dolor consequat libero,
+    in feugiat elit lorem euismod lacus. Pellentesque sit amet dolor mollis,
+    auctor urna non, tempus sem.
+
+    \begin{figure}[h]  % The [h] parameter suggests that the figure should be placed "here" (where the code is)
+    \centering  % Centers the figure
+    \includegraphics[width=0.6\textwidth]{logos/example.png}  % Inserts the figure with 50% of the text width
+    \caption{Caption for the figure}  % Adds a caption
+    \label{fig:example}  % Label for referencing the figure
+    \end{figure}
+    Et rutrum ex euismod vel. Pellentesque ultricies, velit in fermentum vestibulum, lectus nisi pretium nibh, sit amet aliquam lectus augue vel velit. 
+
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{RESULTS}
+
+    Vivamus congue volutpat elit non semper. Praesent molestie nec erat ac
+    interdum. In quis suscipit erat. \textbf{Phasellus mauris felis, molestie
+    ac pharetra quis}, tempus nec ante. Donec finibus ante vel purus mollis
+    fermentum. 
+
+    \begin{enumerate}
+      \item \textbf{Morbi mauris purus}. egestas at vehicula et, convallis accumsan orci. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
+      \item \textbf{Cras vehicula blandit urna ut maximus}. Aliquam blandit nec massa ac sollicitudin. Curabitur cursus, metus nec imperdiet bibendum, velit lectus faucibus dolor, quis gravida metus mauris gravida turpis.
+      \item \textbf{Vestibulum et massa diam}. Phasellus fermentum augue non nulla accumsan, non rhoncus lectus condimentum.
+    \end{enumerate}
+
+     \begin{figure}
+      \centering
+      \begin{tikzpicture}[scale=0.75]
+        \begin{axis}[
+            scale only axis,
+            no markers,
+            domain=0:2*pi,
+            samples=100,
+            axis lines=center,
+            axis line style={-},
+            ticks=none]
+          \addplot[red] {sin(deg(x))};
+          \addplot[blue] {cos(deg(x))};
+        \end{axis}
+      \end{tikzpicture}
+      \caption{Another figure caption.}
+    \end{figure}
+
+    \lipsum[5]
+
+\begin{figure}
+    \begin{tikzpicture}[node distance=2cm]  % Set the node distance
+        % Define the nodes
+        \node (start) [rectangle, rounded corners, draw, fill=green!30] {Start}; 
+        \node (process) [rectangle, draw, below of=start, fill=yellow!30] {Process};
+        \node (decision) [draw, below of=process, fill=red!30] {Decision};
+        \node (end) [rectangle, rounded corners, draw, below of=decision, fill=blue!30] {End};
+        
+        % Draw the arrows
+        \draw[->] (start) -- (process);
+        \draw[->] (process) -- (decision);
+        \draw[->] (decision) -- (end);
+        \draw[->] (decision.east) -- ++(1,0) node[right] {Yes};
+        \draw[->] (decision.west) -- ++(-1,0) node[left] {No};
+    \end{tikzpicture}
+    \caption{Flowchart example using TikZ}
+    \label{fig:flowchart}
+\end{figure}
+
+Sed commodo posuere pede. Mauris ut est. Ut quis purus. Sed ac odio. Sed vehicula hendrerit sem. Duis non odio. Morbi ut dui. Sed accumsan risus eget odio. In hac habitasse platea dictumst.
+
+  \end{block}
+
+  \begin{block}{ACKNOWLEDGMENTS}
+
+    Et rutrum ex euismod vel. Pellentesque ultricies, velit in fermentum
+    vestibulum, lectus nisi pretium nibh, sit amet aliquam lectus augue vel
+    velit. Suspendisse rhoncus massa porttitor augue feugiat molestie. Sed
+    molestie ut orci nec malesuada. Sed ultricies feugiat est fringilla
+    posuere.
+
+  \end{block}
+
+  \begin{block}{REFERENCES}
+   
+\nocite{*}
+    \fontsize{32pt}{40pt}\selectfont{\bibliographystyle{plain}\bibliography{poster}}
+
+
+  \end{block}
+
+\end{column}
+\separatorcolumn
+\end{columns}
+
+\end{document}

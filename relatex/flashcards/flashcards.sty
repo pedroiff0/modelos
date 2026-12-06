@@ -1,0 +1,32 @@
+% flashcards.sty — cartas de revisão sobre a classe iffslides (uma carta por frame).
+% Derivado do projeto "Revisão de POO I — Flashcards".
+%   \cartasimples{Seção}{Tipo}{pergunta}{resposta}      carta curta, sem código
+%   \begin{frame}[fragile]\frametitle{Seção}\carta{Tipo}
+%     \begin{frente} ... \end{frente}
+%     \begin{verso} ... \end{verso}                a resposta aparece no 2º clique
+%   \end{frame}
+% Opção handout da classe: pergunta e resposta na mesma página (para imprimir).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{flashcards}[2026/11/03 v1.0 Flashcards sobre iffslides - IFFlu]
+
+\RequirePackage{listings}
+
+\newcounter{carta}
+\newcommand{\carta}[1]{\stepcounter{carta}\framesubtitle{Carta \thecarta{} \textbullet{} #1}}
+\newenvironment{frente}{\begin{block}{Pergunta}}{\end{block}}
+\newenvironment{verso}{\pause\begin{exampleblock}{Resposta}}{\end{exampleblock}}
+\newenvironment{aviso}[1][Atenção]{\begin{alertblock}{#1}}{\end{alertblock}}
+\newcommand{\cartasimples}[4]{%
+  \begin{frame}\frametitle{#1}\carta{#2}
+    \begin{frente}#3\end{frente}
+    \begin{verso}#4\end{verso}
+  \end{frame}}
+
+\lstset{basicstyle=\ttfamily\footnotesize, keywordstyle=\color{blue}\bfseries, stringstyle=\color{orange!80!black},
+  commentstyle=\color{gray}, numbers=none, frame=single, rulecolor=\color{black!40}, backgroundcolor=\color{gray!4},
+  showstringspaces=false, breaklines=true, columns=fullflexible, keepspaces=true, aboveskip=2pt, belowskip=2pt,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ã}{{\~a}}1 {õ}{{\~o}}1 {â}{{\^a}}1
+           {ê}{{\^e}}1 {ô}{{\^o}}1 {à}{{\`a}}1 {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1}
+% Linguagem do código: \lstset{language=Java} no main.tex, ou [language=SQL] em cada lstlisting.
+
+\endinput

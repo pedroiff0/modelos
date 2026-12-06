@@ -1,0 +1,74 @@
+% =============================================================================
+% Flashcards de revisão (classe iffslides + flashcards.sty)
+% Cada frame é uma carta: leia a pergunta, responda e avance para ver a resposta.
+%   Imprimir pergunta e resposta juntas: \documentclass[aspectratio=169,handout]{iffslides}
+%   Tipos de carta sugeridos: Conceito, Conta, O que imprime?, Ache o erro, Complete o código
+% =============================================================================
+\documentclass[aspectratio=169]{iffslides}
+\usepackage{flashcards}
+\lstset{language=Java}
+
+\title{Revisão em Flashcards}
+\subtitle{Assunto ou aulas cobertas}
+\author[Autor]{Nome do Autor}
+\institute{Instituto Federal Fluminense \\ Campus Bom Jesus do Itabapoana \\ Disciplina \textbullet{} Prof. Nome}
+\date{Prova de DD/MM/AAAA}
+\email{autor@iff.edu.br}
+\linkprojeto{https://www.iff.edu.br}
+
+\begin{document}
+\framecapa
+
+\begin{frame}
+  \frametitle{Como usar estas cartas}
+  \begin{itemize}
+    \item Cada slide é uma \slidehl{carta}: leia a pergunta, responda em voz alta ou no papel e só então avance para ver a resposta.
+    \item Anote o número das cartas que errar e repita só essas no fim.
+    \item Para imprimir pergunta e resposta na mesma página: opção \texttt{handout} na classe.
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{aviso}[Origem]
+    \small Cartas geradas com apoio de IA a partir do material da disciplina.
+  \end{aviso}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Sumário}
+  \tableofcontents
+\end{frame}
+
+\section{Primeiro assunto}
+
+\cartasimples{Primeiro assunto}{Conceito}
+  {Pergunta de conceito em uma ou duas frases.}
+  {Resposta curta e direta.}
+
+\cartasimples{Primeiro assunto}{Conta}
+  {Um sinal tem período de 4 ms. Qual é a frequência?}
+  {$f = 1/T = 1/0{,}004 = 250$ Hz.}
+
+\begin{frame}[fragile]
+  \frametitle{Primeiro assunto}\carta{O que imprime?}
+  \begin{frente}
+\begin{lstlisting}
+int x = 5;
+System.out.println(x++ + ++x);
+\end{lstlisting}
+  \end{frente}
+  \begin{verso}
+    \texttt{12}: \texttt{x++} vale 5 (e x vira 6); \texttt{++x} vira 7; $5 + 7 = 12$.
+  \end{verso}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Resumo das armadilhas}
+  \begin{itemize}
+    \item Lista curta dos erros mais comuns, para a última revisão.
+  \end{itemize}
+\end{frame}
+
+\frameencerramento
+  {autor@iff.edu.br}
+  {https://www.iff.edu.br}
+  {}
+\end{document}

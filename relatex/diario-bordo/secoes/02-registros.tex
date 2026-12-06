@@ -1,0 +1,55 @@
+\semana[Registros cronológicos de atividades, reuniões e decisões]{Registros do Projeto}
+
+\entrada{14/11/2026}{Setup inicial e alinhamento do escopo}
+
+\begin{tarefas}[Checklist da Semana]
+  \feito{Criar estrutura do repositório e ambiente de execução}
+  \fazendo{Implementar script de pré-processamento dos dados}
+  \todo{Rodar primeiro experimento de linha de base (baseline)}
+  \bloqueado{Acesso ao servidor remoto aguardando liberação de credencial}
+  \cancelado{Suporte ao formato legado v1 (substituído pelo v2)}
+\end{tarefas}
+
+\begin{reuniao}{14/11/2026}{Pedro Henrique, Prof. Orientador}{Alinhamento quinzenal e definição de métricas}
+  Revisamos o escopo da primeira entrega e comparamos duas abordagens para a etapa de validação.
+  \decisoes
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item Adotar validação cruzada estratificada em 5 folds.
+    \item Congelar a versão 2.1 do conjunto de dados como referência.
+  \end{itemize}
+  \encaminhamentos
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Pedro:} publicar tabela comparativa até 18/11/2026.
+    \item \textbf{Orientador:} revisar a seção de metodologia na próxima terça.
+  \end{itemize}
+  \anotacoesreuniao
+  \begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item Lembrar de validar os logs antes da próxima reunião.
+  \end{itemize}
+\end{reuniao}
+
+\begin{discussao}[Escolha entre SQLite e DuckDB para logs locais]
+  O DuckDB oferece consultas analíticas muito mais rápidas sobre arquivos Parquet, enquanto o SQLite tem zero dependências extras para pequenos volumes. Para o estágio atual, manter os artefatos em Parquet e consultar via DuckDB evita duplicar dados.
+\end{discussao}
+
+\begin{decisao}[Formato padrão de saída]
+  Todos os experimentos passam a exportar métricas em \texttt{JSON} estruturado junto com o gráfico em \texttt{PDF} vetorial.
+\end{decisao}
+
+\begin{problema}[Erro de memória ao carregar lote completo]
+  Ao processar mais de 50 mil registros de uma só vez, o processo atingiu o limite de RAM.
+  \textbf{Solução:} leitura em blocos (\textit{chunks}) de 5 mil linhas reduziu o pico de memória em 82\%.
+\end{problema}
+
+\begin{ideia}[Automatizar resumo diário]
+  Gerar um gancho simples pós-experimento que anexe data, commit hash e métrica principal direto no log.
+\end{ideia}
+
+\begin{nota}[Comandos úteis do ambiente]
+  \item \textbf{Pipeline:} \texttt{python3 scripts/run\_pipeline.py --config configs/base.yaml --seed 42}
+  \item \textbf{Testes:} \texttt{pytest -q} antes de abrir PR.
+\end{nota}
+
+\begin{anotacoes}[Anotações Gerais]
+  \small\color{black!55}\textit{Espaço reservado para observações rápidas, lembretes de bancada ou próximos passos.}
+\end{anotacoes}

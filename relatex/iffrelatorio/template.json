@@ -1,0 +1,8 @@
+{
+  "label": "Relatório",
+  "labelEn": "Report",
+  "category": "institucional",
+  "order": 2,
+  "description": "Relatório técnico ou científico de disciplina ou projeto (classe iffrelatorio, ABNT).",
+  "descriptionEn": "Technical or scientific report for a course or project (iffrelatorio class, ABNT)."
+}

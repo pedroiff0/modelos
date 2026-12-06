@@ -1,0 +1,10 @@
+// Exemplo de arquivo de código-fonte, apenas ilustrativo.
+// Pode ser referenciado no texto via \lstinputlisting{codes/exemplo.txt}
+// ou colado diretamente dentro de um ambiente \begin{lstlisting}...\end{lstlisting}.
+
+#include <stdio.h>
+
+int main(void) {
+    printf("Hello, World!\n");
+    return 0;
+}

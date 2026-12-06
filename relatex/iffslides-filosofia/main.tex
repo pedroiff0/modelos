@@ -1,0 +1,398 @@
+% =============================================================================
+% Gestão de Resíduos Eletroeletrônicos: versão LaTeX (iffslides) dos 28 slides do pptx
+% Filosofia da Ciência e Tecnologia · Prof. Rafael Tardin · 18/11/2026
+% Compilar com pdflatex (ou xelatex). Imagens em img/.
+% =============================================================================
+\documentclass[aspectratio=169,entrega,nosumarioescada]{iffslides}
+
+\title{Gestão de Resíduos Eletroeletrônicos}
+\subtitle{Proposta de Ponto de Entrega Voluntária no IFF e Conscientização Tecnológica}
+\author{Bento Fernandes da Silva Neto \and Bernardo Rainha Gomes \and Pedro Henrique Miranda de Oliveira \and Pedro Henrique Rocha de Andrade}
+\institute{Instituto Federal Fluminense \\ Campus Bom Jesus do Itabapoana}
+\date{Filosofia da Ciência e Tecnologia · Prof. Rafael Tardin · 18 de novembro de 2026}
+
+\makeatletter
+% ---- paleta do pptx -------------------------------------------------------
+\definecolor{cVerde}{HTML}{1E823C}\definecolor{cVerdeBg}{HTML}{ECF8EF}
+\definecolor{cRoxo}{HTML}{683494}\definecolor{cRoxoBg}{HTML}{F4EEFA}
+\definecolor{cVerm}{HTML}{C62828}\definecolor{cVermBg}{HTML}{FDEDED}
+\definecolor{cAmbar}{HTML}{B45F06}\definecolor{cAmbarBg}{HTML}{FFF6E3}
+\definecolor{cCinza}{HTML}{475569}\definecolor{cCinzaBg}{HTML}{F1F4F7}
+\definecolor{cAzul}{HTML}{1F3A5F}
+
+% fonte/etiqueta no canto superior direito
+\newcommand{\origem}[2][cVerde]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,xshift=-0.6cm,yshift=-0.55cm,text width=5.2cm,align=right,
+      font=\fontsize{6}{7}\selectfont\sffamily\bfseries,text=#1]
+      at (current page.north east){#2};
+  \end{tikzpicture}}
+
+% cartão: \cartao[largura]{cor}{título}{corpo}
+\newcommand{\cartao}[4][\linewidth]{%
+  \begin{tcolorbox}[enhanced,width=#1,colback=c#2Bg,colframe=c#2!70,boxrule=0.5pt,arc=3pt,
+     left=5pt,right=5pt,top=3pt,bottom=3pt,before skip=2pt,after skip=2pt,
+     fonttitle=\sffamily\bfseries\small,coltitle=c#2,colbacktitle=c#2Bg,
+     title={#3},attach boxed title to top left={yshift=-0.0mm},boxed title style={frame hidden,boxrule=0pt,left=0pt,top=0pt,bottom=0pt}]
+    \sffamily\footnotesize #4
+  \end{tcolorbox}}
+% cartão sem título
+\newcommand{\caixa}[3][\linewidth]{%
+  \begin{tcolorbox}[enhanced,width=#1,colback=c#2Bg,colframe=c#2!70,boxrule=0.5pt,arc=3pt,
+     left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=2pt,after skip=2pt]
+    \sffamily\small #3
+  \end{tcolorbox}}
+% passo numerado em círculo
+\newcommand{\passo}[2][cVerde]{\tikz[baseline=(n.base)]\node[circle,fill=#1,text=white,inner sep=1.6pt,font=\sffamily\bfseries\tiny](n){#2};}
+\newcommand{\sel}[2]{\tikz[baseline=(n.base)]\node[rounded corners=2pt,fill=#1,text=white,inner xsep=4pt,inner ysep=1.5pt,font=\sffamily\bfseries\tiny](n){#2};}
+\newcommand{\seta}{{\color{iffsubtext}\Large$\rightarrow$}}
+\newcommand{\ponto}[1]{\par\noindent\hangindent=0.9em\hangafter=1 {\color{cVerde}\textbullet}\ #1}
+\newcommand{\dado}[3]{\begin{minipage}[t]{0.3\linewidth}{\sffamily\bfseries\fontsize{26}{28}\selectfont\color{#1}#2}\\[-2pt]{\sffamily\scriptsize #3}\end{minipage}}
+\makeatother
+
+\begin{document}
+
+% ---- 1. capa ---------------------------------------------------------------
+\framecapa
+
+% ---- 2. Pergunta inicial ---------------------------------------------------
+\begin{frame}\frametitle{Todo dia: para onde vai o que descartamos?}\origem[cRoxo]{1. Introdução · Pergunta Inicial}
+\vspace{0.2cm}
+\begin{center}\caixa[0.55\linewidth]{Verde}{\centering\itshape\bfseries\large ``Todo dia, você joga coisas fora\ldots''}\end{center}
+\begin{columns}[T]
+\column{0.5\linewidth}
+\cartao{Roxo}{Depois da lixeira, para onde isso realmente vai?}{\centering
+  \passo{1}\ Sua casa\ \seta\ \passo[cCinza]{2}\ A lixeira\ \seta\ \passo[cRoxo]{?}\ Para onde vai?\par}
+{\sffamily\footnotesize\bfseries\color{cVerm}Fechar a tampa da lixeira gera a falsa impressão de que o objeto desapareceu e o problema acabou.}
+\column{0.45\linewidth}
+\cartao{Verm}{A Realidade Física do Rejeito}{{\sffamily\bfseries\fontsize{28}{30}\selectfont 0,724 kg}\\ \textbf{por habitante ao dia em Bom Jesus}\\[2pt]
+Viajam 67 km de rodovia até o aterro consorciado, sem triagem municipal (Bom Jesus do Itabapoana, 2024).}
+\end{columns}
+\gancho{resíduo ou rejeito?}
+\end{frame}
+
+% ---- 3. Resíduo versus rejeito --------------------------------------------
+\begin{frame}\frametitle{Resíduo versus rejeito na legislação}\origem{Lei n.º 12.305/2010 (Brasil, 2010)}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.47\linewidth}
+\cartao{Verde}{\faIcon{recycle}\ Resíduo Sólido}{\ponto{\textbf{Valor econômico:} viabilidade de reciclagem ou reuso.}\ponto{\textbf{Logística reversa:} retorno à cadeia produtiva.}\ponto{\textbf{Ciclo ativo:} reaproveitamento técnico e material.}}
+\column{0.47\linewidth}
+\cartao{Verm}{\faIcon{exclamation-triangle}\ Rejeito (Fim de Linha)}{\ponto{\textbf{Sem recuperação:} possibilidades esgotadas.}\ponto{\textbf{Destino único:} aterro sanitário licenciado.}\ponto{\textbf{Risco tóxico:} metais pesados contaminam o solo.}}
+\end{columns}
+\end{frame}
+
+% ---- 4. Metabolismo biológico ---------------------------------------------
+\begin{frame}\frametitle{A natureza gera lixo? O metabolismo biológico}\origem[cRoxo]{Ciclo Vivo versus Técnica}
+\vspace{0.2cm}
+\begin{columns}[T]
+\column{0.3\linewidth}\cartao{Verde}{\passo{1}\ Matéria Orgânica}{A folha cai sobre a serapilheira do solo.}
+\column{0.02\linewidth}\vspace{0.7cm}\seta
+\column{0.3\linewidth}\cartao{Verde}{\passo{2}\ Decomposição}{Fungos e bactérias fracionam a biomassa.}
+\column{0.02\linewidth}\vspace{0.7cm}\seta
+\column{0.3\linewidth}\cartao{Verde}{\passo{3}\ Renovação}{Vira húmus rico e alimenta novas plantas.}
+\end{columns}
+\vspace{0.4cm}
+\begin{tcolorbox}[enhanced,colback=cRoxoBg,colframe=cRoxo!70,boxrule=0pt,left=10pt,right=10pt,top=5pt,bottom=5pt,
+  borderline west={2.5pt}{0pt}{cRoxo},borderline east={2.5pt}{0pt}{cRoxo},halign=center]
+\sffamily\bfseries\itshape\normalsize ``Na natureza, nada se cria, nada se perde, tudo se transforma.''\\[2pt]
+\normalfont\sffamily\scriptsize O lixo moderno nasce de substâncias sintéticas sem enzima nem tempo geológico para absorção.
+\end{tcolorbox}
+\end{frame}
+
+% ---- 5. Poluição à contaminação -------------------------------------------
+\begin{frame}\frametitle{Da poluição à contaminação: a rota do dano}\origem{PMGIRS (Campos dos Goytacazes, 2024)}
+\begin{columns}[T]
+\column{0.235\linewidth}\cartao{Cinza}{\passo[cCinza]{01}\ Descarte Incorreto}{Lixo comum ou terreno baldio.}
+\column{0.235\linewidth}\cartao{Ambar}{\passo[cAmbar]{02}\ Quebra ou Calor}{Rompimento mecânico e queima.}
+\column{0.235\linewidth}\cartao{Verm}{\passo[cVerm]{03}\ Poluição Ambiental}{Lixiviação no solo e lençol freático.}
+\column{0.235\linewidth}\cartao{Roxo}{\passo[cRoxo]{04}\ Contaminação}{Bioacumulação em seres vivos.}
+\end{columns}
+\begin{columns}[T]
+\column{0.47\linewidth}\cartao{Ambar}{Poluição no Ecossistema}{Introdução de substâncias nocivas na água, no solo e no ar (queima de carcaças plásticas e ruído urbano).}
+\column{0.47\linewidth}\cartao{Verm}{Contaminação Biológica}{Quando ultrapassa o limiar de tolerância, entra na cadeia trófica (alimentos e água) e afeta a saúde humana.}
+\end{columns}
+\end{frame}
+
+% ---- 6. Seis categorias ----------------------------------------------------
+\begin{frame}\frametitle{As 6 categorias de lixo eletrônico}\origem{Decreto n.º 10.240/2020 (Brasil, 2020)}
+\vspace{0.2cm}
+\begin{columns}[T]
+\column{0.3\linewidth}\cartao{Verde}{\faIcon{mobile-alt}\ Smartphones}{Celulares e tablets portáteis.}\cartao{Roxo}{\faIcon{plug}\ Cabos e Fontes}{Carregadores e conectores.}
+\column{0.3\linewidth}\cartao{Verde}{\faIcon{desktop}\ Monitores}{Telas LED, LCD e tubos CRT.}\cartao{Roxo}{\faIcon{headphones}\ Áudio e Vídeo}{Periféricos e eletroportáteis.}
+\column{0.3\linewidth}\cartao{Verde}{\faIcon{snowflake}\ Linha Branca}{Refrigeração e climatização.}\cartao{Verm}{\faIcon{battery-half}\ Pilhas e Baterias}{Foco crítico de risco químico.}
+\end{columns}
+\end{frame}
+
+% ---- 7. Isto já foi sucata -------------------------------------------------
+\begin{frame}\frametitle{Isto já foi sucata: arte e decisão}\origem{Praia de Iracema · Fortaleza (CE)}
+\begin{columns}[c]
+\column{0.5\linewidth}
+{\color{cRoxo}\rule{0.6cm}{2pt}}\par\vspace{2pt}
+{\sffamily\bfseries\Large\color{cRoxo}``Alguém decidiu o destino dessa sucata.''}\par\vspace{4pt}
+{\sffamily\small Esculturas monumentais em metal reutilizado na Praia de Iracema, em Fortaleza (CE), transformam o descarte em expressão cultural (Elaborado pelos Autores, 2026).}
+\column{0.45\linewidth}\includegraphics[width=\linewidth]{img/escultura.png}
+\end{columns}
+\end{frame}
+
+% ---- 8. Tamanho do problema global ----------------------------------------
+\begin{frame}\frametitle{O tamanho do problema global}\origem[iffsubtext]{The Global E-waste Monitor (Baldé et al., 2024)}
+\vspace{0.3cm}
+\dado{cVerm}{62 Bi kg}{Gerados em 2022 (7,8 kg/habitante)}\hfill
+\dado{cVerde}{22,3\%}{Reciclados formalmente (13,8 Bi kg)}\hfill
+\dado{cAmbar}{82 Bi kg}{Projeção para 2030 (+32\% na década)}
+\vspace{0.5cm}
+\begin{tcolorbox}[enhanced,colback=white,colframe=black!15,boxrule=0.4pt,arc=3pt]
+\sffamily\scriptsize
+\begin{tikzpicture}[x=0.068\linewidth]
+  \node[anchor=east] at (0,0.8){Geração em 2022};\fill[cVerm](0.2,0.65) rectangle (7.6,0.95);\node[anchor=west,text=cVerm] at (7.7,0.8){62 Bi kg};
+  \node[anchor=east] at (0,0.1){Reciclagem formal};\fill[cVerde](0.2,-0.05) rectangle (1.65,0.25);\node[anchor=west,text=cVerde] at (7.7,0.1){13,8 Bi kg};
+  \node[anchor=east] at (0,-0.6){Projeção 2030};\fill[cAmbar](0.2,-0.75) rectangle (9.9,-0.45);\node[anchor=west,text=cAmbar] at (10.0,-0.6){82 Bi kg};
+\end{tikzpicture}
+\end{tcolorbox}
+\end{frame}
+
+% ---- 9. Do lixo à bateria --------------------------------------------------
+\begin{frame}\frametitle{Do lixo à bateria: cada degrau é mais perigoso}\origem[cAmbar]{Escala de Complexidade e Risco Toxicológico}
+\vspace{0.3cm}
+\caixa{Cinza}{\sel{cCinza}{1. Lixo comum}\quad Toda casa gera diariamente (resíduo orgânico e reciclável seco).}
+\caixa{Ambar}{\sel{cAmbar}{2. E-lixo (REEE)}\quad \textbf{62 bilhões de quilos} gerados no mundo em 2022 (Baldé \textit{et al.}, 2024).}
+\caixa{Verm}{\sel{cVerm}{3. Baterias}\quad \textbf{Chumbo, ácido, lítio e fogo:} concentração extrema de risco químico e térmico.}
+\end{frame}
+
+% ---- 10. A bateria no centro ----------------------------------------------
+\begin{frame}\frametitle{A bateria no centro: duas químicas e dois perigos}\origem{Resolução CONAMA n.º 401/2008 (CONAMA, 2008)}
+\begin{columns}[T]
+\column{0.47\linewidth}
+\cartao{Cinza}{Chumbo-Ácido \hfill \sel{cCinza}{12 V nominais}}{\ponto{\textbf{Uso:} veículos e sistemas \textit{no-break}.}\ponto{\textbf{Composição:} placas de chumbo e ácido sulfúrico.}\ponto{\textbf{Risco:} corrosão ácida e neurotoxicidade crônica.}\ponto{\textbf{Destino:} revendas automotivas (fora do PEV comum).}}
+\column{0.47\linewidth}
+\cartao{Verm}{Íon-Lítio \hfill \sel{cVerm}{3,7 V (pico 4,2 V)}}{\ponto{\textbf{Uso:} smartphones, notebooks e mobilidade leve.}\ponto{\textbf{Composição:} óxido de lítio/cobalto e grafite.}\ponto{\textbf{Risco:} fuga térmica (\textit{thermal runaway}) e incêndio.}\ponto{\textbf{Destino:} PEV do IFF com isolamento dos polos.}}
+\end{columns}
+\end{frame}
+
+% ---- 11. Estrutura da célula -----------------------------------------------
+\begin{frame}\frametitle{Estrutura interna da célula e fuga térmica}\origem{Segurança Química no PEV}
+\begin{columns}[c]
+\column{0.5\linewidth}
+\caixa{Verde}{\sffamily\bfseries\tiny Corte esquemático · Célula Íon-Lítio\par\vspace{2pt}
+\centering\begin{tikzpicture}[x=0.1\linewidth]
+ \fill[cAmbar](0,0) rectangle (0.5,1.6);\fill[cAzul!80](0.6,0) rectangle (2.4,1.6);\fill[cAmbar!60](2.5,0) rectangle (2.7,1.6);
+ \fill[cVerm](2.8,0) rectangle (4.6,1.6);\fill[black!30](4.7,0) rectangle (5.0,1.6);
+ \draw[cRoxo,thick,->](3.9,-0.2)--(0.7,-0.2);
+ \node[font=\tiny,anchor=north] at (0.8,-0.3){Cu + Ânodo};\node[font=\tiny,text=cAmbar,anchor=north] at (2.6,-0.3){Separador 20 µm};\node[font=\tiny,anchor=north] at (4.6,-0.3){Cátodo + Al};
+\end{tikzpicture}}
+\column{0.45\linewidth}
+{\sffamily\bfseries\color{cVerm}\small Fuga Térmica (Thermal Runaway)}\par\vspace{2pt}
+{\sffamily\footnotesize\ponto{\textbf{Janela segura:} entre 3,0 V e 4,2 V por célula.}\ponto{\textbf{Curto interno:} perfuração rompe o separador de 20 µm.}\ponto{\textbf{Protocolo PEV:} leito de vermiculita e fita nos polos.}}
+\end{columns}
+\end{frame}
+
+% ---- 12. Obsolescência -----------------------------------------------------
+\begin{frame}\frametitle{A obsolescência na prancheta e no código}\origem{Filosofia da Tecnologia (Cupani, 2016)}
+\begin{columns}[c]
+\column{0.55\linewidth}{\sffamily\small
+\ponto{\textbf{1920 · Cartel Phoebus:} lâmpadas limitadas a 1.000 horas.}\vspace{4pt}
+\ponto{\textbf{Desgaste químico:} perda natural após $\sim$500 ciclos de carga.}\vspace{4pt}
+\ponto{\textbf{Bloqueio de firmware:} software reduz CPU ou trava peças.}\vspace{4pt}
+\ponto{\textbf{Direito ao Reparo:} componentes colados impedem conserto.}}
+\column{0.4\linewidth}\cartao{Verde}{\faIcon{tools}\ Reuso antes da reciclagem}{Mutirões de reparo no IFF recuperam computadores para escolas e células 18650 para robótica.}
+\end{columns}
+\end{frame}
+
+% ---- 13. Cegueira estatística ---------------------------------------------
+\begin{frame}\frametitle{O dado que não existe: cegueira estatística local}\origem[cRoxo]{Diagnóstico Municipal · Bom Jesus do Itabapoana}
+\vspace{0.1cm}
+\begin{tcolorbox}[enhanced,colback=cVerdeBg,colframe=cVerde,boxrule=0.8pt,arc=4pt,halign=center]
+{\sffamily\bfseries\Large``Quantas baterias velhas dormem nas gavetas de Bom Jesus?''}\\[2pt]
+{\sffamily\bfseries\scriptsize\color{cVerm}Resposta oficial: não há mensuração nem registro no município.}
+\end{tcolorbox}
+\begin{columns}[T]
+\column{0.47\linewidth}\cartao{Verm}{\sel{cVerm}{NORMA PMGIRS (2024)}\ Lacuna de Dados}{O Plano Municipal não possui estimativa de pilhas e baterias portáteis; sem pesagem, células tóxicas vão ao aterro comum (Bom Jesus do Itabapoana, 2024).}
+\column{0.47\linewidth}\cartao{Verde}{\sel{cVerde}{SOLUÇÃO DO PEV}\ Amostragem no IFF}{Pesar e catalogar os lotes recolhidos no \textit{campus} gera os primeiros indicadores científicos para políticas públicas no Noroeste Fluminense.}
+\end{columns}
+\end{frame}
+
+% ---- 14. Rota de 67 km -----------------------------------------------------
+\begin{frame}\frametitle{Onde o lixo vai: a rota de 67 km até Campos}\origem{PMGIRS (Bom Jesus do Itabapoana, 2024) · Consórcio CIDENNF}
+\begin{columns}[T]
+\column{0.47\linewidth}
+\cartao{Verde}{Rota rodoviária}{\centering\textbf{Origem:} Bom Jesus (RJ)\quad{\sffamily\bfseries\Large\color{cAmbar}67 km}\quad\textbf{Destino:} CTR Campos\\[-1pt]{\tiny RJ-230 / BR-356}\par\raggedright\vspace{3pt}Com a usina de triagem desativada, carretas transportam o rejeito indiferenciado, expondo baterias a esmagamento e incêndio.}
+\column{0.47\linewidth}
+\cartao{Ambar}{Norma de Proximidade (PMGIRS)}{Boa prática técnica: aterros a até \textbf{50 km} da geração. Acima de \textbf{100 km} torna-se economicamente inviável (Bom Jesus do Itabapoana, 2024).}
+\cartao{Verde}{Consórcio Público CIDENNF}{Gestão regional compartilhada no Norte e Noroeste Fluminense para amortizar custos de transbordo.}
+\end{columns}
+\end{frame}
+
+% ---- 15. Quem cuida do lixo ------------------------------------------------
+\begin{frame}\frametitle{Quem cuida do lixo? Responsabilidade compartilhada}\origem{PNRS (Brasil, 2010) · INEA (2019)}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.47\linewidth}\cartao{Cinza}{\passo[cAzul]{1}\ União e Estado}{INEA dispensa licença para PEV sem desmonte.}\cartao{Roxo}{\passo[cRoxo]{3}\ Fabricantes e Comércio}{Logística reversa via Green Eletron e ABREE.}
+\column{0.47\linewidth}\cartao{Cinza}{\passo[cCinza]{2}\ Município e CIDENNF}{Coleta regular e transbordo regional consorciado.}\cartao{Verde}{\passo{4}\ Cidadão e Comunidade}{Segregação consciente fora da lixeira comum.}
+\end{columns}
+\end{frame}
+
+% ---- 16. Microfone ---------------------------------------------------------
+\begin{frame}\frametitle{Quando ninguém conserta: estudo de caso}\origem[cVerm]{Microfone Condenado por Falta de Peça}
+\vspace{0.1cm}
+\begin{tcolorbox}[enhanced,colback=cVermBg,colframe=cVerm!60,boxrule=0pt,borderline west={2.5pt}{0pt}{cVerm},borderline east={2.5pt}{0pt}{cVerm},halign=center]
+{\sffamily\bfseries\large\itshape\color{cVerm}``Programada quer dizer pensada.''}\\
+{\sffamily\scriptsize Um microfone com cápsula e carcaça intactas foi descartado porque a fabricante não vende a membrana de reposição nem o conector proprietário.}
+\end{tcolorbox}
+\begin{columns}[T]
+\column{0.47\linewidth}\cartao{Cinza}{\faIcon{tag}\ A Lógica do Descarte}{Comprar um aparelho novo torna-se mais barato que pagar horas técnicas de bancada especializada.}
+\column{0.47\linewidth}\cartao{Verde}{\faIcon{tools}\ A Engenharia do Reuso}{Componentes analógicos, potenciômetros e transdutores são reaproveitados em protótipos de laboratório do IFF.}
+\end{columns}
+\end{frame}
+
+% ---- 17. Correios ----------------------------------------------------------
+\begin{frame}\frametitle{A novidade dos Correios e o limite das baterias}\origem{Coleta Postal Nacional (Mercado \& Consumo, 2026)}
+\begin{columns}[T]
+\column{0.45\linewidth}\includegraphics[width=\linewidth]{img/correios.png}
+\column{0.5\linewidth}
+\cartao{Verm}{Limite operacional dos Correios}{Agências recebem eletrônicos de até 30 kg, mas excluem pilhas e baterias avulsas pelo risco de fogo na triagem e ausência de AVCB (Mercado \& Consumo, 2026).}
+\cartao{Verde}{Resposta do PEV no Campus Bom Jesus}{Atua no elo desatendido: acolhe baterias em coletor incombustível com transporte homologado ao IFF Guarus (INEA, 2019).}
+\end{columns}
+\end{frame}
+
+% ---- 18. A proposta --------------------------------------------------------
+\begin{frame}\frametitle{A PROPOSTA: PEV e triagem sem desmonte}\origem[cRoxo]{2. Metodologia · Resolução INEA n.º 183/2019 (INEA, 2019)}
+\begin{columns}[T]
+\column{0.47\linewidth}\cartao{Verde}{\faIcon{map-marker-alt}\ Ponto Piloto no IFF Bom Jesus}{\ponto{\textbf{Coletor seguro:} recepção de pilhas, baterias e pequenos eletrônicos.}\ponto{\textbf{Parceria regional:} transbordo ao Projeto Circuito Verde (IFF Guarus).}\ponto{\textbf{Gestão pedagógica:} operação contínua pelo curso de Meio Ambiente.}}
+\column{0.47\linewidth}\cartao{Roxo}{\faIcon{shield-alt}\ Protocolo Sem Desmonte e MTR}{\ponto{\textbf{Isolamento e contenção:} fita nos polos e leito de vermiculita/areia seca.}\ponto{\textbf{Sem abertura de carcaças:} chumbo automotivo vai às revendas.}\ponto{\textbf{Rastreabilidade legal:} saída auditada via MTR eletrônico/INEA.}}
+\end{columns}
+\end{frame}
+
+% ---- 19. Integração pedagógica --------------------------------------------
+\begin{frame}\frametitle{Do objetivo ao método: integração pedagógica}\origem{4 Eixos Disciplinares do IFF}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.47\linewidth}
+\cartao{Verde}{\faIcon{leaf}\ Gestão e Ciências do Ambiente}{Implantação e rotulagem do PEV, protocolo sem desmonte (INEA 183) e indicadores na bacia hidrográfica.}
+\cartao{Ambar}{\faIcon{microchip}\ Eletrônica Digital e Computação}{Seleção de células 18650 para robótica, diagnóstico de fontes e doação de computadores a escolas.}
+\column{0.47\linewidth}
+\cartao{Cinza}{\faIcon{cog}\ Ciência dos Materiais e Hardware}{Desmontagem didática de polímeros, metais nobres em placas e exposição física das peças internas.}
+\cartao{Roxo}{\faIcon{book}\ Filosofia da Ciência e Tecnologia}{Crítica à neutralidade técnica (Cupani, 2016), Princípio Responsabilidade (Jonas, 2006) e curadoria audiovisual.}
+\end{columns}
+\end{frame}
+
+% ---- 20. Ciclo operacional -------------------------------------------------
+\begin{frame}\frametitle{Ciclo operacional do PEV: Bom Jesus a Guarus}\origem{Parceria Circuito Verde (Projeto Circuito Verde, 2026)}
+\vspace{0.2cm}
+\begin{columns}[T]
+\column{0.22\linewidth}\cartao{Verde}{\passo{01}\ Triagem IFF BJI}{Coleta, pesagem e guarda segura.}
+\column{0.22\linewidth}\cartao{Ambar}{\passo[cAmbar]{02}\ Contenção Inerte}{Células críticas em vermiculita.}
+\column{0.22\linewidth}\cartao{Roxo}{\passo[cRoxo]{03}\ Transbordo MTR}{Transporte institucional rastreado.}
+\column{0.22\linewidth}\cartao{Verde}{\passo{04}\ Circuito Verde}{Desmonte técnico no IFF Guarus.}
+\end{columns}
+\caixa{Cinza}{\textbf{Continuidade institucional:} alunos do curso técnico em Meio Ambiente assumem o monitoramento contínuo dos coletores.}
+\end{frame}
+
+% ---- 21. Caixa-preta -------------------------------------------------------
+\begin{frame}\frametitle{Exposição e conscientização: abrindo a caixa-preta}\origem[cRoxo]{Desmistificação Tecnológica no Campus}
+\begin{columns}[c]
+\column{0.45\linewidth}
+\caixa{Roxo}{{\color{cRoxo}\rule{0.6cm}{2pt}}\par{\sffamily\bfseries\large\color{cRoxo}Conscientização pelo contato visual}\par\vspace{3pt}\normalfont\sffamily\footnotesize Abrir o aparelho revela o cobalto, o lítio e o ácido do cotidiano, transformando o resíduo invisível em responsabilidade coletiva.}
+\column{0.5\linewidth}
+\cartao{Verde}{\faIcon{mobile-alt}\ 1. O Aparelho}{Exposto em camadas abertas para leitura estrutural.}
+\cartao{Verm}{\faIcon{battery-half}\ 2. As Baterias}{Comparação direta entre chumbo-ácido e íon-lítio.}
+\cartao{Ambar}{\faIcon{microchip}\ 3. A Placa-Mãe}{Identificação de metais nobres e componentes reutilizáveis.}
+\end{columns}
+\end{frame}
+
+% ---- 22. Cronograma --------------------------------------------------------
+\begin{frame}\frametitle{Do plano à prática: etapas de execução}\origem{Cronograma 2026--2027}
+\vspace{0.3cm}
+\caixa{Roxo}{\sel{cRoxo}{Fase 1 · Nov./2026}\quad Apresentação na disciplina de Filosofia, publicação do Guia Web e panfleto educativo A4.}
+\caixa{Ambar}{\sel{cAmbar}{Fase 2 · Dez./2026}\quad Homologação do local do PEV na portaria do \textit{campus} e confecção do coletor seguro.}
+\caixa{Verde}{\sel{cVerde}{Fase 3 · Fev./2027}\quad Início da coleta de pilhas e baterias e transferência operacional para a turma de Meio Ambiente.}
+\caixa{Cinza}{\sel{cAzul}{Fase 4 · Contínua}\quad Envio periódico dos lotes via MTR para o Projeto Circuito Verde em Campos dos Goytacazes.}
+\end{frame}
+
+% ---- 23. Plataforma web ----------------------------------------------------
+\begin{frame}\frametitle{Plataforma web oficial e rota regional}\origem[cRoxo]{Licença Aberta MIT · Replicável em Outros Campi}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.3\linewidth}\cartao{Verde}{\faIcon{list-alt}\ Catálogo Técnico com 65 Itens}{Triagem detalhada para pilhas, baterias Li-Po, vapes, periféricos, placas e eletrodomésticos.}
+\column{0.3\linewidth}\cartao{Roxo}{\faIcon{map-marked-alt}\ Cartografia e Rota Leaflet (67 km)}{Traçado rodoviário (RJ-230/BR-356) interligando o PEV Bom Jesus ao Projeto Circuito Verde (Guarus).}
+\column{0.3\linewidth}\cartao{Ambar}{\faIcon{balance-scale}\ Base Jurídica Consolidada}{Normas INEA n.º 183/2019, CONAMA n.º 401/2008, ANVISA e PNRS (Lei n.º 12.305/2010).}
+\end{columns}
+\end{frame}
+
+% ---- 24. ODS ---------------------------------------------------------------
+\begin{frame}\frametitle{Agenda 2030 da ONU: metas globais}\origem[iffsubtext]{Objetivos de Desenvolvimento Sustentável (ONU, 2015)}
+\vspace{0.4cm}
+\begin{columns}[T]
+\column{0.185\linewidth}\cartao{Verde}{ODS 3 · Saúde}{Meta 3.9: reduzir risco químico.}
+\column{0.185\linewidth}\cartao{Verm}{ODS 4 · Educação}{Meta 4.7: prática sustentável.}
+\column{0.185\linewidth}\cartao{Ambar}{ODS 11 · Cidades}{Meta 11.6: gestão de resíduos.}
+\column{0.185\linewidth}\cartao{Ambar}{ODS 12 · Consumo}{Metas 12.4 e 12.5: reuso.}
+\column{0.185\linewidth}\cartao{Cinza}{ODS 17 · Parcerias}{Meta 17.17: rede IFF.}
+\end{columns}
+\end{frame}
+
+% ---- 25. Mensagem para levar ----------------------------------------------
+\begin{frame}\frametitle{O que você pode fazer: mensagem para levar}\origem[cRoxo]{3. Para Levar · Responsabilidade Prática}
+\caixa{Verde}{{\sffamily\bfseries\Large\color{cVerde}``Conscientizar começa por quem tem a bateria na mão.''}\\[2pt]{\scriptsize A cadeia regional de triagem e reciclagem depende do gesto inicial de não misturar ao lixo comum.}}
+\begin{columns}[T]
+\column{0.3\linewidth}\cartao{Verm}{\faIcon{home}\ Em Casa: Risco Químico}{Não jogue no lixo comum. Isole os polos com fita e nunca perfure células de lítio.}
+\column{0.3\linewidth}\cartao{Roxo}{\faIcon{store}\ No Comércio: Devolução}{Exija a logística reversa pós-consumo prevista na PNRS e CONAMA n.º 401/2008.}
+\column{0.3\linewidth}\cartao{Verde}{\faIcon{university}\ No IFF: PEV Comunitário}{Ponto seguro (INEA 183/2019) integrado à rota do Circuito Verde de Guarus.}
+\end{columns}
+\end{frame}
+
+% ---- 26. Curadoria ---------------------------------------------------------
+\begin{frame}\frametitle{Curadoria: cinema, filosofia e extensão}\origem[cRoxo]{4. Curadoria · ABNT NBR 10520:2023}
+\begin{columns}[T]
+\column{0.47\linewidth}\cartao{Roxo}{\faIcon{film}\ Cinema, Ficção e Arte Crítica}{\ponto{\textbf{MAN} (Cutts, 2013): animação sobre consumo predatório (02:50--03:35).}\ponto{\textbf{Star Wars: O Despertar da Força} (2015) e \textbf{WALL-E} (Stanton, 2008).}\ponto{\textbf{Ilha das Flores} (Furtado, 1989) e \textbf{Estamira} (Prado, 2004).}\ponto{\textbf{Comprar, Tirar, Comprar} (Dannoritzer, 2010)}\ponto{\textbf{A História das Coisas} (Leonard, 2007)}\ponto{\textbf{Gachiakuta} (Urana; Andou, 2024)}}
+\column{0.47\linewidth}\cartao{Verde}{\faIcon{book-open}\ Sociedade, Filosofia e Extensão}{\ponto{\textbf{Projeto Circuito Verde} (2026; Mendes \textit{et al.}, 2025): extensão parceira no IFF Guarus.}\ponto{\textbf{Hans Jonas} (2006) e \textbf{Alberto Cupani} (2016): ética e técnica.}\ponto{\textbf{Zygmunt Bauman} (2005) e \textbf{Byung-Chul Han} (2022): refugo e não-coisas.}\ponto{\textbf{AMBIENCAST \#07} (Thaumacast, 2024).}}
+\end{columns}
+\end{frame}
+
+% ---- 27. Referências -------------------------------------------------------
+\begin{frame}\frametitle{Referências}
+\begingroup\sffamily\fontsize{4.6}{5.3}\selectfont\setlength{\parskip}{1.2pt}\raggedright
+\begin{columns}[T]
+\column{0.47\linewidth}
+{\bfseries\color{cVerde}LIVROS E ARTIGOS}\par\hrule\vspace{1pt}
+BALDÉ, Cornelis P. \textit{et al}. \textbf{The Global E-waste Monitor 2024}. Genebra; Bonn: ITU; UNITAR, 2024.\par
+BAUMAN, Zygmunt. \textbf{Vidas desperdiçadas}. Tradução: Carlos Alberto Medeiros. Rio de Janeiro: Jorge Zahar, 2005.\par
+CUPANI, Alberto. \textbf{Filosofia da tecnologia}: um convite. 3. ed. Florianópolis: Editora da UFSC, 2016.\par
+HAN, Byung-Chul. \textbf{Não-coisas}: reviravoltas do mundo da vida. Tradução: Rafael Rodrigues Garcia. Petrópolis: Vozes, 2022.\par
+JONAS, Hans. \textbf{O princípio responsabilidade}: ensaio de uma ética para a civilização tecnológica. Rio de Janeiro: Contraponto; Ed. PUC-Rio, 2006.\par
+MENDES, Luiz Fernando Rosa \textit{et al}. Circuito Verde: ressignificando o e-lixo. \textbf{Revista de Extensão UENF}, v. 10, p. e025002, 2025.\par
+REALE, Miguel. \textbf{Filosofia do direito}. 19. ed. São Paulo: Saraiva, 2002.\par
+URANA, Kei; ANDOU, Hideyoshi. \textbf{Gachiakuta}. [S. l.]: Panini, 2024. v. 1. Mangá.\par
+\vspace{2pt}{\bfseries\color{cVerde}LEGISLAÇÃO E DOCUMENTOS INSTITUCIONAIS}\par\hrule\vspace{1pt}
+BRASIL. Lei n.º 12.305, de 2 de agosto de 2010. Institui a Política Nacional de Resíduos Sólidos. \textbf{Diário Oficial da União}: seção 1, Brasília, DF, 3 ago. 2010.\par
+BRASIL. Decreto n.º 10.240, de 12 de fevereiro de 2020. Regulamenta a logística reversa de produtos eletroeletrônicos. \textbf{Diário Oficial da União}: seção 1, Brasília, DF, 13 fev. 2020.\par
+CONAMA. Resolução n.º 401, de 4 de novembro de 2008. Critérios para gerenciamento de pilhas e baterias. \textbf{Diário Oficial da União}: seção 1, Brasília, DF, 5 nov. 2008.\par
+INEA. Resolução INEA n.º 183, de 18 de outubro de 2019. Dispõe sobre dispensa de licenciamento ambiental para PEV sem desmonte. Rio de Janeiro: INEA, 2019.\par
+BOM JESUS DO ITABAPOANA. \textbf{Plano Municipal de Gestão Integrada de Resíduos Sólidos (PMGIRS)}. Bom Jesus do Itabapoana: Prefeitura Municipal, 2024.\par
+CONSÓRCIO DE GESTÃO DE RESÍDUOS. \textbf{Plano Municipal de Gestão Integrada de Resíduos Sólidos de Campos dos Goytacazes}: Produto 07, versão final. Campos dos Goytacazes: Prefeitura Municipal, 2024.\par
+LNA. \textbf{LNA alerta para poluição luminosa e lixo espacial}. Itajubá: MCTI, 2026.\par
+ONU. \textbf{Transformando nosso mundo}: a Agenda 2030 para o Desenvolvimento Sustentável. Nova York: ONU, 2015.\par
+\column{0.47\linewidth}
+{\bfseries\color{cVerde}FILMES, VÍDEOS E PODCASTS}\par\hrule\vspace{1pt}
+A HISTÓRIA das coisas (\textit{The Story of Stuff}). Direção: Louis Fox. Berkeley: Free Range Studios, 2007. Documentário.\par
+AVENIDA Brasil. Direção: Amora Mautner; José Luiz Villamarim; Ricardo Waddington. Rio de Janeiro: Rede Globo, 2012. Telenovela.\par
+COMPRAR, tirar, comprar: la historia secreta de la obsolescencia programada. Direção: Cosima Dannoritzer. Espanha; França: Media 3.14; Article Z, 2010. Documentário.\par
+CUTTS, Steve. \textbf{MAN}. [S. l.]: End Times, 2013. 1 vídeo (3 min 36 s). YouTube.\par
+ESTAMIRA. Direção: Marcos Prado. Rio de Janeiro: Zazen Produções, 2004. Documentário.\par
+ILHA das Flores. Direção: Jorge Furtado. Porto Alegre: Casa de Cinema de Porto Alegre, 1989. Curta-metragem.\par
+STAR WARS: O Despertar da Força. Direção: J. J. Abrams. Los Angeles: Lucasfilm; Bad Robot Productions; Walt Disney Studios Motion Pictures, 2015. 1 DVD (136 min).\par
+THAUMACAST. \textbf{AMBIENCAST \#07}: REDI e os caminhos para a adaptação climática na região do Itabapoana. [S. l.]: Thaumacast, 2024. Podcast em vídeo (YouTube).\par
+WALL-E. Direção: Andrew Stanton. Produção: Pixar Animation Studios; Walt Disney Pictures, 2008. Filme de animação.\par
+\vspace{2pt}{\bfseries\color{cVerde}FONTES DIGITAIS E MATERIAIS PRÓPRIOS}\par\hrule\vspace{1pt}
+MERCADO \& CONSUMO. Agências dos Correios passam a recolher lixo eletrônico gratuitamente em todo o País. São Paulo, 14 out. 2026.\par
+PROJETO CIRCUITO VERDE. \textbf{Circuito Verde (@proj.circuitoverde)}. Instagram, 2026. Disponível em: https://www.instagram.com/proj.circuitoverde/. Acesso em: 9 nov. 2026.\par
+TV BRASIL. \textbf{Agências dos Correios iniciam coleta de lixo eletrônico em todo o Brasil}. Brasília, DF: EBC, out. 2026.\par
+ELABORADO PELOS AUTORES. Material fotográfico próprio: esculturas metálicas na Praia de Iracema, Fortaleza (CE). Acervo dos autores, 2026.\par
+\end{columns}
+\endgroup
+\end{frame}
+
+% ---- 28. Encerramento ------------------------------------------------------
+\frameencerramento{bento.neto@gsuite.iff.edu.br · b.rainha@gsuite.iff.edu.br · p.h.miranda1712@gmail.com · pedroiff0@gmail.com}{elixo.phrandrade.com}{img/img66.png}
+
+\end{document}

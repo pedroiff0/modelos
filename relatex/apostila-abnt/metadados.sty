@@ -1,0 +1,121 @@
+% =============================================================================
+% METADADOS.STY — FOLHA DE PREENCHIMENTO DIRETO DO ESTUDANTE
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{metadados}[2026/09/28 v1.0 Chamadas de Metadados do Estudante - IFFlu]
+%%
+%% Copyright (C) 2026 by Pedro Henrique Rocha de Andrade
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   https://www.latex-project.org/lppl.txt
+%% and version 1.3c or later is part of all distributions of LaTeX
+%% version 2005/12/01 or later.
+%%
+%% This work has the LPPL maintenance status "maintained".
+%%
+%% The Current Maintainer of this work is Pedro Henrique Rocha de Andrade.
+%%
+
+% --- SUAS VARIÁVEIS CIENTÍFICAS ---
+\providecommand{\feh}{[Fe/H]}
+\providecommand{\mgfe}{[Mg/Fe]}
+\providecommand{\teff}{$T_{\text{eff}}$}
+\providecommand{\logg}{$\log g$}
+\providecommand{\sel}{s$^{-1}$}
+\providecommand{\estrela}{$\bigstar$s }
+
+% --- CONFIGURAÇÕES COMPORTAMENTAIS DO DOCUMENTO (sim | nao) ---
+% \tipo NÃO é fixado aqui: cada classe (ifftese ou iffrelatorio) define o seu
+% padrão. Para refinar: \tipo{tcc} (ifftese); \tipo{relatorio},
+% \tipo{relatoriotecnico} ou \tipo{relatoriocientifico} (iffrelatorio).
+% Valores abaixo = padrões. Copie este arquivo para o projeto para alterá-los.
+\sumarioescada{nao}      % sumário em escada (indentação hierárquica)
+\numeracaoPorSecao{nao}  % figuras/tabelas numeradas por seção (2.1, 2.2...)
+\cabecalho{nao}          % cabeçalho das páginas
+\rodape{nao}             % rodapé das páginas
+\corlink{sim}            % links e citações coloridos
+\legendacurta{nao}       % legenda curta nas listas de figuras/tabelas
+\capaiff{nao}            % capa padrão do IFF
+\figuracaminho{img}      % pasta das imagens
+\frenteVerso{sim}        % impressão frente e verso
+\numero{1}
+
+%% AUTOR
+\aluno{}
+\abreviaturanome{}
+\abreviaturanomecompleto{}
+\email{\href{mailto:pedroiff0@gmail.com}{pedroiff0@gmail.com}}
+
+%% CURSO
+\ano{2026}
+\instituicao{Instituto Federal de Ciência, Tecnologia e Educação Fluminense}
+\shortinstituicao{Instituto Federal Fluminense}
+\siglainstituicao{IFF}
+\curso{Bacharelado em Engenharia de Computação}
+\areaconcentracao{Engenharia de Computação}
+\disciplinaFormatada{Material de referência do curso}
+\estado{RJ}
+\estadocompleto{Rio de Janeiro}
+\local{Bom Jesus do Itabapoana}
+\campus{\textit{Campus} \tcc@local}
+
+\professor{}
+\abrevprof{}
+
+%% TITULOS
+\titulo{}
+\subtitulo{}
+\tituloingles{}
+\subtituloingles{}
+\shortitulo{}
+\shortitle{}
+\palavraschave{}
+\keywords{}
+
+%% Ficha Catalografica
+\equipe{}
+\coord{}
+\pesquisadores{}
+\bolsistas{}
+
+%% BANCA EXAMINADORA
+\orientador{}
+\abreviaturaorientador{}
+\siglainstituicaoorientador{}
+\coorientador{}
+\siglainstituicaocoorientador{}
+\coorientadorsegundo{}
+\siglainstituicaocoorientadorsegundo{}
+\membrobancaum{}
+\siglainstituicaomembroum{}
+\membrobancadois{}
+\siglainstituicaomembrodois{}
+\dataaprovacao{\today} % ou a data que quiser
+
+% Identificação para Relatórios Técnicos/Científicos (não mexer!)
+\dadosrelatorio{Dados do relatório técnico e/ou científico}
+\classificacaoseguranca{}
+\tiporelatorio{}
+\datarelatorio{}
+\numeroprojeto{}
+\resumotexto{}
+\palavraschavesrel{}
+\edicao{}
+\versao{}
+\numpaginas{}
+\numclassificacao{}
+\issn{}
+\tiragem{}
+\preco{}
+\observacoes{}
+
+% Dados Específicos para Catalogação
+\tccCodigo{}
+\tccBiblioteca{Biblioteca Anton Dakitsch}
+\tccBib{CIP -- Catalogação na Publicação}
+\tccSistema{Elaborada pelo Sistema de Geração Automática de Ficha Catalográfica da Biblioteca Anton Dakitsch do IFF com os dados fornecidos pelo(a) autor(a)}
+
+\endinput

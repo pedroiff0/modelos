@@ -1,0 +1,21 @@
+{
+  "label": "Resumo EAMC",
+  "labelEn": "EAMC abstract",
+  "category": "evento",
+  "order": 11,
+  "description": "Resumo expandido do EAMC (classe do evento).",
+  "descriptionEn": "EAMC extended abstract (event class).",
+  "fields": [
+    {
+      "macro": "title",
+      "label": "Título do resumo",
+      "labelEn": "Abstract title",
+      "targets": [
+        [
+          "title",
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+\section{INTRODUÇÃO}
+
+Esta apostila é o material de aula do curso de \LaTeX{} e Escrita Acadêmica do IFFlu, \textit{Campus} Bom Jesus do Itabapoana. Ela foi escrita para quem está começando em \textbf{três frentes ao mesmo tempo}: a escrita acadêmica, o \LaTeX{} e a interface do ReLaTeX. Você não precisa saber nada de nenhuma delas. Leia este capítulo na ordem; os capítulos seguintes, sobre as normas da ABNT, ficam muito mais simples depois dele.
+
+\begin{nota}
+\textbf{Princípio fundamental: você só escreve o conteúdo.} As normas da ABNT, as regras do IBGE para tabelas, as margens, a paginação e o visual institucional são aplicados automaticamente pela classe do IFF. Este capítulo funciona como o manual de uso do ReLaTeX: mostra como organizar o projeto, preencher os seus dados, ajustar as opções e inserir figuras, tabelas e citações com um comando só.
+\end{nota}
+
+\subsection{Para quem é e como estudar}
+
+O caminho recomendado tem quatro passos, e cada um corresponde a uma seção deste capítulo:
+
+\begin{enumerate}
+  \item entender o que é um texto acadêmico e por que ele segue normas (seção~\ref{sec:escrita});
+  \item entender o que é o \LaTeX{} e como ele difere de um editor como o Word (seção~\ref{sec:latex});
+  \item conhecer o ReLaTeX, onde o \LaTeX{} roda no navegador (seção~\ref{sec:relatex});
+  \item só então aplicar as normas da ABNT, com os exemplos dos capítulos seguintes.
+\end{enumerate}
+
+\begin{dica}
+Estude com o ReLaTeX aberto em outra aba. Cada exemplo desta apostila foi feito para ser copiado, colado no seu projeto e alterado. Errar faz parte: o \LaTeX{} mostra o erro e a linha onde ele está.
+\end{dica}
+
+\subsection{Escrita acadêmica: o essencial antes de começar}\label{sec:escrita}
+
+\textbf{Texto acadêmico} é o texto escrito para comunicar um estudo a outras pessoas da comunidade científica: trabalhos de disciplina, relatórios, artigos, trabalhos de conclusão de curso, dissertações e teses. Ele se diferencia de um texto comum em quatro pontos.
+
+\begin{description}
+  \item[Objetividade.] Frases claras e diretas, um assunto por parágrafo, sem rodeios. Prefira a terceira pessoa e evite gírias e opiniões sem apoio.
+  \item[Fundamentação.] Cada afirmação importante se apoia em uma fonte confiável (livro, artigo, norma, relatório oficial). É a fonte, e não o \textquotedblleft acho que\textquotedblright, que sustenta o argumento.
+  \item[Rastreabilidade.] O leitor precisa conseguir encontrar a fonte. Por isso existem a \textbf{citação} no texto (autor e ano) e a \textbf{lista de referências} no fim, com os dados completos de cada obra.
+  \item[Padronização.] A forma do documento (capa, margens, fonte, numeração das seções, sumário) segue normas, para que qualquer leitor saiba onde encontrar cada parte.
+\end{description}
+
+\subsubsection{A estrutura de um trabalho}
+
+Quase todo trabalho acadêmico se organiza em três blocos:
+
+\begin{itemize}
+  \item \textbf{pré-textuais}: capa, folha de rosto, resumo, abstract, listas e sumário, tudo o que vem antes do texto;
+  \item \textbf{textuais}: introdução, desenvolvimento e conclusão, que é o texto propriamente dito;
+  \item \textbf{pós-textuais}: referências e, quando houver, glossário, apêndices e anexos.
+\end{itemize}
+
+No ReLaTeX os pré e pós-textuais são montados por você a partir dos metadados (título, autoria, resumo\ldots); você escreve o bloco textual.
+
+\subsubsection{Citar e referenciar}
+
+Citar é indicar no texto de onde veio uma ideia. Há dois jeitos de usar a fonte:
+
+\begin{itemize}
+  \item \textbf{citação direta}: você copia as palavras exatas do autor, entre aspas, com a página;
+  \item \textbf{citação indireta}: você explica a ideia com as suas palavras e indica o autor e o ano.
+\end{itemize}
+
+Usar a ideia de alguém sem indicar a fonte é \textbf{plágio}, mesmo quando as palavras são suas. A regra de ouro: \emph{se a informação não é sua nem de conhecimento comum, cite}. O capítulo sobre a NBR 10520 trará as regras de citação; o capítulo sobre a NBR 6023, que já está pronto, mostra como escrever a lista de referências.
+
+\begin{nota}
+No sistema autor-data, usado nesta apostila, a citação mostra o sobrenome e o ano, como \textit{(Luck, 2010)}, e a lista de referências no fim do trabalho traz os dados completos da obra.
+\end{nota}
+
+\subsubsection{Boas práticas de escrita}
+
+\begin{itemize}
+  \item Planeje antes de escrever: defina o tema, o problema e o objetivo em uma ou duas frases.
+  \item Escreva parágrafos curtos, com uma ideia central e uma frase de abertura clara.
+  \item Releia em voz alta e corte o que não acrescenta nada.
+  \item Registre a fonte \textbf{no momento em que a lê}, não no fim do trabalho. No ReLaTeX isso significa já criar a entrada no arquivo de referências.
+  \item Guarde cópias: o ReLaTeX mantém o histórico do projeto, mas baixe o \texttt{.zip} nas entregas importantes.
+\end{itemize}
+
+\subsection{O que é o \LaTeX{}}\label{sec:latex}
+
+O \LaTeX{} (lê-se \textit{lá-tec} ou \textit{lei-tec}) é um sistema de preparação de documentos. Em vez de formatar o texto com o mouse, como no Word, você escreve o \textbf{conteúdo} em um arquivo de texto, marca a \textbf{estrutura} com comandos e um programa, o \emph{compilador}, gera o PDF. A formatação (margens, fontes, numeração, sumário, referências) vem pronta das classes e estilos, e se aplica igual em todo o documento.
+
+\subsubsection{Fluxo de trabalho}
+
+\begin{enumerate}
+  \item Você escreve em arquivos \texttt{.tex} (texto) e \texttt{.bib} (referências).
+  \item Você manda \textbf{compilar}.
+  \item O \LaTeX{} lê tudo, monta o documento e gera o PDF, além de um \emph{log} com avisos e erros.
+  \item Você olha o PDF, corrige o que precisa e compila de novo.
+\end{enumerate}
+
+\subsubsection{Como é um arquivo \LaTeX{}}
+
+Um comando começa com barra invertida (\verb|\|). Alguns recebem um argumento entre chaves. Um \textbf{ambiente} abre com \verb|\begin{nome}| e fecha com \verb|\end{nome}|. O símbolo \verb|%| inicia um comentário, que o \LaTeX{} ignora. Um exemplo mínimo de trecho de texto:
+
+\begin{entradabib}
+\section{Introducao}
+
+Este trabalho trata da \textbf{escrita academica}. Segundo Luck
+\cite{luck2010}, a gestao escolar exige \emph{planejamento}.
+
+% isto e um comentario: nao aparece no PDF
+
+\begin{itemize}
+  \item primeiro item;
+  \item segundo item.
+\end{itemize}
+\end{entradabib}
+
+\noindent Os comandos mais usados no dia a dia são:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Comando} & \textbf{Para que serve} \\ \midrule
+\verb|\section{Título}| & seção numerada (\verb|\subsection| e \verb|\subsubsection| para níveis abaixo) \\
+\verb|\textbf{texto}| & negrito \\
+\verb|\emph{texto}| & ênfase (itálico) \\
+\verb|\cite{chave}| & citação de uma entrada do arquivo \texttt{.bib} \\
+\verb|\label{x}| e \verb|\ref{x}| & marcar um ponto e referenciar o seu número \\
+\verb|\footnote{texto}| & nota de rodapé \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{cuidado}
+Alguns caracteres têm significado especial no \LaTeX{}: \verb|\ { } % & # $ _ ^ ~|. Para escrever um deles no texto, coloque uma barra antes (por exemplo, \verb|\%| e \verb|\&|). Esquecer essa barra é uma das causas mais comuns de erro de compilação.
+\end{cuidado}
+
+\subsubsection{Classes, pacotes e metadados}
+
+O início de todo documento declara a \textbf{classe}, que define o visual e a estrutura (por exemplo, \verb|\documentclass{ifftese}| para trabalhos de conclusão, relatórios e apostilas do IFF). Os \textbf{pacotes} acrescentam recursos. Os \textbf{metadados} são os dados do trabalho (título, autor, curso, resumo), escritos uma vez e usados na capa, na folha de rosto e nas demais páginas. Neste curso, a classe, os pacotes e o estilo de referências já vêm configurados pelo ReLaTeX.
+
+\subsection{O ReLaTeX: o \LaTeX{} no navegador}\label{sec:relatex}
+
+O \textbf{ReLaTeX} é o ambiente de escrita \LaTeX{} do IFF, que roda no navegador. Você não instala nada: o ReLaTeX guarda seus projetos, compila o documento e mostra o PDF ao lado do texto. Ele já traz as classes do IFF (\texttt{ifftese}, \texttt{iffrelatorio}, \texttt{iffartigo}, \texttt{iffposter} e \texttt{iffslides}) e o estilo de referências da ABNT.
+
+\subsubsection{Acesso}
+
+O acesso é restrito a e-mails institucionais autorizados. Use o seu cadastro no ReLaTeX para entrar. Depois do login você chega à lista de \textbf{Projetos}, que reúne todos os seus trabalhos.
+
+\subsubsection{Criar um projeto novo}
+
+\begin{enumerate}
+  \item Na lista de projetos, escolha \textbf{Novo projeto}.
+  \item Em \textbf{Classe do documento}, escolha o tipo de trabalho (TCC, relatório, artigo, pôster, slides).
+  \item Preencha os \textbf{metadados}: título, autoria, curso, orientação, resumo e palavras-chave. O que faltar pode ser editado depois, no editor.
+  \item Confirme em \textbf{Criar projeto}. O ReLaTeX monta toda a estrutura de arquivos para você.
+\end{enumerate}
+
+\begin{nota}
+Por padrão a classe do documento fica protegida, para que o trabalho siga a ABNT e as normas do IFF. O modo avançado, que libera a edição da classe, só pode ser escolhido na criação do projeto e não é necessário neste curso.
+\end{nota}
+
+\subsubsection{O editor}
+
+Ao abrir o projeto você vê três áreas:
+
+\begin{itemize}
+  \item \textbf{Arquivos} (à esquerda): o \texttt{main.tex}, que é o arquivo principal; a pasta \texttt{capitulos/} com o texto de cada parte; \texttt{referencias.bib} (ou a pasta \texttt{bib/}) com as fontes; e a pasta \texttt{img/} para imagens.
+  \item \textbf{Código-fonte} (ao centro): onde você escreve. A barra de ferramentas insere elementos prontos, como figuras, tabelas, quadros, teoremas, notas de rodapé e páginas especiais.
+  \item \textbf{PDF} (à direita): o resultado. Use o botão \textbf{Recompilar} para atualizar o PDF depois de editar.
+\end{itemize}
+
+\begin{dica}
+Não precisa mexer em tudo. No \texttt{main.tex} ficam os metadados e a lista de capítulos; o conteúdo de cada capítulo fica em \texttt{capitulos/}. Para o seu trabalho, comece escrevendo nos capítulos.
+\end{dica}
+
+\subsubsection{Compilar e entender os erros}
+
+Se algo estiver errado, o PDF pode não aparecer e o ReLaTeX mostra a lista de erros e avisos (\emph{logs}). Para os iniciantes, a regra é:
+
+\begin{enumerate}
+  \item leia a \textbf{primeira} mensagem de erro; as seguintes costumam ser consequência dela;
+  \item note o número da linha e o arquivo indicados;
+  \item as causas mais comuns são chave ou \verb|\end| esquecidos, caractere especial sem barra e chave de citação digitada errada;
+  \item corrija, recompile e repita.
+\end{enumerate}
+
+\subsubsection{Referências no projeto}
+
+As fontes do trabalho ficam no arquivo \texttt{.bib}. Cada entrada tem uma \textbf{chave} (por exemplo, \texttt{luck2010}), que é o que você escreve em \verb|\cite{luck2010}|. No fim do trabalho, o ReLaTeX imprime a lista de referências no formato da ABNT, só com as obras que você citou. Os capítulos seguintes mostram, tipo de documento a tipo de documento, como preencher cada entrada.
+
+\subsubsection{Propostas de IA e colaboração}
+
+O ReLaTeX integra assistentes de IA de forma controlada: um assistente \emph{propõe} um trecho de texto ou uma referência, e \textbf{você decide}. As propostas aparecem na página de \textbf{Propostas de IA}; você lê, edita se quiser e aprova ou rejeita. Só o trecho aprovado entra no documento, marcado como contribuição de IA. Isso mantém a autoria e a responsabilidade com você, como a escrita acadêmica exige.
+
+Para trabalhar em grupo, use o compartilhamento do projeto para convidar colegas como editores. Todos veem as mesmas alterações.
+
+\begin{cuidado}
+Verifique sempre o que uma IA propõe: conteúdo, números e fontes. Citar uma fonte que a IA inventou é um erro seu e pode ser considerado fraude acadêmica.
+\end{cuidado}
+
+\subsection{Organizando o projeto}\label{sec:projeto}
+
+Todo projeto novo nasce com a mesma árvore de arquivos, pronta para uso. Mantenha essa organização: ela facilita o seu trabalho e o de quem for orientar ou revisar.
+
+\begin{entradabib}
+meu-trabalho/
+|-- main.tex          # arquivo mestre: opcoes da classe, metadados e capitulos
+|-- referencias.bib   # base de fontes (BibTeX)
+|-- img/              # imagens, graficos e fotos
+|-- codes/            # codigos-fonte de exemplo
+`-- capitulos/        # um arquivo .tex por capitulo
+    |-- introducao.tex
+    |-- metodologia.tex
+    |-- desenvolvimento.tex
+    `-- conclusao.tex
+\end{entradabib}
+
+\subsubsection{Adicionar um capítulo}
+
+Crie o arquivo em \texttt{capitulos/} (por exemplo, \texttt{capitulos/resultados.tex}) e acrescente no \texttt{main.tex}, na ordem em que quiser que apareça, a linha:
+
+\begin{entradabib}
+\input{capitulos/resultados}
+\end{entradabib}
+
+\subsubsection{Preencher os seus dados (metadados)}
+
+Título, autoria, curso, orientação e banca ficam no começo do \texttt{main.tex}, em comandos declarativos. Você os escreve uma vez, e o ReLaTeX os usa na capa, na folha de rosto, na ficha catalográfica e na folha de aprovação.
+
+\begin{entradabib}
+\aluno{Nome Completo do Discente}
+\abreviaturanome{SOBRENOME, N. C.}
+\curso{Bacharelado em Engenharia de Computacao}
+\titulo{Titulo do Trabalho}
+\subtitulo{Subtitulo, se houver}
+\orientador{Prof. Dr. Nome do Orientador}
+\siglainstituicaoorientador{IFF}
+\membrobancaum{Prof. Dr. Primeiro Avaliador}
+\ano{2026}
+\end{entradabib}
+
+\begin{cuidado}
+Não coloque comandos de formatação visual (negrito, tamanho de fonte, cores) nos metadados. A classe já decide a aparência de cada campo.
+\end{cuidado}
+
+\subsubsection{Escolher as páginas pré e pós-textuais}
+
+Os comandos \verb|\preTextuais{...}| e \verb|\posTextuais{...}| do \texttt{main.tex} dizem quais páginas entram no documento. Cada elemento aceita \texttt{sim} (imprime), \texttt{nao} (não imprime) ou \texttt{auto} (imprime só se o campo correspondente estiver preenchido). Capa, folha de rosto, resumo, abstract e sumário são obrigatórios pela ABNT e não devem ser desligados em um trabalho de conclusão de curso. Não mude a ordem: a classe já coloca cada página no lugar certo.
+
+\subsection{Opções da classe}\label{sec:opcoes}
+
+A classe é declarada na primeira linha do \texttt{main.tex}. Entre colchetes ficam as opções, no formato \texttt{chave=valor} (\texttt{sim} ou \texttt{nao}), separadas por vírgula:
+
+\begin{entradabib}
+\documentclass[tcc, corlink=sim, sumarioescada=nao,
+  frenteVerso=sim]{ifftese}
+\end{entradabib}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{3.6cm}p{10.4cm}@{}}
+\toprule
+\textbf{Opção} & \textbf{O que faz} \\ \midrule
+\texttt{corlink} & links e citações coloridos (\texttt{sim}, para ler na tela) ou em preto (\texttt{nao}, para imprimir em preto e branco) \\
+\texttt{sumarioescada} & sumário em escada, com recuo hierárquico das seções \\
+\texttt{numeracaoPorSecao} & numera figuras e tabelas por seção (2.1, 2.2\ldots) \\
+\texttt{cabecalho} & liga ou desliga o cabeçalho das páginas \\
+\texttt{rodape} & liga ou desliga o rodapé (instituição, curso e \textit{campus}) \\
+\texttt{legendacurta} & usa a legenda curta nas listas de figuras e tabelas \\
+\texttt{capaiff} & capa padrão do IFF, com a barra lateral verde \\
+\texttt{figuracaminho} & pasta das imagens (por padrão, \texttt{img}) \\
+\texttt{frenteVerso} & impressão frente e verso (margens alternadas; \textit{f.} ou \textit{p.} na ficha catalográfica) \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{dica}
+Se você apagar uma opção, vale o padrão da classe. Só escreva as que quiser mudar.
+\end{dica}
+
+\subsection{Elementos prontos: um comando para cada um}\label{sec:macros}
+
+Esqueça os blocos longos de \LaTeX{}. Figuras, tabelas e quadros têm um comando cada. Eles já colocam a legenda no lugar certo, a fonte da ilustração no tamanho regulamentar (10~pt) e cadastram o item na lista correspondente (listas de ilustrações, tabelas e quadros).
+
+\subsubsection{Figuras}
+
+\begin{entradabib}
+\inserirfigura[width=0.75\textwidth]{esquema.png}
+  {Legenda curta}
+  {Legenda completa e detalhada da figura}
+  {Autoria propria (2026)}
+  {fig:esquema}
+\end{entradabib}
+
+Os argumentos, em ordem, são: opções de tamanho (opcional), arquivo (da pasta \texttt{img/}), legenda curta (para a lista), legenda completa, fonte e rótulo. No texto, cite a figura com \verb|\ref{fig:esquema}|.
+
+\subsubsection{Tabelas}
+
+Tabelas (padrão IBGE) são para dados numéricos: laterais abertas, sem linhas verticais, com linhas horizontais no topo, após o cabeçalho e no rodapé.
+
+\begin{entradabib}
+\inserirtabela{Comparativo de latencia}
+  {Comparativo de latencia media entre protocolos}
+  {tab:latencia}{
+  \begin{tabular}{llr}
+    \toprule
+    \textbf{Protocolo} & \textbf{Cenario} & \textbf{Latencia (ms)} \\
+    \midrule
+    MQTT & Local & 12,4 \\
+    HTTP/REST & Nuvem & 145,8 \\
+    \bottomrule
+  \end{tabular}
+}{Dados coletados pelo autor (2026)}
+\end{entradabib}
+
+\subsubsection{Quadros}
+
+Quadros (padrão ABNT) são para texto e categorias: ficam totalmente fechados, com linhas nos quatro lados, e têm lista própria.
+
+\begin{entradabib}
+\inserirquadro{Requisitos}
+  {Especificacao dos requisitos funcionais}
+  {qua:requisitos}{
+  \begin{tabular}{|l|p{8cm}|l|}
+    \hline
+    \textbf{ID} & \textbf{Descricao} & \textbf{Prioridade} \\ \hline
+    RF01 & Permitir cadastro de alunos & Alta \\ \hline
+  \end{tabular}
+}{Adaptado de Sommerville (2019)}
+\end{entradabib}
+
+\begin{nota}
+Regra prática: se o conteúdo é \emph{numérico}, use \verb|\inserirtabela|; se é \emph{textual ou qualitativo}, use \verb|\inserirquadro|. Existem também comandos para subfiguras, gráficos, fluxogramas, diagramas e esquemas; todos aparecem na barra de ferramentas do editor, em \textbf{Inserir elemento}.
+\end{nota}
+
+\subsubsection{Citação direta longa}
+
+Citações diretas com mais de três linhas vão no ambiente \texttt{citacaolonga}, que aplica recuo de 4~cm, fonte 10~pt e espaçamento simples, sem aspas:
+
+\begin{entradabib}
+\begin{citacaolonga}
+O texto citado, copiado exatamente como esta na fonte,
+vem aqui, sem aspas. \cite[p.~12]{chave}
+\end{citacaolonga}
+\end{entradabib}
+
+\subsection{Citações e lista de referências}\label{sec:citacoes}
+
+O ReLaTeX usa o pacote \texttt{abntex2cite} e o estilo \texttt{abntex2-alf}, no sistema autor-data da ABNT. Você cadastra a fonte no \texttt{referencias.bib}, cita no texto com a chave, e a lista de referências sai sozinha no fim do trabalho, só com as obras citadas.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{5.4cm}p{8.6cm}@{}}
+\toprule
+\textbf{Comando} & \textbf{Resultado} \\ \midrule
+\verb|\cite{knuth1984}| & citação entre parênteses: \textit{(Knuth, 1984)} \\
+\verb|\citeonline{knuth1984}| & citação como parte da frase: \textit{Knuth (1984)} \\
+\verb|\cite[p.~12]{knuth1984}| & com página, para citação direta \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{cuidado}
+Toda chave citada precisa existir no \texttt{.bib}. Se não existir, o PDF mostra \textbf{?} no lugar da citação e o log registra um aviso.
+\end{cuidado}
+
+\subsection{Outros tipos de documento}
+
+A classe \texttt{ifftese} é a do trabalho de conclusão de curso, do relatório e desta apostila. O ReLaTeX traz ainda classes para artigo (\texttt{iffartigo}), relatório (\texttt{iffrelatorio}), pôster (\texttt{iffposter}) e apresentação de slides (\texttt{iffslides}), com o mesmo princípio: você escolhe a classe ao criar o projeto e escreve só o conteúdo.
+
+\subsection{Como usar o restante da apostila}
+
+A partir do próximo capítulo entramos nas normas da ABNT. Começamos pela NBR 6023, das referências, por ser a que você mais usa em qualquer trabalho. Cada capítulo de norma traz exemplos prontos: você encontra o tipo de documento que quer referenciar, copia a entrada BibTeX, troca os dados e cita com \verb|\cite| ou \verb|\citeonline|.

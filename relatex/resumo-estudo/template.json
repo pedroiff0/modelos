@@ -1,0 +1,17 @@
+{
+  "label": "Resumo de estudo",
+  "labelEn": "Study summary",
+  "category": "ensino",
+  "order": 22,
+  "description": "Resumo de disciplina para prova, sem regras da ABNT: cabeçalho na 1ª página, caixas de definição, fórmula, exemplo, dica e pegadinha, formulário, questões com gabarito, código e ondas digitais.",
+  "descriptionEn": "Course study summary for exams, free of ABNT rules: first-page header, definition/formula/example/tip/pitfall boxes, formula sheet, questions with answer key, code and digital waveforms.",
+  "fields": [
+    {"macro": "titulo", "label": "Título", "labelEn": "Title"},
+    {"macro": "subtitulo", "label": "Subtítulo (assunto ou capítulos)", "labelEn": "Subtitle"},
+    {"macro": "disciplina", "label": "Disciplina", "labelEn": "Course"},
+    {"macro": "professor", "label": "Professor", "labelEn": "Teacher"},
+    {"macro": "periodo", "label": "Período", "labelEn": "Term"},
+    {"macro": "data", "label": "Data ou prova", "labelEn": "Date or exam"},
+    {"macro": "autor", "label": "Autor", "labelEn": "Author"}
+  ]
+}

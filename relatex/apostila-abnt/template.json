@@ -1,0 +1,32 @@
+{
+  "label": "Apostila ABNT",
+  "labelEn": "ABNT handbook",
+  "category": "ensino",
+  "order": 20,
+  "description": "Apostila do curso de LaTeX e Escrita Acadêmica, uma norma ABNT por capítulo (classe ifftese).",
+  "descriptionEn": "Handbook for the LaTeX and Academic Writing course, one ABNT norm per chapter (ifftese class).",
+  "fields": [
+    {
+      "macro": "titulo",
+      "label": "Título",
+      "labelEn": "Title",
+      "targets": [
+        [
+          "titulo",
+          0
+        ]
+      ]
+    },
+    {
+      "macro": "aluno",
+      "label": "Autor",
+      "labelEn": "Author",
+      "targets": [
+        [
+          "aluno",
+          0
+        ]
+      ]
+    }
+  ]
+}

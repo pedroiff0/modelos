@@ -1,0 +1,8 @@
+{
+  "label": "Artigo",
+  "labelEn": "Paper",
+  "category": "institucional",
+  "order": 3,
+  "description": "Artigo para eventos e periódicos acadêmicos (classe iffartigo).",
+  "descriptionEn": "Paper for academic events and journals (iffartigo class)."
+}

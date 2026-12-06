@@ -1,0 +1,26 @@
+\semana[Acompanhamento macro das frentes de trabalho e marcos]{Visão Geral e Cronograma}
+
+\begin{frentes}
+  \frente{Infraestrutura}{feito}{100}{Setup de dados e ambiente reprodutível configurado.}
+  \frente{Modelo Base}{fazendo}{65}{Implementação e validação inicial dos experimentos.}
+  \frente{Ablação \& Métricas}{revisao}{40}{Comparação quantitativa e ajuste de hiperparâmetros.}
+  \frente{Documentação}{todo}{15}{Consolidação de resultados, figuras e relatório final.}
+\end{frentes}
+
+\begin{cronograma}[Cronograma de 12 Semanas]{1}{12}
+  \gantttitle{Planejamento do Ciclo}{12} \\
+  \gantttitlelist{1,...,12}{1} \\
+  \ganttfase{Fase 1: Preparação}{1}{4}
+  \gantttarefa[progress=100]{Revisão e setup}{1}{2}
+  \gantttarefa[progress=100]{Coleta e limpeza}{2}{4}
+  \ganttmarco{Dataset pronto}{4}
+  \ganttfase{Fase 2: Desenvolvimento}{5}{9}
+  \gantttarefa[progress=70]{Pipeline principal}{5}{7}
+  \gantttarefa[progress=30]{Testes e ajustes}{7}{9}
+  \ganttfase{Fase 3: Entrega}{10}{12}
+  \gantttarefa[progress=10]{Análise final}{10}{11}
+  \ganttmarco{Entrega final}{12}
+  \ganttlink{elem1}{elem2}
+  \ganttlink{elem2}{elem3}
+  \ganttlink{elem3}{elem5}
+\end{cronograma}

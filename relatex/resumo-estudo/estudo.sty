@@ -1,0 +1,154 @@
+% estudo.sty — caixas, questões com gabarito, código e ondas digitais para resumos de estudo.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{estudo}[2026/11/03 v1.0 Ambientes de estudo - IFFlu]
+
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{environ}
+\RequirePackage{xparse}
+\RequirePackage{multicol}
+\RequirePackage{listings}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\RequirePackage{newunicodechar}
+
+% --- Símbolos que aparecem em texto colado ---
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C0}{\ensuremath{\pi}}
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+
+% --- Caixas de estudo ---
+% \begin{definicao}[título] ... \end{definicao}   (o mesmo para formula, dica, pegadinha, resumo)
+% \begin{exemplo}[título] enunciado \resolucao passos \end{exemplo}
+\tcbset{estudo/.style={enhanced,breakable,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fonttitle=\sffamily\small\bfseries,before skip=6pt,after skip=6pt}}
+\newcommand{\estudo@caixa}[4]{% nome, rótulo, cor, extra
+  \NewDocumentEnvironment{#1}{o}{%
+    \begin{tcolorbox}[estudo,colback=#3!5,colframe=#3!70!black,coltitle=white,colbacktitle=#3!70!black,
+      title={#2\IfValueT{##1}{: ##1}},#4]}{\end{tcolorbox}}}
+\estudo@caixa{definicao}{Definição}{RoyalBlue}{}
+\estudo@caixa{formula}{Fórmula}{ForestGreen}{}
+\estudo@caixa{dica}{Dica}{Goldenrod}{coltitle=black}
+\estudo@caixa{pegadinha}{Pegadinha}{BrickRed}{}
+\NewDocumentEnvironment{resumo}{o}{%
+  \begin{tcolorbox}[estudo,colback=white,colframe=iffescuro,borderline west={3pt}{0pt}{iffverde},
+    title={Resumo\IfValueT{#1}{: #1}},coltitle=iffescuro,colbacktitle=iffverde!12]}{\end{tcolorbox}}
+\newcounter{exemplo}
+\NewDocumentEnvironment{exemplo}{o}{%
+  \refstepcounter{exemplo}%
+  \begin{tcolorbox}[estudo,colback=black!3,colframe=black!45,coltitle=black,colbacktitle=black!10,
+    title={Exemplo\IfValueTF{#1}{ #1}{ \theexemplo}}]}{\end{tcolorbox}}
+\newcommand{\resolucao}{\par\smallskip{\sffamily\footnotesize\bfseries\color{black!60}RESOLUÇÃO}\par\nobreak}
+\newcommand{\resposta}[1]{\par{\sffamily\bfseries\color{ForestGreen!70!black}Resposta:} #1}
+
+% --- Fórmula em destaque numa linha ---
+% \formulalinha{Nome}{$fórmula$}{observação}
+\newcommand{\formulalinha}[3]{\par\noindent\begin{tabularx}{\linewidth}{@{}p{0.27\linewidth}>{\centering\arraybackslash}X p{0.3\linewidth}@{}}
+  {\sffamily\small\bfseries #1} & #2 & {\footnotesize\color{black!65} #3}\end{tabularx}\par}
+
+% --- Formulário embutido (folha de fórmulas em colunas) ---
+% \begin{formulario}[3] \item[Nome] $fórmula$ ... \end{formulario}
+\NewDocumentEnvironment{formulario}{O{2}}{%
+  \begin{tcolorbox}[estudo,colback=ForestGreen!3,colframe=ForestGreen!60!black,title={Formulário},
+    colbacktitle=ForestGreen!60!black]
+  \edef\estudo@ncols{#1}%
+  \ifnum\estudo@ncols>1 \begin{multicols}{\estudo@ncols}\else\begingroup\fi
+  \small\raggedcolumns
+  \begin{description}[font=\sffamily\footnotesize\bfseries\color{iffescuro},itemsep=3pt,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,style=nextline]}
+  {\end{description}\ifnum\estudo@ncols>1 \end{multicols}\else\endgroup\fi\end{tcolorbox}}
+
+% --- Questões com gabarito ---
+% \begin{questao} enunciado \end{questao}  seguida de  \begin{gabarito} resposta \end{gabarito}
+% A classe decide: gabaritofim (reúne em \imprimirgabarito), gabaritojunto, gabaritooculto.
+\newcounter{questao}
+\newwrite\estudo@gab
+\newif\ifestudo@gababerto
+\NewDocumentEnvironment{questao}{o}{%
+  \refstepcounter{questao}\par\medskip\noindent
+  {\sffamily\bfseries\color{iffescuro}Questão \thequestao\IfValueT{#1}{ \textmd{(#1)}}.}\enspace\ignorespaces}{\par}
+\providecommand{\estudo@gabarito}{fim}
+\def\estudo@fim{fim}\def\estudo@junto{junto}
+\NewEnviron{gabarito}{%
+  \ifx\estudo@gabarito\estudo@junto
+    \begin{tcolorbox}[estudo,colback=ForestGreen!4,colframe=ForestGreen!50,title={Resposta},colbacktitle=ForestGreen!50,before skip=2pt]\BODY\end{tcolorbox}%
+  \else\ifx\estudo@gabarito\estudo@fim
+    \ifestudo@gababerto\else\immediate\openout\estudo@gab=\jobname.gab\global\estudo@gababertotrue\fi
+    \immediate\write\estudo@gab{\noexpand\item[\thequestao.]\unexpanded\expandafter{\BODY}}%
+  \fi\fi}
+\newcommand{\imprimirgabarito}[1][Gabarito]{%
+  \ifx\estudo@gabarito\estudo@fim\ifestudo@gababerto
+    \immediate\closeout\estudo@gab
+    \section*{#1}\addcontentsline{toc}{section}{\protect\numberline{}#1}
+    \begin{description}[font=\sffamily\bfseries\color{iffescuro},leftmargin=2.2em,labelwidth=1.8em,itemsep=4pt]
+    \input{\jobname.gab}
+    \end{description}
+  \fi\fi}
+
+% --- Código ---
+\definecolor{cod@fundo}{gray}{0.97}
+\lstdefinestyle{estudo}{basicstyle=\ttfamily\footnotesize,keywordstyle=\color{RoyalBlue}\bfseries,
+  stringstyle=\color{BurntOrange!90!black},commentstyle=\color{gray}\itshape,numbers=left,numberstyle=\tiny\color{gray},
+  frame=single,rulecolor=\color{black!25},backgroundcolor=\color{cod@fundo},showstringspaces=false,breaklines=true,
+  columns=fullflexible,keepspaces=true,aboveskip=6pt,belowskip=6pt,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ã}{{\~a}}1 {õ}{{\~o}}1
+           {â}{{\^a}}1 {ê}{{\^e}}1 {ô}{{\^o}}1 {à}{{\`a}}1 {ç}{{\c{c}}}1 {Ç}{{\c{C}}}1 {É}{{\'E}}1 {Á}{{\'A}}1}
+\lstset{style=estudo}
+% Uso: \begin{lstlisting}[language=Java] ... \end{lstlisting}  (Java, SQL, Python, C, ...)
+
+% --- Ondas digitais (codificação de linha, sinais) ---
+% \begin{ondas}{0,1,0,0,1,1,1,0}
+%   \onda{NRZ-L}{1}{1,-1,1,1,-1,-1,-1,1}          1 nível por bit
+%   \onda{Manchester}{2}{1,-1,-1,1,...}            2 níveis por bit (meio bit cada)
+% \end{ondas}
+% Níveis: 1 (+V), 0 (zero), -1 (-V).
+\newcounter{estudo@ondalinha}
+\NewDocumentEnvironment{ondas}{m}{%
+  \par\smallskip\begin{center}\begin{tikzpicture}[x=0.85cm,y=0.42cm]
+  \setcounter{estudo@ondalinha}{0}%
+  \foreach \b [count=\i] in {#1} {\node[font=\small\ttfamily\bfseries] at (\i-0.5,1.9) {\b}; \xdef\estudo@nbits{\i}}%
+}{%
+  \pgfmathsetmacro{\estudo@ybase}{-3*\the\value{estudo@ondalinha}+0.8}%
+  \foreach \i in {0,...,\estudo@nbits} \draw[black!25,dashed] (\i,1.4) -- (\i,\estudo@ybase);%
+  \end{tikzpicture}\end{center}\par}
+\newcommand{\onda}[3]{%
+  \pgfmathsetmacro{\estudo@y}{-3*\the\value{estudo@ondalinha}-0.6}%
+  \node[anchor=east,font=\sffamily\footnotesize] at (-0.15,\estudo@y) {#1};
+  \draw[black!35] (0,\estudo@y) -- (\estudo@nbits,\estudo@y);
+  \xdef\estudo@prev{none}%
+  \foreach \v [count=\j] in {#3} {%
+    \pgfmathsetmacro{\xa}{(\j-1)/#2}\pgfmathsetmacro{\xb}{\j/#2}%
+    \ifx\estudo@prev\estudo@none\else\draw[RoyalBlue!80!black,very thick] (\xa,\estudo@y+\estudo@prev) -- (\xa,\estudo@y+\v);\fi
+    \draw[RoyalBlue!80!black,very thick] (\xa,\estudo@y+\v) -- (\xb,\estudo@y+\v);
+    \xdef\estudo@prev{\v}}%
+  \stepcounter{estudo@ondalinha}}
+\def\estudo@none{none}
+
+% --- Autores do roteiro: cada um tem um comando e uma cor. \versao{all} imprime tudo; \versao{pedro} so as falas de Pedro.
+\providecommand{\roteiroautor}{all}
+\providecommand{\versao}[1]{\renewcommand{\roteiroautor}{#1}}
+\providecommand{\chaveall}{all}
+\definecolor{cpedro}{HTML}{1F6FB2}
+\definecolor{cbento}{HTML}{D9822B}
+\definecolor{cbernardo}{HTML}{7B4FA3}
+\definecolor{cpedrom}{HTML}{B03A48}
+\newcommand{\chavepedro}{pedro}
+\newcommand{\chavebento}{bento}
+\newcommand{\chavebernardo}{bernardo}
+\newcommand{\chavepedrom}{pedrom}
+\newcommand{\mostrafala}[3]{\begin{tcolorbox}[enhanced,breakable,frame hidden,colback=#1!6,borderline west={3pt}{0pt}{#1},left=8pt,right=6pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt]{\sffamily\small\bfseries\color{#1}#2}\par\smallskip #3\end{tcolorbox}}
+\newcommand{\fala}[4]{\ifnum\pdfstrcmp{\roteiroautor}{\chaveall}=0\mostrafala{#2}{#3}{#4}\else\ifnum\pdfstrcmp{\roteiroautor}{#1}=0\mostrafala{#2}{#3}{#4}\fi\fi}
+\newcommand{\pedro}[1]{\fala{\chavepedro}{cpedro}{Pedro H. R. de Andrade}{#1}}
+\newcommand{\bento}[1]{\fala{\chavebento}{cbento}{Bento F. da Silva Neto}{#1}}
+\newcommand{\bernardo}[1]{\fala{\chavebernardo}{cbernardo}{Bernardo R. Gomes}{#1}}
+\newcommand{\pedrom}[1]{\fala{\chavepedrom}{cpedrom}{Pedro H. M. de Oliveira}{#1}}
+\newcommand{\pergunta}[1]{\par\noindent{\sffamily\small\bfseries\color{BrickRed}Pergunta para pensar:} {\small #1}\par}
+\newcommand{\repertorio}[1]{\par\noindent{\sffamily\small\bfseries\color{RoyalBlue}Buscar repertório:} {\small #1}\par}
+\endinput

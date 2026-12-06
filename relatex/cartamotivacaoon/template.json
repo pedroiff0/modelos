@@ -1,0 +1,18 @@
+{
+  "label": "Carta de motivação",
+  "labelEn": "Motivation letter",
+  "category": "outros",
+  "order": 30,
+  "description": "Carta de motivação em article (12 pt, A4), com cabeçalho e assinatura.",
+  "descriptionEn": "Motivation letter in article (12 pt, A4), with header and signature.",
+  "fields": [
+    {
+      "macro": "nome",
+      "label": "Nome",
+      "labelEn": "Name",
+      "file": "variaveis.sty",
+      "literal": "\\def\\nome{Pedro Henrique Rocha de Andrade}",
+      "replace": "\\def\\nome{$VALUE}"
+    }
+  ]
+}

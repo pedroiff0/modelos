@@ -1,0 +1,17 @@
+{
+  "label": "Diário de Bordo",
+  "labelEn": "Project Logbook",
+  "category": "outros",
+  "order": 31,
+  "description": "Diário de bordo colorido e funcional para projetos (pesquisa, software, engenharia ou pessoal), sem regras da ABNT: datas, tarefas com status, reuniões, discussões, decisões, problemas, ideias e gráficos de Gantt.",
+  "descriptionEn": "Colorful, practical project logbook (research, software, engineering or personal), free of ABNT rules: dated entries, task lists with status, meetings, discussions, decisions, issues, ideas and Gantt charts.",
+  "fields": [
+    {"macro": "titulo", "label": "Título do projeto", "labelEn": "Project title"},
+    {"macro": "subtitulo", "label": "Subtítulo ou objetivo", "labelEn": "Subtitle or goal"},
+    {"macro": "autor", "label": "Autor / Equipe", "labelEn": "Author / Team"},
+    {"macro": "responsavel", "label": "Responsável / Orientador", "labelEn": "Lead / Advisor"},
+    {"macro": "instituicao", "label": "Instituição ou contexto", "labelEn": "Institution or context"},
+    {"macro": "periodo", "label": "Período / Ciclo", "labelEn": "Period / Cycle"},
+    {"macro": "repositorio", "label": "Repositório (opcional)", "labelEn": "Repository (optional)"}
+  ]
+}
